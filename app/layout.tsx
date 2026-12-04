@@ -1,16 +1,23 @@
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import { Instrument_Sans, Instrument_Serif } from 'next/font/google';
 import { SEO_DEFAULTS } from '@/lib/seo';
 import './globals.css';
 
-const plusJakarta = Plus_Jakarta_Sans({
+const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
-  variable: '--font-heading',
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-serif',
   display: 'swap',
 });
 
 export const viewport: Viewport = {
-  themeColor: '#f8fafc',
+  themeColor: '#07080c',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -75,18 +82,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`h-full ${plusJakarta.variable}`}>
+    <html lang="en" className={`h-full ${instrumentSans.variable} ${instrumentSerif.variable}`}>
       <head>
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <link rel="preload" href="/videos/QuoteProcess.mp4" as="video" type="video/mp4" />
       </head>
       <body
-        className="min-h-screen antialiased selection:bg-blue-100 font-sans"
+        className={`${instrumentSans.className} min-h-screen antialiased selection:bg-zinc-900 selection:text-white`}
         style={{
-          fontFamily: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
-          color: '#0f172a',
-          backgroundColor: '#f8fafc',
+          color: '#141416',
+          backgroundColor: '#f6f5f2',
         }}
       >
         {children}

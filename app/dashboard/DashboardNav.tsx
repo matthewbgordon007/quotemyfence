@@ -132,10 +132,10 @@ function NavRows({
         if (isMobile) {
           const baseClass = `flex min-w-[4.25rem] shrink-0 flex-col items-center gap-1 rounded-2xl p-1.5 transition ${
             disabled
-              ? 'cursor-not-allowed text-slate-400 opacity-50'
+              ? 'cursor-not-allowed text-zinc-600 opacity-50'
               : isActive
-                ? 'text-[var(--dashboard-ink)]'
-                : 'text-slate-500 hover:text-slate-800 active:bg-slate-100'
+                ? 'text-white'
+                : 'text-zinc-500 hover:text-white'
           }`;
           const content = (
             <>
@@ -144,9 +144,8 @@ function NavRows({
                 style={
                   isActive
                     ? {
-                        background: 'var(--dashboard-soft)',
-                        boxShadow: '0 1px 2px rgb(var(--dashboard-brand-rgb) / 0.12)',
-                        border: '1px solid var(--dashboard-line)',
+                        background: 'rgb(var(--dashboard-brand-rgb) / 0.22)',
+                        border: '1px solid rgb(var(--dashboard-brand-rgb) / 0.35)',
                       }
                     : undefined
                 }
@@ -179,16 +178,15 @@ function NavRows({
         }
         const baseClass = `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
           disabled
-            ? 'cursor-not-allowed text-slate-400 opacity-60'
+            ? 'cursor-not-allowed text-zinc-600 opacity-60'
             : isActive
-              ? 'shadow-sm'
-              : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+              ? 'text-white'
+              : 'text-zinc-400 hover:bg-white/5 hover:text-white'
         }`;
         const content = (
           <>
             <svg
-              className={`h-5 w-5 shrink-0 ${isActive ? 'stroke-[2.25px]' : 'stroke-2 text-slate-500'}`}
-              style={isActive ? { color: 'var(--dashboard-ink)' } : undefined}
+              className={`h-5 w-5 shrink-0 ${isActive ? 'stroke-[2.25px] text-white' : 'stroke-2 text-zinc-500'}`}
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -210,10 +208,9 @@ function NavRows({
             style={
               isActive
                 ? {
-                    background: 'var(--dashboard-soft)',
-                    color: 'var(--dashboard-ink)',
-                    boxShadow: '0 1px 2px rgb(var(--dashboard-brand-rgb) / 0.10)',
-                    border: '1px solid var(--dashboard-line)',
+                    background: 'rgb(var(--dashboard-brand-rgb) / 0.22)',
+                    color: '#fff',
+                    border: '1px solid rgb(var(--dashboard-brand-rgb) / 0.4)',
                   }
                 : undefined
             }
@@ -278,7 +275,7 @@ export function DashboardNav({
         <button
           type="button"
           onClick={handleLogout}
-          className="flex min-w-[64px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-2 py-1.5 text-[10px] font-medium text-slate-500 hover:bg-red-50 hover:text-red-700"
+          className="flex min-w-[64px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-2 py-1.5 text-[10px] font-medium text-zinc-500 hover:text-red-300"
         >
           <svg className="h-5 w-5 shrink-0 stroke-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
@@ -292,7 +289,7 @@ export function DashboardNav({
   return (
     <nav className="flex flex-col gap-6 p-3">
       <div>
-        <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+        <p className="mb-2 px-3 text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-500">
           {isSupplier ? 'Contractor workspace' : 'Workspace'}
         </p>
         <div className="flex flex-col gap-0.5">
@@ -305,38 +302,32 @@ export function DashboardNav({
       </div>
       {isSupplier && (
         <div>
-          <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-indigo-500">
+          <p className="mb-2 px-3 text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-500">
             Supplier workspace
           </p>
-          <div
-            className="flex flex-col gap-0.5 rounded-xl p-1.5"
-            style={{
-              border: '1px solid var(--dashboard-line)',
-              background: 'linear-gradient(135deg, rgb(var(--dashboard-brand-rgb) / 0.08), rgb(99 102 241 / 0.06))',
-            }}
-          >
+          <div className="flex flex-col gap-0.5 rounded-xl border border-white/10 bg-white/[0.03] p-1.5">
             <NavRows links={supplierNavLinks as NavLink[]} pathname={pathname} isMobile={false} />
           </div>
         </div>
       )}
       {filteredBusiness.length > 0 && (
         <div>
-          <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Business</p>
+          <p className="mb-2 px-3 text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-500">Business</p>
           <div className="flex flex-col gap-0.5">
             <NavRows links={filteredBusiness as NavLink[]} pathname={pathname} isMobile={false} />
           </div>
         </div>
       )}
 
-      <div className="flex flex-col gap-1 border-t border-slate-100 pt-4">
+      <div className="flex flex-col gap-1 border-t border-white/10 pt-4">
         {slug && (
           <a
             href={`/estimate/${slug}/contact`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-900"
+            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-400 transition hover:bg-white/5 hover:text-white"
           >
-            <svg className="h-5 w-5 shrink-0 stroke-2 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="h-5 w-5 shrink-0 stroke-2 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
             </svg>
             View quote page
@@ -345,9 +336,9 @@ export function DashboardNav({
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-600 transition hover:bg-red-50 hover:text-red-700"
+          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-zinc-400 transition hover:bg-white/5 hover:text-red-300"
         >
-          <svg className="h-5 w-5 shrink-0 stroke-2 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="h-5 w-5 shrink-0 stroke-2 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
           </svg>
           Log out

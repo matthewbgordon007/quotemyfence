@@ -34,7 +34,9 @@ const config: Config = {
         marquee: 'marquee 25s linear infinite',
       },
       fontFamily: {
-        heading: ['var(--font-heading)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        heading: ['var(--font-serif)', 'Georgia', 'serif'],
       },
       colors: {
         accent: 'var(--accent, #2563eb)',

@@ -27,20 +27,20 @@ export function DesktopCTARail() {
   return (
     <div className="pointer-events-none fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 xl:block 2xl:right-8">
       <motion.div
-        className="pointer-events-auto w-52 rounded-2xl border border-slate-200/90 bg-white/90 p-3 shadow-xl shadow-blue-900/[0.07] backdrop-blur-xl ring-1 ring-slate-100/90"
+        className="pointer-events-auto w-52 rounded-3xl border border-white/10 bg-[#0c0e14]/90 p-4 text-white shadow-2xl shadow-black/40 backdrop-blur-xl"
         style={{ x, y, scale }}
       >
-        <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Ready to start?</p>
+        <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-500">Ready</p>
         <div className="mt-3 flex flex-col gap-2">
           <a
             href={DEMO_URL}
-            className="rounded-lg bg-blue-600 px-3 py-2.5 text-center text-sm font-bold text-white transition-colors hover:bg-blue-500"
+            className="rounded-full bg-white px-3 py-2.5 text-center text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200"
           >
             Try demo
           </a>
           <Link
             href="/signup"
-            className="rounded-lg border border-slate-300 px-3 py-2.5 text-center text-sm font-bold text-slate-800 transition-colors hover:bg-slate-50"
+            className="rounded-full border border-white/15 px-3 py-2.5 text-center text-sm font-medium text-white transition hover:bg-white/10"
           >
             Get started
           </Link>
@@ -48,7 +48,7 @@ export function DesktopCTARail() {
             href={SCHEDULE_CALL_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-lg border border-slate-300 px-3 py-2.5 text-center text-sm font-bold text-slate-800 transition-colors hover:bg-slate-50"
+            className="rounded-full border border-white/15 px-3 py-2.5 text-center text-sm font-medium text-white transition hover:bg-white/10"
           >
             Book call
           </a>

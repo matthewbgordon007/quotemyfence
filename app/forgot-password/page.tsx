@@ -39,7 +39,7 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-4">
+    <div className="auth-stage px-4">
       <Link
         href="/"
         className="mb-6 block w-fit rounded-xl bg-black p-1.5 transition-opacity hover:opacity-90"

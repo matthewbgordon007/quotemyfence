@@ -56,7 +56,7 @@ export default async function DashboardLayout({
 
   return (
     <div
-      className="fixed inset-0 flex h-[100dvh] w-full flex-col overflow-hidden bg-slate-100 md:flex-row"
+      className="fixed inset-0 flex h-[100dvh] w-full flex-col overflow-hidden bg-[#f4f3ef] md:flex-row"
       style={
         {
           ['--dashboard-brand' as string]: primary,
@@ -69,14 +69,7 @@ export default async function DashboardLayout({
       }
     >
       {/* Mobile Header - More app-like */}
-      <div
-        className="z-40 shrink-0 border-b px-4 pt-[max(env(safe-area-inset-top),0.875rem)] pb-3 shadow-[0_1px_0_rgba(0,0,0,0.04)] backdrop-blur-md md:hidden"
-        style={{
-          borderColor: 'var(--dashboard-line)',
-          background:
-            'linear-gradient(135deg, rgb(255 255 255 / 0.98), rgb(var(--dashboard-brand-rgb) / 0.08), rgb(255 255 255 / 0.96))',
-        }}
-      >
+      <div className="z-40 shrink-0 border-b border-white/10 bg-[#0c0d11] px-4 pb-3 pt-[max(env(safe-area-inset-top),0.875rem)] md:hidden">
         <div className="flex items-center justify-center gap-2">
           {c?.logo_url ? (
             <img
@@ -86,11 +79,11 @@ export default async function DashboardLayout({
             />
           ) : null}
           <div className="flex min-w-0 items-center gap-2">
-            <div className="truncate text-base font-semibold tracking-tight text-[var(--text)]">
+            <div className="truncate text-base font-semibold tracking-tight text-white">
               {c?.company_name || 'QuoteMyFence'}
             </div>
             {isSupplier && (
-              <span className="shrink-0 rounded-md bg-blue-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-blue-800">
+              <span className="shrink-0 rounded-full border border-white/15 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-zinc-300">
                 Supplier
               </span>
             )}
@@ -99,22 +92,8 @@ export default async function DashboardLayout({
       </div>
 
       {/* Desktop Sidebar */}
-      <aside
-        className="hidden min-h-0 w-[17rem] shrink-0 flex-col shadow-[4px_0_32px_-12px_rgba(15,23,42,0.08)] md:flex"
-        style={{
-          borderRight: '1px solid var(--dashboard-line)',
-          background:
-            'linear-gradient(180deg, rgb(255 255 255 / 0.98), rgb(var(--dashboard-brand-rgb) / 0.05) 24%, rgb(255 255 255 / 0.98) 58%)',
-        }}
-      >
-        <div
-          className="relative flex shrink-0 items-center gap-3 overflow-hidden p-4"
-          style={{
-            borderBottom: '1px solid var(--dashboard-line)',
-            background:
-              'linear-gradient(135deg, rgb(var(--dashboard-brand-rgb) / 0.16), rgb(255 255 255 / 0.96) 45%, rgb(var(--dashboard-brand-rgb) / 0.06))',
-          }}
-        >
+      <aside className="hidden min-h-0 w-[16.5rem] shrink-0 flex-col border-r border-white/10 bg-[#0c0d11] text-zinc-300 md:flex">
+        <div className="relative flex shrink-0 items-center gap-3 overflow-hidden border-b border-white/10 p-4">
           {c?.logo_url ? (
             <img
               src={c.logo_url}
@@ -132,20 +111,20 @@ export default async function DashboardLayout({
             <div
               className="h-10 w-10 rounded-lg"
               style={{
-                background: c?.primary_color || 'var(--accent)',
+                background: c?.primary_color || '#f4f4f5',
               }}
             />
           )}
           <div className="min-w-0 flex-1">
             <div className="flex min-w-0 items-center gap-2">
-              <span className="truncate font-semibold tracking-tight text-slate-900">{c?.company_name}</span>
+              <span className="truncate font-semibold tracking-tight text-white">{c?.company_name}</span>
               {isSupplier && (
-                <span className="shrink-0 rounded-md bg-blue-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-blue-800">
+                <span className="shrink-0 rounded-full border border-white/15 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-zinc-300">
                   Supplier
                 </span>
               )}
             </div>
-            <div className="truncate font-mono text-[11px] text-slate-500">/{c?.slug}</div>
+            <div className="truncate font-mono text-[11px] text-zinc-500">/{c?.slug}</div>
           </div>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-none">
@@ -161,15 +140,9 @@ export default async function DashboardLayout({
           {!billingActive && !isSupplier ? (
             <FreeContractorOnboarding variant="sidebar" />
           ) : (
-            <div
-              className="rounded-2xl p-3 text-xs text-slate-600 shadow-sm"
-              style={{
-                border: '1px solid var(--dashboard-line)',
-                background: 'linear-gradient(135deg, rgb(var(--dashboard-brand-rgb) / 0.10), rgb(255 255 255 / 0.96))',
-              }}
-            >
-              <p className="font-semibold text-slate-900">{c?.company_name || 'QuoteMyFence'}</p>
-              <p className="mt-1">Branded workspace active</p>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-xs text-zinc-400">
+              <p className="font-medium text-zinc-200">{c?.company_name || 'QuoteMyFence'}</p>
+              <p className="mt-1">Workspace live</p>
             </div>
           )}
         </div>
@@ -178,19 +151,11 @@ export default async function DashboardLayout({
       {/* Main Content Area */}
       <main
         id="main-content"
-        className="relative min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-none p-4 pb-32 [-webkit-overflow-scrolling:touch] md:p-8 md:pb-8"
-        style={{
-          background:
-            'radial-gradient(circle at top right, rgb(var(--dashboard-brand-rgb) / 0.14), transparent 28%), radial-gradient(circle at top left, rgb(var(--dashboard-brand-rgb) / 0.08), transparent 22%), linear-gradient(180deg, rgb(248 250 252 / 0.96), rgb(255 255 255 / 0.98) 42%, rgb(var(--dashboard-brand-rgb) / 0.04) 100%)',
-        }}
+        className="relative min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-none bg-[#f4f3ef] p-4 pb-32 [-webkit-overflow-scrolling:touch] md:p-8 md:pb-8"
       >
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-64"
-          style={{ background: 'linear-gradient(180deg, rgb(var(--dashboard-brand-rgb) / 0.10), transparent 75%)' }}
-        />
-        <div
-          className="pointer-events-none absolute inset-x-8 top-6 hidden h-px md:block"
-          style={{ background: 'linear-gradient(90deg, transparent, rgb(var(--dashboard-brand-rgb) / 0.28), transparent)' }}
+          className="pointer-events-none absolute inset-x-0 top-0 h-40"
+          style={{ background: 'linear-gradient(180deg, rgb(var(--dashboard-brand-rgb) / 0.08), transparent 80%)' }}
         />
         {c?.logo_url ? (
           <img
@@ -204,8 +169,7 @@ export default async function DashboardLayout({
 
       {/* Mobile Bottom Nav */}
       <div
-        className="fixed bottom-0 left-0 right-0 z-50 border-t bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_32px_-8px_rgba(15,23,42,0.08)] backdrop-blur-xl md:hidden"
-        style={{ borderColor: 'var(--dashboard-line)' }}
+        className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/10 bg-[#0c0d11]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
       >
         <DashboardNav
           slug={c?.slug ?? ''}

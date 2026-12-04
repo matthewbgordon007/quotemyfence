@@ -15,20 +15,17 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="mx-auto max-w-2xl space-y-3">
+    <div className="mx-auto max-w-2xl divide-y divide-zinc-200 border-y border-zinc-200">
       {items.map((item, i) => (
-        <div
-          key={i}
-          className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 transition-all duration-300 hover:border-blue-200"
-        >
+        <div key={i}>
           <button
             type="button"
             onClick={() => setOpenIndex(openIndex === i ? null : i)}
-            className="flex w-full items-center justify-between px-6 py-5 text-left font-heading text-lg font-bold text-slate-900 transition-colors hover:bg-slate-100"
+            className="flex w-full items-center justify-between py-5 text-left text-lg font-medium text-zinc-950"
           >
             <span>{item.question}</span>
             <span
-              className={`ml-4 shrink-0 text-2xl font-light text-slate-500 transition-transform duration-200 ${
+              className={`ml-4 shrink-0 font-serif text-2xl font-normal text-zinc-400 transition-transform duration-200 ${
                 openIndex === i ? 'rotate-45' : ''
               }`}
             >
@@ -36,9 +33,7 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
             </span>
           </button>
           {openIndex === i && (
-            <div className="border-t border-slate-200 px-6 py-5">
-              <p className="text-slate-600 leading-relaxed">{item.answer}</p>
-            </div>
+            <p className="pb-5 leading-relaxed text-zinc-600">{item.answer}</p>
           )}
         </div>
       ))}
