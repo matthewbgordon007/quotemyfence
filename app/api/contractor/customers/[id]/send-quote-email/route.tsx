@@ -19,7 +19,7 @@ async function getContractorId(supabase: Awaited<ReturnType<typeof createClient>
 }
 
 export async function POST(
-  _req: Request,
+  req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id: sessionId } = await params;
@@ -41,9 +41,23 @@ export async function POST(
     .single();
 
   if (sessionError || !session) return NextResponse.json({ error: 'Not found' }, { status: 404 });
+  let quoteId: string | null = null;
+  try {
+    const body = (await req.json()) as { quote_id?: unknown };
+    if (typeof body?.quote_id === 'string' && body.quote_id.trim()) quoteId = body.quote_id.trim();
+  } catch {
+    quoteId = null;
+  }
   let quoteText = (session as { contractor_quote_text?: string | null }).contractor_quote_text;
-  if (!quoteText) {
-    // Quotes saved from the calculator live in saved_quotes — use the newest one.
+  if (quoteId) {
+    const { data: savedQuote } = await supabase
+      .from('saved_quotes')
+      .select('quote_text')
+      .eq('id', quoteId)
+      .eq('quote_session_id', sessionId)
+      .maybeSingle();
+    if (savedQuote?.quote_text) quoteText = savedQuote.quote_text;
+  } else {
     const { data: latestQuote } = await supabase
       .from('saved_quotes')
       .select('quote_text')
@@ -51,7 +65,7 @@ export async function POST(
       .order('created_at', { ascending: false })
       .limit(1)
       .maybeSingle();
-    quoteText = latestQuote?.quote_text ?? null;
+    if (latestQuote?.quote_text) quoteText = latestQuote.quote_text;
   }
   if (!quoteText) return NextResponse.json({ error: 'No saved quote' }, { status: 400 });
 

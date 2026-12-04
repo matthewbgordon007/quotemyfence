@@ -59,6 +59,7 @@ export default function LayoutPage() {
     segments: { length_ft: number }[];
     gates: { type: 'single' | 'double'; quantity: number }[];
     gate_placements?: LayoutGatePlacement[];
+    joint_terminations?: { h_post: boolean; u_channel: boolean }[];
     total_length_ft: number;
   } | null>(null);
   const [drawingData, setDrawingData] = useState<{
@@ -66,6 +67,7 @@ export default function LayoutPage() {
     segments: { length_ft: number }[];
     gates: { type: 'single' | 'double'; quantity: number }[];
     gate_placements?: LayoutGatePlacement[];
+    joint_terminations?: { h_post: boolean; u_channel: boolean }[];
     total_length_ft: number;
   } | null>(null);
   const [title, setTitle] = useState('');
@@ -143,6 +145,7 @@ export default function LayoutPage() {
             homeowners?: LayoutHomeowner[];
             segment_assignments?: string[][];
             gate_placements?: LayoutGatePlacement[];
+            joint_terminations?: { h_post?: boolean; u_channel?: boolean }[];
           };
           const pts = d?.points;
           if (pts && pts.length >= 2) {
@@ -154,6 +157,12 @@ export default function LayoutPage() {
                 quantity: g.quantity || 0,
               })),
               gate_placements: Array.isArray(d.gate_placements) ? d.gate_placements : undefined,
+              joint_terminations: Array.isArray(d.joint_terminations)
+                ? d.joint_terminations.map((j) => ({
+                    h_post: j?.h_post !== false,
+                    u_channel: j?.u_channel === true,
+                  }))
+                : undefined,
               total_length_ft: d.total_length_ft ?? 0,
             });
             setTitle(data.title || '');

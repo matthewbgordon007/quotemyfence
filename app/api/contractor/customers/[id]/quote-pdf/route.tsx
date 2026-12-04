@@ -3,44 +3,17 @@ import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { renderToBuffer } from '@react-pdf/renderer';
 import { QuotePdfDocument } from '@/lib/quote-pdf-document';
+import {
+  buildFenceStaticMapUrl,
+  canBuildFenceStaticMap,
+  normalizeFenceMapSegments,
+} from '@/lib/static-map-url';
 
 async function getContractorId(supabase: Awaited<ReturnType<typeof createClient>>) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
   const { data: ur } = await supabase.from('users').select('contractor_id').eq('auth_id', user.id).eq('is_active', true).single();
   return ur?.contractor_id ?? null;
-}
-
-function buildStaticMapUrl(
-  segments: { start_lat: number; start_lng: number; end_lat: number; end_lng: number }[],
-  gates: { gate_type: string; quantity: number; lat?: number | null; lng?: number | null }[],
-  apiKey: string
-): string {
-  if (segments.length === 0) return '';
-  const coords: { lat: number; lng: number }[] = [];
-  segments.forEach((seg, i) => {
-    if (i === 0) coords.push({ lat: seg.start_lat, lng: seg.start_lng });
-    coords.push({ lat: seg.end_lat, lng: seg.end_lng });
-  });
-  
-  // Revert to original center calculation (average of points)
-  const centerLat = coords.reduce((s, p) => s + p.lat, 0) / coords.length;
-  const centerLng = coords.reduce((s, p) => s + p.lng, 0) / coords.length;
-  
-  const pathStr = coords.map((p) => `${p.lat},${p.lng}`).join('|');
-  const path = `color:0xeab308|weight:4|${pathStr}`;
-  
-  let gateMarkers = '';
-  gates.forEach(g => {
-    if (g.lat != null && g.lng != null) {
-      const color = g.gate_type === 'single' ? 'green' : 'blue';
-      const label = g.gate_type === 'single' ? 'S' : 'D';
-      gateMarkers += `&markers=color:${color}|label:${label}|${g.lat},${g.lng}`;
-    }
-  });
-
-  // Reverted zoom back to 19
-  return `https://maps.googleapis.com/maps/api/staticmap?size=600x350&scale=2&maptype=satellite&center=${centerLat},${centerLng}&zoom=19&path=${encodeURIComponent(path)}${gateMarkers}&key=${apiKey}`;
 }
 
 export async function GET(
@@ -78,10 +51,7 @@ export async function GET(
       quoteText = savedQuote.quote_text;
       savedAt = savedQuote.created_at;
     }
-  }
-
-  // No quote_id (or legacy session column empty): fall back to the newest saved quote.
-  if (!quoteText) {
+  } else {
     const { data: latestQuote } = await supabase
       .from('saved_quotes')
       .select('quote_text, created_at')
@@ -89,7 +59,7 @@ export async function GET(
       .order('created_at', { ascending: false })
       .limit(1)
       .maybeSingle();
-    if (latestQuote) {
+    if (latestQuote?.quote_text) {
       quoteText = latestQuote.quote_text;
       savedAt = latestQuote.created_at;
     }
@@ -122,7 +92,7 @@ export async function GET(
       .select('start_lat, start_lng, end_lat, end_lng, length_ft')
       .eq('fence_id', fence.id)
       .order('sort_order');
-    segments = segs || [];
+    segments = normalizeFenceMapSegments(segs || []);
     const { data: gateRows } = await supabase.from('gates').select('gate_type, quantity').eq('fence_id', fence.id);
     gates = gateRows || [];
 
@@ -154,7 +124,7 @@ export async function GET(
   }
 
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
-  const mapImageUrl = apiKey && segments.length >= 2 ? buildStaticMapUrl(segments, gates, apiKey) : null;
+  const mapImageUrl = apiKey && canBuildFenceStaticMap(segments) ? buildFenceStaticMapUrl(segments, apiKey) : null;
 
   const pdfData = {
     contractor: contractor ?? { company_name: 'Your Contractor', phone: null, website: null, logo_url: null },

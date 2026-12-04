@@ -65,6 +65,7 @@ export default function CustomerDetailPage() {
   const [updatingStatus, setUpdatingStatus] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deletingQuoteId, setDeletingQuoteId] = useState<string | null>(null);
+  const [emailingQuoteId, setEmailingQuoteId] = useState<string | null>(null);
   const [editingInfo, setEditingInfo] = useState(false);
   const [savingInfo, setSavingInfo] = useState(false);
   const [showExportToAdmin, setShowExportToAdmin] = useState(false);
@@ -247,6 +248,27 @@ export default function CustomerDetailPage() {
     } catch (e) {
       alert(e instanceof Error ? e.message : 'Could not start a material list for this job.');
       setBuildingList(false);
+    }
+  };
+
+  const handleEmailQuote = async (quoteId: string) => {
+    setEmailingQuoteId(quoteId);
+    try {
+      const res = await fetch(`/api/contractor/customers/${id}/send-quote-email`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ quote_id: quoteId }),
+      });
+      const body = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) {
+        alert(body.error || 'Could not email this quote.');
+        return;
+      }
+      alert('Quote emailed to the customer.');
+    } catch {
+      alert('Could not email this quote.');
+    } finally {
+      setEmailingQuoteId(null);
     }
   };
 
@@ -946,7 +968,7 @@ export default function CustomerDetailPage() {
           ) : (
             <p className="mt-2 text-sm text-[var(--muted)]">No design selected yet.</p>
           )}
-          {quoteTotals && (
+          {quoteTotals && !(data.savedQuotes && data.savedQuotes.length > 0) && (
             <div className="mt-4 rounded-lg bg-[var(--bg2)] p-4">
               <div className="text-xs font-bold text-[var(--muted)]">Estimated range</div>
               <div className="text-xl font-bold">
@@ -991,6 +1013,14 @@ export default function CustomerDetailPage() {
                     >
                       Download PDF
                     </a>
+                    <button
+                      type="button"
+                      onClick={() => handleEmailQuote(q.id)}
+                      disabled={emailingQuoteId === q.id}
+                      className="inline-flex items-center gap-2 rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-sm font-semibold text-[var(--text)] transition hover:bg-[var(--bg2)] disabled:opacity-50"
+                    >
+                      {emailingQuoteId === q.id ? 'Sending…' : 'Email customer'}
+                    </button>
                     <button
                       type="button"
                       onClick={() => handleDeleteQuote(q.id)}

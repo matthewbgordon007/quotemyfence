@@ -6,6 +6,7 @@ import {
   buildTypeScopeKey,
   buildTypeStyleScopeKey,
   DEFAULT_QUOTE_TEMPLATE_TEXT,
+  defaultQuoteTemplateText,
   getMaterialQuoteTemplate,
   QUOTE_TOKEN_DEFS,
   QuoteTokenId,
@@ -56,6 +57,8 @@ function labelForToken(token: QuoteTokenId): string {
 
 export default function QuoteTemplatePage() {
   const [contractorId, setContractorId] = useState<string | null>(null);
+  const [companyName, setCompanyName] = useState<string | null>(null);
+  const [companySlug, setCompanySlug] = useState<string | null>(null);
   const [globalTemplateText, setGlobalTemplateText] = useState(DEFAULT_QUOTE_TEMPLATE_TEXT);
   const [scopedTemplates, setScopedTemplates] = useState<Record<string, string>>({});
   const [targetMode, setTargetMode] = useState<'global' | 'type' | 'type_style'>('global');
@@ -91,6 +94,8 @@ export default function QuoteTemplatePage() {
         if (data?.id) {
           const id = data.id as string;
           setContractorId(id);
+          setCompanyName(typeof data.company_name === 'string' ? data.company_name : null);
+          setCompanySlug(typeof data.slug === 'string' ? data.slug : null);
           hydrateQuoteTemplatesFromCompany({
             id,
             company_name: data.company_name,
@@ -227,7 +232,7 @@ export default function QuoteTemplatePage() {
       });
       return;
     }
-    setGlobalTemplateText(DEFAULT_QUOTE_TEMPLATE_TEXT);
+    setGlobalTemplateText(defaultQuoteTemplateText(companyName, companySlug));
   }
 
   const editingLabel =

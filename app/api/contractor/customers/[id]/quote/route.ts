@@ -25,7 +25,7 @@ export async function POST(
 
   const { data: session, error: fetchError } = await supabase
     .from('quote_sessions')
-    .select('id')
+    .select('id, lead_status')
     .eq('id', sessionId)
     .eq('contractor_id', contractorId)
     .single();
@@ -46,8 +46,18 @@ export async function POST(
     return NextResponse.json({ error: insertError.message }, { status: 500 });
   }
 
-  // Also update last_active_at on the session just to keep it fresh
-  await supabase.from('quote_sessions').update({ last_active_at: new Date().toISOString() }).eq('id', sessionId);
+  const now = new Date().toISOString();
+  const currentStatus = (session as { lead_status?: string | null }).lead_status;
+  const keepStatus = currentStatus === 'won' || currentStatus === 'lost';
+  await supabase
+    .from('quote_sessions')
+    .update({
+      last_active_at: now,
+      contractor_quote_text: quote_text,
+      contractor_quote_saved_at: now,
+      ...(keepStatus ? {} : { lead_status: 'quoted' }),
+    })
+    .eq('id', sessionId);
 
   return NextResponse.json({ ok: true });
 }

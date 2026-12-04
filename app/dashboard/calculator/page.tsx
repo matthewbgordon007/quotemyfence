@@ -134,6 +134,14 @@ function safeNum(v: unknown): number {
   return Number(v) || 0;
 }
 
+function sumGateQuantity(gates: { gate_type?: string; quantity?: number }[], type: string): number {
+  return gates.reduce((total, gate) => {
+    if (gate.gate_type !== type) return total;
+    const qty = Number(gate.quantity);
+    return total + (Number.isFinite(qty) && qty > 0 ? qty : 0);
+  }, 0);
+}
+
 function moneyCAD(n: number): string {
   return (Number.isFinite(n) ? n : 0).toLocaleString('en-CA', { style: 'currency', currency: 'CAD' });
 }
@@ -271,6 +279,7 @@ export default function CalculatorPage() {
   const [pricePerFtOverride, setPricePerFtOverride] = useState<number | null>(null);
   const [segments, setSegments] = useState<Segment[]>(() => JSON.parse(JSON.stringify(SEGMENTS)));
   const [extendAdd, setExtendAdd] = useState(EXTEND_ADD);
+  const removalFollowsLeadRef = useRef(false);
   const [singleGateQty, setSingleGateQty] = useState(0);
   const [doubleGateQty, setDoubleGateQty] = useState(0);
   const [hasRemoval, setHasRemoval] = useState(false);
@@ -563,10 +572,10 @@ export default function CalculatorPage() {
           }
           if (data.gates?.length) {
             setCustomerGates(data.gates);
-            const singleG = data.gates.find((g: { gate_type: string }) => g.gate_type === 'single');
-            const doubleG = data.gates.find((g: { gate_type: string }) => g.gate_type === 'double');
-            if (singleG?.quantity) setSingleGateQty(singleG.quantity);
-            if (doubleG?.quantity) setDoubleGateQty(doubleG.quantity);
+            const singleQty = sumGateQuantity(data.gates, 'single');
+            const doubleQty = sumGateQuantity(data.gates, 'double');
+            if (singleQty) setSingleGateQty(singleQty);
+            if (doubleQty) setDoubleGateQty(doubleQty);
           }
           if (data.selectedColourOptionId) {
             const cid = data.selectedColourOptionId as string;
@@ -628,12 +637,15 @@ export default function CalculatorPage() {
 
           if (c) setHomeownerName(`${c.first_name || ''} ${c.last_name || ''}`.trim());
           if (prop?.formatted_address) setQuoteAddress(prop.formatted_address);
-          if (fence?.has_removal) setHasRemoval(true);
+          if (fence?.has_removal) {
+            setHasRemoval(true);
+            removalFollowsLeadRef.current = true;
+          }
 
-          const singleG = gateList.find((g: { gate_type: string }) => g.gate_type === 'single');
-          const doubleG = gateList.find((g: { gate_type: string }) => g.gate_type === 'double');
-          if (singleG?.quantity) setSingleGateQty(singleG.quantity);
-          if (doubleG?.quantity) setDoubleGateQty(doubleG.quantity);
+          const singleQty = sumGateQuantity(gateList, 'single');
+          const doubleQty = sumGateQuantity(gateList, 'double');
+          if (singleQty) setSingleGateQty(singleQty);
+          if (doubleQty) setDoubleGateQty(doubleQty);
 
           if (segs.length > 0) {
             setCustomerSegments(segs);
@@ -740,6 +752,13 @@ export default function CalculatorPage() {
       // ignore bad draft
     }
   }, [loading, contractorId, quoteId, materialQuoteId, fromCustomerId, fromLayoutId]);
+
+  useEffect(() => {
+    if (!removalFollowsLeadRef.current || !hasRemoval) return;
+    const keys = segments.filter((seg) => seg.feet > 0).map((seg) => seg.key);
+    if (keys.length === 0) return;
+    setRemovalLineKeys(new Set(keys));
+  }, [segments, hasRemoval]);
 
   useEffect(() => {
     if (loading || !fromLayoutId) return;
@@ -1147,6 +1166,7 @@ export default function CalculatorPage() {
   }
 
   function toggleRemovalLine(key: string) {
+    removalFollowsLeadRef.current = false;
     setRemovalLineKeys((prev) => {
       const next = new Set(prev);
       if (next.has(key)) next.delete(key);
@@ -2491,7 +2511,7 @@ export default function CalculatorPage() {
             <div className="space-y-0 divide-y divide-slate-100 p-2">
               <div className="flex justify-between px-4 py-3 text-sm">
                 <span className="text-slate-600">Private</span>
-                <span className="font-semibold tabular-nums text-slate-900">{moneyCAD(privateTotal)}</span>
+                <span className="font-semibold tabular-nums text-slate-900">{moneyCAD(Math.max(0, privateTotal - gateTotal))}</span>
               </div>
               <div className="flex justify-between px-4 py-3 text-sm">
                 <span className="text-slate-600">Shared</span>

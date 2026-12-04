@@ -2329,21 +2329,31 @@ export default function MaterialCalculatorHubPage() {
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (cancelled || !data?.drawing_data) return;
-        const dd = data.drawing_data as {
-          points?: { x: number; y: number }[];
-          segments?: { length_ft?: number }[];
-          gate_placements?: SketchGatePlacement[];
-        };
-        const pts = Array.isArray(dd.points) ? dd.points : [];
-        const segMeta = Array.isArray(dd.segments) ? dd.segments : [];
-        const inferred = drawingDataToPvcLineRows(
-          { points: pts, segments: segMeta, gate_placements: dd.gate_placements },
-          'nominal_7ft'
-        );
-        if (inferred?.length) {
-          setLines(inferred);
+        const title = typeof data.title === 'string' ? data.title.trim() : '';
+        if (title) setJobAddress((prev) => (prev.trim() ? prev : title));
+        const sketch = parseLayoutSketch(data.drawing_data);
+        setShortGates([]);
+        setSingleGates([]);
+        setDoubleGates([]);
+        setChainGates([]);
+        setHybVShortGates([]);
+        setHybVSingleGates([]);
+        setHybVDoubleGates([]);
+        setHybHShortGates([]);
+        setHybHSingleGates([]);
+        setHybHDoubleGates([]);
+        sketchSyncedGatePlacementCountRef.current = 0;
+        sketchToLinesSyncKeyRef.current = '';
+        if (sketch?.segments?.length || sketch?.points?.length) {
+          setLayoutSketchData(normalizeLayoutSketchJoints(sketch));
+          setLayoutCanvasRemountKey((k) => k + 1);
+          sketchHadSegmentsRef.current = Boolean(sketch.segments?.length);
+          setTab('pvc');
           return;
         }
+        const segMeta = Array.isArray((data.drawing_data as { segments?: { length_ft?: number }[] }).segments)
+          ? (data.drawing_data as { segments: { length_ft?: number }[] }).segments
+          : [];
         if (!segMeta.length) return;
         const lens = segMeta.map((s) => String(Number(s.length_ft) || ''));
         setLines(
@@ -2576,6 +2586,43 @@ export default function MaterialCalculatorHubPage() {
       return;
     }
     if (gp.length < sketchSyncedGatePlacementCountRef.current) {
+      const rebuiltShort: PvcGateRow[] = [];
+      const rebuiltSingle: PvcGateRow[] = [];
+      const rebuiltDouble: PvcGateRow[] = [];
+      const rebuiltChain: ChainGateRow[] = [];
+      const rebuiltHybVShort: PvcGateRow[] = [];
+      const rebuiltHybVSingle: PvcGateRow[] = [];
+      const rebuiltHybVDouble: PvcGateRow[] = [];
+      const rebuiltHybHShort: ReturnType<typeof hybridFenceGateFromSketchPlacement>[] = [];
+      const rebuiltHybHSingle: ReturnType<typeof hybridFenceGateFromSketchPlacement>[] = [];
+      const rebuiltHybHDouble: ReturnType<typeof hybridFenceGateFromSketchPlacement>[] = [];
+      gp.forEach((placement, placementIndex) => {
+        const { kind, row } = pvcGateFromSketchPlacement(placement, segs);
+        const tagged = { ...row, sketchPlacementIndex: placementIndex };
+        if (kind === 'short') rebuiltShort.push(tagged);
+        else if (kind === 'single') rebuiltSingle.push(tagged);
+        else rebuiltDouble.push(tagged);
+        rebuiltChain.push({ ...chainGateRowFromSketchPlacement(placement, segs), sketchPlacementIndex: placementIndex });
+        if (kind === 'short') rebuiltHybVShort.push(tagged);
+        else if (kind === 'single') rebuiltHybVSingle.push(tagged);
+        else rebuiltHybVDouble.push(tagged);
+        const hybGate = { ...hybridFenceGateFromSketchPlacement(placement, segs), sketchPlacementIndex: placementIndex };
+        if (kind === 'short') rebuiltHybHShort.push(hybGate);
+        else if (kind === 'single') rebuiltHybHSingle.push(hybGate);
+        else rebuiltHybHDouble.push(hybGate);
+      });
+      const keepManual = <T extends { sketchPlacementIndex?: number }>(rows: T[]) =>
+        rows.filter((r) => r.sketchPlacementIndex == null);
+      setShortGates((p) => [...keepManual(p), ...rebuiltShort]);
+      setSingleGates((p) => [...keepManual(p), ...rebuiltSingle]);
+      setDoubleGates((p) => [...keepManual(p), ...rebuiltDouble]);
+      setChainGates((p) => [...keepManual(p), ...rebuiltChain]);
+      setHybVShortGates((p) => [...keepManual(p), ...rebuiltHybVShort]);
+      setHybVSingleGates((p) => [...keepManual(p), ...rebuiltHybVSingle]);
+      setHybVDoubleGates((p) => [...keepManual(p), ...rebuiltHybVDouble]);
+      setHybHShortGates((p) => [...keepManual(p), ...rebuiltHybHShort]);
+      setHybHSingleGates((p) => [...keepManual(p), ...rebuiltHybHSingle]);
+      setHybHDoubleGates((p) => [...keepManual(p), ...rebuiltHybHDouble]);
       sketchSyncedGatePlacementCountRef.current = gp.length;
       return;
     }
@@ -5164,6 +5211,48 @@ export default function MaterialCalculatorHubPage() {
             <span>3 · Your list</span>
             <span className="h-px flex-1 bg-slate-200" />
           </div>
+
+          {pvcRunBreakdown.length > 0 && (
+            <section className={card}>
+              <div className="border-b border-slate-100 px-5 py-4">
+                <h2 className={h2}>Run by run</h2>
+                <p className="mt-1 text-xs text-slate-500">
+                  Each drawn line, including a line that is only a gate. Totals below are the order you pick from.
+                </p>
+              </div>
+              <div className="overflow-x-auto p-5">
+                <table className="w-full min-w-[640px] text-sm">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-left text-xs font-semibold text-slate-500">
+                      <th className="px-2 py-2">Run</th>
+                      <th className="px-2 py-2 text-right">Length</th>
+                      <th className="px-2 py-2 text-right">Panels</th>
+                      <th className="px-2 py-2 text-right">Posts</th>
+                      <th className="px-2 py-2 text-right">U</th>
+                      <th className="px-2 py-2 text-right">Rail</th>
+                      <th className="px-2 py-2 text-right">Board</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pvcRunBreakdown.map((row) => (
+                      <tr key={`${row.kind}-${row.id}`} className="border-b border-slate-100">
+                        <td className="px-2 py-2">
+                          <div className="font-medium text-slate-900">{row.label}</div>
+                          <div className="text-xs text-slate-500">{row.panelLabel}</div>
+                        </td>
+                        <td className="px-2 py-2 text-right tabular-nums">{row.length_ft.toFixed(2)}&apos;</td>
+                        <td className="px-2 py-2 text-right tabular-nums">{row.kind === 'fence' ? row.panels : '—'}</td>
+                        <td className="px-2 py-2 text-right tabular-nums">{row.h_post}</td>
+                        <td className="px-2 py-2 text-right tabular-nums">{row.u_channel}</td>
+                        <td className="px-2 py-2 text-right tabular-nums">{row.rail}</td>
+                        <td className="px-2 py-2 text-right tabular-nums">{row.board}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
 
           <section className={card}>
             <div className="border-b border-slate-100 px-5 py-4">

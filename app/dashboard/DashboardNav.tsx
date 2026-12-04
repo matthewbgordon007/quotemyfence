@@ -21,7 +21,7 @@ const workspaceLinks = [
   },
   {
     href: '/dashboard/quote-template',
-    label: 'Quote text',
+    label: 'Quote letter',
     icon: <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 7.5v9.75A2.25 2.25 0 0 1 17.25 19.5H6.75A2.25 2.25 0 0 1 4.5 17.25V6.75A2.25 2.25 0 0 1 6.75 4.5h7.5L19.5 9.75Zm-9 1.5h3m-3 3h6m-6 3h6" />,
   },
   {
@@ -40,6 +40,12 @@ const suppliersNavLink = {
   href: '/dashboard/suppliers',
   label: 'Suppliers',
   icon: <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 18a.75.75 0 0 1 .75-.75h6a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75Zm.75-11.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5H9ZM3 6.75A2.25 2.25 0 0 1 5.25 4.5h13.5A2.25 2.25 0 0 1 21 6.75v10.5A2.25 2.25 0 0 1 18.75 19.5H5.25A2.25 2.25 0 0 1 3 17.25V6.75Zm2.25-.75a.75.75 0 0 0-.75.75v10.5c0 .414.336.75.75.75h13.5a.75.75 0 0 0 .75-.75V6.75a.75.75 0 0 0-.75-.75H5.25Z" />,
+};
+
+const materialsNavLink = {
+  href: '/dashboard/material-calculator',
+  label: 'Materials',
+  icon: <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h3.75M9 16h3.75m1.95-13.607a2.25 2.25 0 013.182 0l5.25 5.25a2.25 2.25 0 010 3.182l-9.193 9.192a2.25 2.25 0 01-1.091.645l-6.047 1.513a.75.75 0 01-.915-.915l1.513-6.047a2.25 2.25 0 01.645-1.091L16.5 7.5m-5.25-2.121 4.242 4.242" />,
 };
 
 const materialRequestsNavLink = {
@@ -247,9 +253,20 @@ export function DashboardNav({
   // Free (unpaid) contractor accounts only get Draw, Requests and Suppliers outside Business.
   const drawNavLink = workspaceLinks.find((l) => l.href === '/dashboard/layout')!;
   const freeDrawNavLink = { ...drawNavLink, label: 'Draw layout' };
+  const byHref = Object.fromEntries(workspaceLinks.map((link) => [link.href, link]));
   const contractorWorkspace = (
     billingActive
-      ? [...workspaceLinks, materialRequestsNavLink, suppliersNavLink]
+      ? [
+          byHref['/dashboard'],
+          byHref['/dashboard/customers'],
+          byHref['/dashboard/layout'],
+          byHref['/dashboard/calculator'],
+          materialsNavLink,
+          byHref['/dashboard/products'],
+          byHref['/dashboard/quote-template'],
+          materialRequestsNavLink,
+          suppliersNavLink,
+        ]
       : [freeDrawNavLink, suppliersNavLink, materialRequestsNavLink]
   ) as NavLink[];
   const mobileLinks = (
