@@ -1,17 +1,17 @@
 import type { Metadata, Viewport } from 'next';
-import { Instrument_Sans, Instrument_Serif } from 'next/font/google';
+import { Inter, Inter_Tight } from 'next/font/google';
 import { SEO_DEFAULTS } from '@/lib/seo';
 import './globals.css';
 
-const instrumentSans = Instrument_Sans({
+const inter = Inter({
   subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
 });
 
-const instrumentSerif = Instrument_Serif({
+const interTight = Inter_Tight({
   subsets: ['latin'],
-  weight: '400',
+  weight: ['700', '800'],
   variable: '--font-serif',
   display: 'swap',
 });
@@ -82,14 +82,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`h-full ${instrumentSans.variable} ${instrumentSerif.variable}`}>
+    <html lang="en" className={`h-full ${inter.variable} ${interTight.variable}`}>
       <head>
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <link rel="preload" href="/videos/QuoteProcess.mp4" as="video" type="video/mp4" />
       </head>
       <body
-        className={`${instrumentSans.className} min-h-screen antialiased selection:bg-zinc-900 selection:text-white`}
+        className={`${inter.className} min-h-screen antialiased selection:bg-zinc-900 selection:text-white`}
         style={{
           color: '#141416',
           backgroundColor: '#f6f5f2',

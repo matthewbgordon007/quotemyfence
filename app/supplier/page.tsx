@@ -35,7 +35,7 @@ export default function SupplierLandingPage() {
 
       <main className="relative mx-auto max-w-[1600px] px-4 pb-24 pt-32 sm:px-6 lg:px-8">
         <p className="inline-flex rounded-full bg-white/80 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500 shadow-sm">Supplier portal</p>
-        <h1 className="mt-5 max-w-4xl font-serif text-5xl leading-[1.02] tracking-tight text-slate-950 sm:text-6xl lg:text-7xl">
+        <h1 className="mt-5 max-w-4xl font-serif font-extrabold tracking-[-0.045em] text-5xl leading-[0.95] text-slate-950 sm:text-6xl lg:text-7xl">
           Give every contractor a link that sends you the job.
         </h1>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-600 lg:text-xl">

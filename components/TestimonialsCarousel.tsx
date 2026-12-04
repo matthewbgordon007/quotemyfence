@@ -26,7 +26,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
           return (
             <TiltCard key={t.name} className={`${active ? 'scale-[1.02]' : 'scale-100 opacity-80'} transition-all`}>
               <div className={`rounded-[1.6rem] p-7 shadow-[0_18px_40px_-28px_rgba(20,22,28,0.22)] lg:p-9 ${active ? 'bg-white' : 'bg-white/70'}`}>
-                <p className="font-serif text-2xl leading-snug text-slate-800 lg:text-3xl">&ldquo;{t.quote}&rdquo;</p>
+                <p className="font-serif text-2xl font-bold leading-snug tracking-[-0.03em] text-slate-800 lg:text-3xl">&ldquo;{t.quote}&rdquo;</p>
                 <div className="mt-6 flex items-center gap-4">
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-950 text-sm font-medium text-white">{t.avatar}</div>
                   <div>

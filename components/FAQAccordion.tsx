@@ -25,7 +25,7 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
           >
             <span>{item.question}</span>
             <span
-              className={`ml-4 shrink-0 font-serif text-2xl font-normal text-slate-400 transition-transform duration-200 ${
+              className={`ml-4 shrink-0 font-sans text-2xl font-light text-slate-400 transition-transform duration-200 ${
                 openIndex === i ? 'rotate-45' : ''
               }`}
             >

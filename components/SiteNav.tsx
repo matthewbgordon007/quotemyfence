@@ -221,7 +221,7 @@ export function SiteNav() {
       >
         <div className="bg-[#1c1f26] px-5 py-4 text-white">
           <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-400">QuoteMyFence</p>
-          <p className="mt-1 font-serif text-2xl leading-tight">Where next?</p>
+          <p className="mt-1 font-serif text-2xl font-extrabold leading-tight tracking-[-0.045em]">Where next?</p>
         </div>
         <div className="max-h-[calc(100dvh-8rem)] overflow-y-auto px-3 pb-6 pt-2">
           <p className="px-3 pb-2 pt-2 text-[11px] font-medium uppercase tracking-[0.16em] text-slate-400">On this page</p>
