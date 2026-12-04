@@ -15,6 +15,7 @@ import { FreeContractorOnboarding } from '@/components/dashboard/FreeContractorO
 import { SupplierProductPicker, type SupplierProductValue } from '@/components/SupplierProductPicker';
 import { mapFenceSegmentsToLayoutDrawing } from '@/lib/map-fence-to-layout-drawing';
 import { isBillingActive } from '@/lib/billing';
+import { ContractorPathTip } from '@/components/dashboard/ContractorPathTip';
 
 type SavedLayout = {
   id: string;
@@ -580,6 +581,9 @@ export default function LayoutPage() {
             </Link>
           ) : null}
           <h1 className="text-lg font-bold">Layout drawing</h1>
+          <div className="mt-2 max-w-xl">
+            <ContractorPathTip page="draw" />
+          </div>
           <input
             type="text"
             value={title}

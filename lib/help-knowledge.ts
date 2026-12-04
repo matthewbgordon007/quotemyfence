@@ -66,8 +66,8 @@ export const HELP_TOPICS: HelpTopic[] = [
     href: '/dashboard/products',
   },
   {
-    words: ['quote letter', 'wording', 'template', 'letter'],
-    say: 'Quote letter is the wording the customer sees. Write normal sentences. Buttons insert fields like the total, the address, and the style. Leave anything in curly braces alone. The calculator fills those in. Save stores it for the whole company. You can write a different letter for one fence type.',
+    words: ['quote letter', 'wording', 'template', 'letter', 'upload quote', 'pdf quote', 'word quote'],
+    say: 'Quote letter is the wording the customer sees. Paste a quote you already send, or upload the PDF or Word file. Your sentences stay. The name, address, footage, and prices become fields that fill in on each job. Check the example on the right, then press Save. Add a field only if the upload missed one. A different letter for one fence type is optional, tucked under the letter.',
     href: '/dashboard/quote-template',
   },
   {

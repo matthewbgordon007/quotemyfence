@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { ContractorPathTip } from '@/components/dashboard/ContractorPathTip';
 import { applyMaterialQuoteCalculatorFields, inferFmsHubMaterialFromQuoteProject } from '@/lib/material-quote-fms-calculator-style';
 import {
   excludeMaterialLabels,
@@ -4717,6 +4718,9 @@ export default function MaterialCalculatorHubPage() {
           ← Dashboard
         </Link>
         <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Material Calculator</h1>
+        <div className="mt-3 max-w-3xl">
+          <ContractorPathTip page="materials" />
+        </div>
         {importedMaterialRequest ? (
           <div className="mt-3 max-w-3xl">
             <MaterialQuoteImportBanner

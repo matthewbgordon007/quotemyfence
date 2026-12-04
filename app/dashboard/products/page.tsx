@@ -12,6 +12,7 @@ import { doubleGatePriceFromSingle } from '@/lib/gate-pricing';
 import { uploadContractorAssetClient } from '@/lib/upload-contractor-asset-client';
 import { extractSupplierFromTypeName } from '@/lib/supplier-import-label';
 import { CatalogImportPanel } from '@/components/dashboard/CatalogImportPanel';
+import { ContractorPathTip } from '@/components/dashboard/ContractorPathTip';
 
 interface FenceType {
   id: string;
@@ -745,6 +746,9 @@ export default function ProductsPage() {
               ? 'Add a whole catalog from a spreadsheet, your website, or a brochure photo. Or add one fence type, then its styles and colours. Prices live on the style.'
               : 'Your product catalog. Open a style to see prices. Ask an admin to change products.'}
           </p>
+          <div className="mt-4 max-w-3xl">
+            <ContractorPathTip page="products" />
+          </div>
         </div>
         {isAdmin && (
           <button

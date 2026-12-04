@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { NewLeadModal } from '@/components/dashboard/NewLeadModal';
 import { NewProjectModal } from '@/components/dashboard/NewProjectModal';
 import { LeadSearchModal } from '@/components/dashboard/LeadSearchModal';
+import { ContractorPathTip } from '@/components/dashboard/ContractorPathTip';
 
 interface LayoutListRow {
   id: string;
@@ -422,6 +423,9 @@ export default function CustomersPage() {
             Quote submissions and leads you add manually. Filter by stage, search, sort, then open a row for the full
             quote.
           </p>
+          <div className="mt-4 max-w-3xl">
+            <ContractorPathTip page="leads" />
+          </div>
         </div>
         <div className="flex flex-wrap gap-2">
           <button

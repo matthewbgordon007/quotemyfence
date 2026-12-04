@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { FreeContractorOnboarding } from '@/components/dashboard/FreeContractorOnboarding';
 import { isBillingActive } from '@/lib/billing';
+import { ContractorPathTip } from '@/components/dashboard/ContractorPathTip';
 
 type SupplierRow = { id: string; company_name: string; logo_url: string | null; slug: string };
 
@@ -319,6 +320,9 @@ export default function SuppliersPage() {
           Workspace
         </p>
         <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Suppliers</h1>
+        <div className="mt-4 max-w-3xl">
+          <ContractorPathTip page="suppliers" />
+        </div>
         <p className="mt-2 max-w-2xl text-sm text-slate-600">
           Choose suppliers on QuoteMyFence, then browse their catalog without pricing and import styles into your
           Products page. You stay fully in control of customer-facing prices.

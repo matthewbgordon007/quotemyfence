@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ContractorQuoteLinkShare } from '@/components/ContractorQuoteLinkShare';
+import { ContractorPathTip } from '@/components/dashboard/ContractorPathTip';
 
 const ADMIN_ROLES = ['owner', 'admin'];
 
@@ -408,6 +409,9 @@ export default function SettingsPage() {
           <div>
             <p className="text-sm font-medium text-slate-500">Administration</p>
             <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Company &amp; branding</h1>
+            <div className="mt-4 max-w-3xl">
+              <ContractorPathTip page="settings" />
+            </div>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
               Logo, accent color, business details, and dashboard logins for your crew.
             </p>

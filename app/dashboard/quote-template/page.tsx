@@ -15,6 +15,8 @@ import {
   tokenPlaceholder,
 } from '@/lib/quote-template';
 import { hydrateQuoteTemplatesFromCompany } from '@/lib/hydrate-quote-templates';
+import { ContractorPathTip } from '@/components/dashboard/ContractorPathTip';
+import { QuoteLetterImport } from '@/components/dashboard/QuoteLetterImport';
 
 const cardShell =
   'overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-md shadow-slate-900/[0.04] ring-1 ring-slate-900/[0.03]';
@@ -247,10 +249,10 @@ export default function QuoteTemplatePage() {
       <div className="flex flex-col gap-4 border-b border-slate-200/70 pb-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-sm font-medium text-slate-500">Sales tools</p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Quote wording</h1>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Quote letter</h1>
           <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-600">
-            Write the letter your customer sees after you run the calculator. Tap the grey buttons to drop in prices
-            and measurements — you don’t need to know any special codes.
+            This is the letter the customer gets. Paste a quote you already send, or upload the file. Your words stay.
+            The name, address, and price change for each job.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -278,25 +280,17 @@ export default function QuoteTemplatePage() {
         </div>
       </div>
 
-      <div
-        className="rounded-xl border border-blue-100 bg-blue-50/90 px-4 py-3 text-sm leading-relaxed text-slate-800 sm:px-5"
-        role="note"
-      >
-        <p className="font-semibold text-slate-900">How this works</p>
-        <ul className="mt-2 list-inside list-disc space-y-1 text-slate-700">
-          <li>
-            <strong className="font-semibold text-slate-900">Save</strong> stores this letter on your{' '}
-            <strong className="font-semibold text-slate-900">company account</strong> — everyone on your team sees
-            the same template, not a copy per browser.
-          </li>
-          <li>Type normal sentences — same as email or Word.</li>
-          <li>
-            When you see short codes in curly braces (like a total), leave them alone: the calculator fills those in
-            when you build a quote.
-          </li>
-          <li>Use the sections below to insert a line — the app puts the code in the right spot for you.</li>
-        </ul>
-      </div>
+      <ContractorPathTip page="letter" />
+      <QuoteLetterImport
+        onUse={(text) => {
+          if (activeScopeKey) {
+            setScopedTemplates((prev) => ({ ...prev, [activeScopeKey]: text }));
+          } else {
+            setGlobalTemplateText(text);
+          }
+          setSaved(false);
+        }}
+      />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(320px,440px)]">
         <div className={cardShell}>
@@ -395,8 +389,12 @@ export default function QuoteTemplatePage() {
               </div>
             </details>
 
-            <div className="space-y-5">
-              <p className="text-sm font-semibold text-slate-900">Add a line from the calculator</p>
+            <details className="rounded-xl border border-slate-200/90 bg-slate-50/80">
+              <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-slate-900">
+                Add or change a field
+              </summary>
+              <div className="space-y-5 border-t border-slate-100 p-3">
+              <p className="text-sm text-slate-600">Use these if the upload missed something. They drop into the letter where your cursor is.</p>
               {QUOTE_INSERT_GROUPS.map((group) => (
                 <div key={group.title} className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-3 sm:p-4">
                   <p className="text-sm font-semibold text-slate-900">{group.title}</p>
@@ -415,7 +413,8 @@ export default function QuoteTemplatePage() {
                   </div>
                 </div>
               ))}
-            </div>
+              </div>
+            </details>
 
             <label className="block">
               <span className="mb-2 block text-sm font-semibold text-slate-900">Letter text</span>
@@ -437,7 +436,7 @@ export default function QuoteTemplatePage() {
               />
               <span id="quote-template-hint" className="mt-2 block text-xs text-slate-500">
                 Words in <code className="rounded bg-slate-100 px-1 text-[11px] text-slate-700">{'{{…}}'}</code> are
-                filled automatically — use the buttons above if you are not sure what to type.
+                filled automatically. Open “Add or change a field” if one is missing.
               </span>
             </label>
           </div>

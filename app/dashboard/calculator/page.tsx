@@ -16,6 +16,7 @@ import {
 import { hydrateQuoteTemplatesFromCompany } from '@/lib/hydrate-quote-templates';
 import { materialLinesToTsv, normalizeMaterialListJson } from '@/lib/material-quote-lines';
 import { segmentsFromLayoutLengthsFeet } from '@/lib/layout-segments-to-latlng';
+import { ContractorPathTip } from '@/components/dashboard/ContractorPathTip';
 
 const field =
   'rounded-xl border border-slate-200/90 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20';
@@ -1540,6 +1541,9 @@ export default function CalculatorPage() {
               Build quotes from your catalog. Enter lengths in meters or feet, map customer drawing lines to sides when
               available, then copy or save.
             </p>
+            <div className="mt-4 max-w-3xl">
+              <ContractorPathTip page="quote" />
+            </div>
             {effectiveCustomerId && (
               <Link
                 href={`/dashboard/customers/${effectiveCustomerId}`}
