@@ -11,6 +11,7 @@ import {
 import { doubleGatePriceFromSingle } from '@/lib/gate-pricing';
 import { uploadContractorAssetClient } from '@/lib/upload-contractor-asset-client';
 import { extractSupplierFromTypeName } from '@/lib/supplier-import-label';
+import { CatalogImportPanel } from '@/components/dashboard/CatalogImportPanel';
 
 interface FenceType {
   id: string;
@@ -741,8 +742,8 @@ export default function ProductsPage() {
           </div>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
             {isAdmin
-              ? "Types → styles → colours. Use Pricing → By install length on a style to set rates by total footage (e.g. 10'–20', 21'–30'). You can still use multiple style rows with range names for legacy tiering."
-              : 'Your product catalog. Use View pricing on a style to see flat rates and length bands; ask an admin to edit structure or prices.'}
+              ? 'Add a whole catalog from a spreadsheet, your website, or a brochure photo. Or add one fence type, then its styles and colours. Prices live on the style.'
+              : 'Your product catalog. Open a style to see prices. Ask an admin to change products.'}
           </p>
         </div>
         {isAdmin && (
@@ -757,6 +758,8 @@ export default function ProductsPage() {
         )}
       </div>
       </div>
+
+      {isAdmin && <CatalogImportPanel onImported={() => void refresh()} />}
 
       {/* Stats + toolbar */}
       <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
