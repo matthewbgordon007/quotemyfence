@@ -2,7 +2,7 @@ import { SITE_URL } from '@/lib/seo';
 
 /**
  * Slug for the public try-before-signup estimate flow.
- * Demo runs on the QuoteMyFence-owned FMS catalog account (Canadian Fence Material Supply, slug gordonlandscaping).
+ * Demo runs on the Gordon Landscaping account (slug gordonlandscaping).
  * Hardcoded (not env-driven) so a stale NEXT_PUBLIC_DEMO_CONTRACTOR_SLUG on the host
  * can't silently point the demo at the wrong contractor.
  */
