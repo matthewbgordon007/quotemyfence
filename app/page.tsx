@@ -10,6 +10,7 @@ import { RotatingScreenshots } from '@/components/RotatingScreenshots';
 import { TestimonialsCarousel } from '@/components/TestimonialsCarousel';
 import { DesktopCTARail } from '@/components/DesktopCTARail';
 import { StickyMobileCTA } from '@/components/StickyMobileCTA';
+import { FenceBackdrop } from '@/components/FenceBackdrop';
 import { SITE_URL, canonical, SEO_DEFAULTS } from '@/lib/seo';
 import { publicDemoEstimateContactUrl } from '@/lib/public-demo';
 
@@ -134,6 +135,7 @@ export default function HomePage() {
         <div className="absolute bottom-20 right-0 h-[32rem] w-[32rem] rounded-full bg-blue-200/70 blur-3xl" />
         <div className="absolute bottom-[28rem] left-[-4rem] h-[22rem] w-[22rem] rounded-full bg-violet-200/50 blur-3xl" />
       </div>
+      <FenceBackdrop />
       <JsonLd data={organizationJsonLd} />
       <JsonLd data={websiteJsonLd} />
       <JsonLd data={faqJsonLd} />

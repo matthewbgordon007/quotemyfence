@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { SiteNav } from '@/components/SiteNav';
+import { FenceBackdrop } from '@/components/FenceBackdrop';
 
 function FeatureCard({
   title,
@@ -30,6 +31,7 @@ export default function SupplierLandingPage() {
         <div className="absolute right-[-6rem] top-16 h-[26rem] w-[26rem] rounded-full bg-indigo-300/55 blur-3xl" />
         <div className="absolute bottom-0 left-1/3 h-[22rem] w-[22rem] rounded-full bg-amber-200/50 blur-3xl" />
       </div>
+      <FenceBackdrop sparse />
       <SiteNav />
 
       <main className="relative mx-auto max-w-5xl px-4 pb-24 pt-32 sm:px-6 lg:px-8">
