@@ -159,9 +159,8 @@ export default async function SupplierDashboardHomePage() {
               )}
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-              Linked contractors send material layout requests here. You can also run your own business: capture your own
-              leads, and build material lists for your own jobs straight from a lead. Your contractor-facing tools stay in
-              the sidebar under <span className="font-medium text-slate-800">Contractor workspace</span>.
+              Contractors send you a layout. Open Material requests, build the list, and mark it Quoted. That contractor
+              gets an email with the list. Use Contractors to see who is linked to you.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">

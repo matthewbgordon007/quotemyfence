@@ -234,6 +234,32 @@ export function DashboardOverview() {
       </div>
       </div>
 
+      <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        {[
+          { step: '1', title: 'Share your quote page', body: 'Homeowners enter their details, draw the fence, and pick a style.', href: quotePageUrl || '/dashboard/settings', external: Boolean(quotePageUrl) },
+          { step: '2', title: 'Price the lead', body: 'Open the lead, check the lines, and save the quote.', href: '/dashboard/customers' },
+          { step: '3', title: 'Email it', body: 'The customer and your team both get an email when a request is sent. You can also email a finished quote from the lead.', href: '/dashboard/calculator' },
+        ].map((item) => {
+          const className = 'rounded-2xl border bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md';
+          const inner = (
+            <>
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Step {item.step}</p>
+              <p className="mt-1 font-semibold text-slate-900">{item.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">{item.body}</p>
+            </>
+          );
+          return item.external ? (
+            <a key={item.step} href={item.href} target="_blank" rel="noopener noreferrer" className={className} style={{ borderColor: 'var(--dashboard-line)' }}>
+              {inner}
+            </a>
+          ) : (
+            <Link key={item.step} href={item.href} className={className} style={{ borderColor: 'var(--dashboard-line)' }}>
+              {inner}
+            </Link>
+          );
+        })}
+      </div>
+
       {/* KPI strip */}
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         <Link

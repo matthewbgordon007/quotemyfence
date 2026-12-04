@@ -12,6 +12,7 @@ import { useIsPublicDemo } from '@/components/estimate/EstimatePublicDemoChrome'
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { readApiError } from '@/lib/utils';
 
 const defaultContactValues = {
   firstName: '',
@@ -114,8 +115,7 @@ export default function ContactPage() {
         }),
       });
       if (!res.ok) {
-        const msg = await res.text();
-        throw new Error(msg || 'Failed to start session');
+        throw new Error(await readApiError(res, 'Could not start your quote. Please try again.'));
       }
       const json = await res.json();
       setSessionId(json.sessionId);
@@ -255,7 +255,7 @@ export default function ContactPage() {
             className="mt-2 w-full rounded-xl px-4 py-3.5 font-bold text-white shadow-lg shadow-[var(--accent)]/25 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[var(--accent)]/30 disabled:translate-y-0 disabled:opacity-70"
             style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent-secondary))' }}
           >
-            {loading ? 'Saving…' : 'Continue'}
+            {loading ? 'Saving…' : 'Continue to address'}
           </button>
         </form>
         </div>

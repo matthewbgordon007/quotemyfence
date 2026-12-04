@@ -1,12 +1,12 @@
 'use client';
 
 const STEPS = [
-  { id: 'contact', label: 'Contact', num: 1 },
+  { id: 'contact', label: 'Your details', num: 1 },
   { id: 'location', label: 'Address', num: 2 },
-  { id: 'draw', label: 'Draw', num: 3 },
-  { id: 'design', label: 'Design', num: 4 },
-  { id: 'review', label: 'Review', num: 5 },
-  { id: 'complete', label: 'Done', num: 6 },
+  { id: 'draw', label: 'Draw the fence', num: 3 },
+  { id: 'design', label: 'Choose a style', num: 4 },
+  { id: 'review', label: 'Review and send', num: 5 },
+  { id: 'complete', label: 'Sent', num: 6 },
 ];
 
 export function EstimateStepProgress({ currentStep }: { currentStep: string }) {
@@ -14,7 +14,13 @@ export function EstimateStepProgress({ currentStep }: { currentStep: string }) {
   const currentIdx = STEPS.findIndex((s) => s.id === stepForUi);
   const isComplete = currentStep === 'complete';
 
+  const current = currentIdx >= 0 ? STEPS[currentIdx] : STEPS[0];
+
   return (
+    <div className="flex flex-col items-end gap-1">
+    <p className="text-[11px] font-semibold text-slate-500">
+      Step {current.num} of {STEPS.length} · {current.label}
+    </p>
     <div className="flex items-center justify-center gap-1 sm:gap-2">
       {STEPS.map((step, i) => {
         const isActive = step.id === stepForUi;
@@ -50,6 +56,7 @@ export function EstimateStepProgress({ currentStep }: { currentStep: string }) {
           </div>
         );
       })}
+    </div>
     </div>
   );
 }

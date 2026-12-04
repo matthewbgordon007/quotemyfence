@@ -27,6 +27,7 @@ export default function DrawPage() {
   }
   const [saving, setSaving] = useState(false);
   const [removalModal, setRemovalModal] = useState(false);
+  const [drawHint, setDrawHint] = useState<string | null>(null);
 
   useEffect(() => {
     if (state.drawing && state.drawing.points.length >= 2) {
@@ -54,8 +55,10 @@ export default function DrawPage() {
   async function handleContinue() {
     if (!drawingData || drawingData.points.length < 2) {
       setRemovalModal(false);
+      setDrawHint('Draw at least one fence line on the map, then continue.');
       return;
     }
+    setDrawHint(null);
     setDrawing(drawingData);
     setShowInstructions(false);
     setRemovalModal(true);
@@ -105,14 +108,17 @@ export default function DrawPage() {
           <button
             type="button"
             onClick={handleContinue}
-            disabled={!drawingData || drawingData.points.length < 2}
+            disabled={saving}
             className="rounded-xl px-4 py-2 font-bold text-white shadow-md transition hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-50"
             style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent-secondary))' }}
           >
-            Continue
+            Continue to style
           </button>
         </div>
       </div>
+      {drawHint && (
+        <p className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900">{drawHint}</p>
+      )}
 
       {showInstructions && (
         <div className="fixed inset-0 z-[2000] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">

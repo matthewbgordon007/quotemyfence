@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import { ESTIMATE_NEW_QUOTE_QUERY } from '@/lib/estimate-session-url';
 import { OptimizedProductImage } from '@/components/OptimizedProductImage';
 import { useEstimate } from '../EstimateContext';
+import { useIsPublicDemo } from '@/components/estimate/EstimatePublicDemoChrome';
 
 export default function CompletePage() {
   const params = useParams();
@@ -12,6 +13,7 @@ export default function CompletePage() {
   const { config, state } = useEstimate();
   const { contractor, salesTeam } = config;
   const totals = state.totals;
+  const isDemo = useIsPublicDemo();
 
   return (
     <div className="mx-auto max-w-xl px-4 py-10">
@@ -25,8 +27,9 @@ export default function CompletePage() {
         </div>
         <h1 className="mt-6 text-2xl font-bold tracking-tight text-slate-800">Thank you</h1>
         <p className="mt-2 text-slate-500">
-          Your quote request has been sent to {contractor.company_name}. They will follow up with you
-          shortly.
+          {isDemo
+            ? `This is a practice quote for ${contractor.company_name}. On a live page, you and the company both get an email the moment this is sent.`
+            : `Your quote request is with ${contractor.company_name}. We emailed a confirmation${state.contact.email ? ` to ${state.contact.email}` : ''}, and their team got the same details.`}
         </p>
 
         {totals && (

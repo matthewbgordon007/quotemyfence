@@ -8,7 +8,7 @@ import {
   type FenceMapSegment,
 } from '@/lib/static-map-url';
 import { stripSupplierFromTypeName } from '@/lib/supplier-import-label';
-import { PUBLIC_DEMO_CONTRACTOR_SLUG } from '@/lib/public-demo';
+import { SITE_URL } from '@/lib/seo';
 
 function escapeHtmlAttr(s: string): string {
   return s
@@ -281,15 +281,15 @@ export async function POST(
       'color: #2563eb; text-decoration: none;'
     );
 
-    // Marketing demos shouldn't email the catalog account or fire customer follow-ups.
-    const isDemoSession =
-      (session as { is_demo?: boolean }).is_demo === true ||
-      (contractor as { slug?: string }).slug === PUBLIC_DEMO_CONTRACTOR_SLUG;
+    // Only marketing "Try demo" visits skip mail. A real quote on the same company still emails both sides.
+    const isDemoSession = (session as { is_demo?: boolean }).is_demo === true;
 
     const resendKey = process.env.RESEND_API_KEY;
     if (resendKey && !isDemoSession) {
+      try {
       const resend = new Resend(resendKey);
       const from = process.env.EMAIL_FROM || 'quotes@quotemyfence.com';
+      const leadUrl = `${SITE_URL.replace(/\/$/, '')}/dashboard/customers/${sessionId}`;
 
       const tableStyle = 'border-collapse: collapse; width: 100%; max-width: 560px; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.6; color: #333; background: #fff;';
       const thStyle = 'text-align: left; padding: 12px 16px; font-weight: 600; color: #111; border-bottom: 1px solid #e5e7eb; background: #f9fafb;';
@@ -298,8 +298,14 @@ export async function POST(
       const sectionStyle = 'padding: 24px 0; border-top: 1px solid #e5e7eb;';
       const headingStyle = 'font-size: 18px; font-weight: 600; margin: 0 0 12px 0; color: #111;';
 
+      const sendOne = async (payload: Parameters<typeof resend.emails.send>[0], who: string) => {
+        const { error } = await resend.emails.send(payload);
+        if (error) console.error(`quote submit email to ${who} failed:`, error);
+      };
+
       // Email to contractor: full quote details
-      await resend.emails.send({
+      if (typeof contractorTo === 'string' && contractorTo.includes('@')) {
+      await sendOne({
         from,
         to: contractorTo,
         subject: `New quote submitted — ${address} (${customer.first_name} ${customer.last_name})`,
@@ -337,10 +343,14 @@ export async function POST(
               <p style="margin: 0; font-size: 18px; font-weight: 600; color: #111;">${rangeText}</p>
             </div>
 
+            <p style="margin: 24px 0 0 0;"><a href="${leadUrl}" style="${linkStyle}">Open this lead in your dashboard</a></p>
             <p style="margin: 32px 0 0 0; color: #6b7280; font-size: 14px;">— ${contractor.company_name}</p>
           </div>
         `,
-      });
+      }, 'contractor');
+      } else {
+        console.error('quote submit skipped contractor email: no notification address');
+      }
 
       const salesContactHtml = headSales
         ? `
@@ -354,7 +364,8 @@ export async function POST(
         : '';
 
       // Email to customer: confirmation + sales team contact (reply goes to contractor)
-      await resend.emails.send({
+      if (typeof customer.email === 'string' && customer.email.includes('@')) {
+      await sendOne({
         from,
         to: customer.email,
         ...(customerReplyTo ? { replyTo: customerReplyTo } : {}),
@@ -379,7 +390,11 @@ export async function POST(
             <p style="margin: 32px 0 0 0; color: #6b7280; font-size: 14px;">— ${contractor.company_name}</p>
           </div>
         `,
-      });
+      }, 'customer');
+      }
+      } catch (emailErr) {
+        console.error('quote submit email failed:', emailErr);
+      }
     }
 
     return NextResponse.json({ ok: true });

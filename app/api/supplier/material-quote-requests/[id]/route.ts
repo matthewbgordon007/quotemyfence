@@ -238,8 +238,8 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
           .eq('id', id)
           .eq('supplier_contractor_id', sess.contractorId);
       }
-    } catch {
-      /* email is best-effort */
+    } catch (emailErr) {
+      console.error('material quote email failed:', emailErr);
     }
   }
 

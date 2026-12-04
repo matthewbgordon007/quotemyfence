@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { OptimizedProductImage } from '@/components/OptimizedProductImage';
 import { estimateStepPath } from '@/lib/estimate-session-url';
 import { useEstimate, type EstimateConfig } from '../EstimateContext';
+import { readApiError } from '@/lib/utils';
 
 type ReviewSelection =
   | {
@@ -117,8 +118,7 @@ export default function ReviewPage() {
         body: JSON.stringify({}),
       });
       if (!res.ok) {
-        const msg = await res.text();
-        throw new Error(msg || 'Submit failed');
+        throw new Error(await readApiError(res, 'Could not send your quote. Please try again.'));
       }
       router.push(estimateStepPath(slug, 'complete', state.sessionId));
     } catch (e) {

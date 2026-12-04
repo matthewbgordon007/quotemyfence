@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import { estimateStepPath } from '@/lib/estimate-session-url';
 import { useEstimate } from '../EstimateContext';
 import { AddressAutocomplete } from '@/components/AddressAutocomplete';
+import { readApiError } from '@/lib/utils';
 
 export default function LocationPage() {
   const router = useRouter();
@@ -65,8 +66,7 @@ export default function LocationPage() {
         }),
       });
       if (!res.ok) {
-        const msg = await res.text();
-        throw new Error(msg || 'Failed to save address');
+        throw new Error(await readApiError(res, 'Could not save that address. Please try again.'));
       }
       setProperty({
         formattedAddress: trimmed,
