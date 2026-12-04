@@ -18,13 +18,18 @@ const nextConfig = {
     return [
       {
         source: '/estimate/demo-fence-inc/:path*',
-        destination: '/estimate/fms/:path*?demo=1',
-        permanent: true,
+        destination: '/estimate/gordonlandscaping/:path*?demo=1',
+        permanent: false,
       },
       {
         source: '/estimate/demo-fence/:path*',
-        destination: '/estimate/fms/:path*?demo=1',
-        permanent: true,
+        destination: '/estimate/gordonlandscaping/:path*?demo=1',
+        permanent: false,
+      },
+      {
+        source: '/estimate/fms/:path*',
+        destination: '/estimate/gordonlandscaping/:path*?demo=1',
+        permanent: false,
       },
     ];
   },
