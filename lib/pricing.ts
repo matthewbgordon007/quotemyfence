@@ -1,8 +1,7 @@
 /**
  * Server-side pricing engine.
- * Contractor sets single prices. Customer sees a configurable ±range% on their quote.
- * Input: total_length_ft, product_option_id, gate counts, has_removal, pricing_rules.
- * Output: { subtotal_low, subtotal_high, total_low, total_high } (±range% of actual).
+ * Contractor sets one price. The homeowner sees a band about as wide as the range
+ * they set, shifted so the real price sits on the lower side and the ends are uneven.
  */
 
 const DEFAULT_QUOTE_RANGE_PCT = Number(process.env.DEFAULT_QUOTE_RANGE_PCT ?? 5); // percent
@@ -80,9 +79,15 @@ export function calculatePricing(input: PricingInput): PricingResult {
     : Number.isFinite(DEFAULT_QUOTE_RANGE_PCT)
       ? Math.max(0, Math.min(50, DEFAULT_QUOTE_RANGE_PCT))
       : 5;
-  const range = subtotalActual * (quoteRangePct / 100);
-  const subtotal_low = Math.round((subtotalActual - range) * 100) / 100;
-  const subtotal_high = Math.round((subtotalActual + range) * 100) / 100;
+  const seed = [
+    input.product_option_id,
+    length.toFixed(2),
+    String(singleQty),
+    String(doubleQty),
+    has_removal ? '1' : '0',
+    subtotalActual.toFixed(2),
+  ].join('|');
+  const { low: subtotal_low, high: subtotal_high } = customerFacingBand(subtotalActual, quoteRangePct, seed);
   const taxRate = Number.isFinite(DEFAULT_ESTIMATE_TAX_RATE)
     ? Math.max(0, DEFAULT_ESTIMATE_TAX_RATE)
     : 13;
@@ -108,4 +113,59 @@ export function calculatePricing(input: PricingInput): PricingResult {
       removal_high: Math.round(removal * 100) / 100,
     },
   };
+}
+
+function hashSeed(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+/**
+ * A band whose width follows the contractor's range, with the real price in the
+ * lower portion. The same job always gets the same numbers. A different job
+ * shifts a little, so the ends are not a perfect split.
+ */
+function customerFacingBand(actual: number, rangePct: number, seedText: string): { low: number; high: number } {
+  const price = Math.round(Math.max(0, actual) * 100) / 100;
+  if (!(price > 0) || !(rangePct > 0)) return { low: price, high: price };
+
+  const half = price * (rangePct / 100);
+  const width = half * 2;
+  const seed = hashSeed(seedText);
+  const slot = (seed % 1000) / 999;
+  const position = 0.22 + slot * 0.14;
+  const extraDollars = 3 + ((seed >>> 12) % 17);
+  const wholeDollars = price >= 80;
+  let low = price - position * width;
+  let high = low + width + (wholeDollars ? extraDollars : extraDollars / 20);
+  if (wholeDollars) {
+    low = Math.round(low);
+    high = Math.round(high);
+  } else {
+    low = Math.round(low * 100) / 100;
+    high = Math.round(high * 100) / 100;
+  }
+  if (low < 0) low = 0;
+  if (low >= price) {
+    low = wholeDollars
+      ? Math.max(0, Math.floor(price - Math.max(1, half * 0.25)))
+      : Math.max(0, Math.round((price - half * 0.25) * 100) / 100);
+  }
+  if (high <= price) {
+    high = wholeDollars
+      ? Math.ceil(price + Math.max(1, half))
+      : Math.round((price + half) * 100) / 100;
+  }
+  const span = high - low;
+  const where = span > 0 ? (price - low) / span : 1;
+  if (where > 0.4) {
+    const target = (price - low) / 0.32;
+    high = wholeDollars ? Math.round(low + target) : Math.round((low + target) * 100) / 100;
+  }
+  if (high <= low) high = low + (wholeDollars ? 1 : 0.01);
+  return { low, high };
 }

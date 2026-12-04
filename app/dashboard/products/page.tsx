@@ -654,16 +654,16 @@ export default function ProductsPage() {
                 id="products-quote-range-title"
                 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl"
               >
-                Price range shown to customers (±%)
+                Price range shown to customers
               </h2>
               <p className="max-w-2xl text-sm leading-relaxed text-slate-600">
-                This controls how wide the low–high band is on instant quotes and emails, around your base per-foot and
-                gate pricing. Set it here alongside your catalog prices.
+                This sets how wide the band is on the instant quote. The price you actually send sits on the lower
+                side of that band, so it reads as the better number. The ends are uneven on purpose.
               </p>
             </div>
             <div className="shrink-0 rounded-xl border border-blue-200/90 bg-white/90 p-4 shadow-sm backdrop-blur-sm sm:min-w-[200px]">
               <label htmlFor="products-quote-range-pct" className="block text-sm font-semibold text-slate-800">
-                Range ± (%)
+                Range width (%)
               </label>
               <input
                 id="products-quote-range-pct"

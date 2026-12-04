@@ -16,7 +16,7 @@ export const HELP_TOPICS: HelpTopic[] = [
   },
   {
     words: ['range', 'low', 'high', 'percent', 'band', 'plus minus'],
-    say: 'Customers see a low-to-high range around your prices. The width is Range ± (%) at the top of Products, from 0 to 50. At 0 the two numbers match. It applies to the instant quote the homeowner sees. A price you type on a style is the base the range is built from.',
+    say: 'Customers see a low-to-high range on the instant quote. The width is set at the top of Products, from 0 to 50. The finished price sits on the lower side of that band, and the two ends are not a perfect split, so the quote they get later feels like the better number. At 0 the two numbers match.',
   },
   {
     words: ['deposit', 'down payment'],
@@ -92,7 +92,7 @@ export const HELP_TOPICS: HelpTopic[] = [
   },
   {
     words: ['supplier', 'suppliers', 'linked', 'material request', 'contractor quote'],
-    say: 'A contractor links a supplier, then sends a layout as a material request. The supplier opens it under Contractor quotes, pastes the list from their own sheet, and marks it Quoted. The contractor sees the answer under Requests.',
+    say: 'A supplier shares a supply link. A contractor picks a product, types the feet and gates, and leaves their contact info. That job shows up under Supply leads. The supplier prices materials on their own sheet. A drawing sent from a linked contractor still lands under Layouts, where the supplier pastes their list.',
     href: '/dashboard/supplier/contractor-quotes',
   },
   {

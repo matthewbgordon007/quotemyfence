@@ -31,13 +31,13 @@ const PAGES: PageGuide[] = [
     phrases: ['material request', 'contractor quote', 'contractor quotes', 'supplier request'],
     href: '/dashboard/supplier/contractor-quotes',
     title: 'Contractor quotes',
-    how: 'Contractor quotes lists layouts sent to you. Open a row for the drawing, the product, and the material list.',
+    how: 'Layouts are drawings a contractor sent. Open a row, paste the list from your own sheet, and mark it quoted. Jobs from your public supply link are under Supply leads.',
   },
   {
     phrases: ['supplier home', 'supplier dashboard'],
     href: '/dashboard/supplier',
     title: 'Supplier home',
-    how: 'Supplier home shows new requests and the contractors linked to you.',
+    how: 'Supplier home is the link you send contractors. They pick a product, feet, and gates. Those jobs show up under Supply leads. You price materials on your own sheet.',
   },
   {
     phrases: ['my request', 'requests'],

@@ -89,9 +89,9 @@ export function ContractorQuotesClient() {
         }}
       >
         <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">Supplier workspace</p>
-        <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Contractor quotes</h1>
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Layouts</h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-          Layouts contractors sent you. Open a row for the drawing and the product, paste the list from your own sheet, and mark it quoted.
+          Drawings a linked contractor sent. Open one, paste the list from your own sheet, and mark it quoted. New jobs from your supply link live under Supply leads.
         </p>
         {unreadCount > 0 && (
           <p className="mt-3 inline-flex items-center rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-800">

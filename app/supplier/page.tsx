@@ -92,22 +92,22 @@ export default function SupplierLandingPage() {
             </div>
 
             <h1 className="mt-6 max-w-3xl text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
-              Power your supply side with a{' '}
+              Give every contractor a link that{' '}
               <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-600 bg-clip-text text-transparent">
-                workspace built for suppliers
+                sends you the job
               </span>
             </h1>
 
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
-              Everything contractors get—plus supplier-only tools for quotes, relationships, and materials. Sign in or
-              start fresh in seconds.
+              They pick a product from your catalog, type the feet and the gates, and leave their number. You price
+              materials on your own sheet. A calculator built to your specs is a separate add-on.
             </p>
 
             <div className="mt-10 grid gap-4 sm:grid-cols-3">
               <FeatureCard
                 accent="blue"
-                title="Contractor Quotes"
-                description="Track and respond to contractor quote requests in one focused view."
+                title="A link they will use"
+                description="Product, feet, gates, and a phone number. The job lands on your desk the same day."
                 icon={
                   <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -116,8 +116,8 @@ export default function SupplierLandingPage() {
               />
               <FeatureCard
                 accent="indigo"
-                title="Contractor Management"
-                description="Keep contractor relationships, status, and details organized as you scale."
+                title="Your catalog, their order"
+                description="The page uses the products you already keep. Adobe PVC, chain link, whatever you sell."
                 icon={
                   <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -126,8 +126,8 @@ export default function SupplierLandingPage() {
               />
               <FeatureCard
                 accent="sky"
-                title="Your own material list"
-                description="Paste the list you already build. Contractors see it on the request, with a PDF if you attach one."
+                title="Your sheet stays yours"
+                description="Price the job the way you already do. A calculator matched to your specs is optional, and separate."
                 icon={
                   <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />

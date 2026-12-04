@@ -428,6 +428,16 @@ export default function SuppliersPage() {
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
+                    {linked && s.slug ? (
+                      <a
+                        href={`/supply/${s.slug}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-slate-800"
+                      >
+                        Request materials
+                      </a>
+                    ) : null}
                     {linked && (
                       <button
                         type="button"

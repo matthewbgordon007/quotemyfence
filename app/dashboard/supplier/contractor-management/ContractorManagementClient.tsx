@@ -66,10 +66,9 @@ export function ContractorManagementClient() {
     <div className="mx-auto max-w-5xl space-y-10 pb-10">
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">Supplier workspace</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Contractor management</h1>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Contractors</h1>
         <p className="mt-2 max-w-2xl text-sm text-slate-600">
-          Contractors who linked your company appear here. Use Contractor Quotes for material layout requests and quote
-          responses.
+          Companies that linked you. They can also use your supply link without an account. Layouts they draw still land under Layouts.
         </p>
         <Link
           href="/dashboard/supplier"

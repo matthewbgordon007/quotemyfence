@@ -88,13 +88,18 @@ const supplierOverviewLink = {
 
 const supplierToolLinks = [
   {
+    href: '/dashboard/supplier/supply-leads',
+    label: 'Supply leads',
+    icon: <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" />,
+  },
+  {
     href: '/dashboard/supplier/contractor-quotes',
-    label: 'Contractor Quotes',
+    label: 'Layouts',
     icon: <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 3.75h-9A2.25 2.25 0 0 0 5.25 6v12A2.25 2.25 0 0 0 7.5 20.25h9A2.25 2.25 0 0 0 18.75 18V6A2.25 2.25 0 0 0 16.5 3.75ZM8.25 8.25h7.5m-7.5 3h7.5m-7.5 3h4.5" />,
   },
   {
     href: '/dashboard/supplier/contractor-management',
-    label: 'Contractor Management',
+    label: 'Contractors',
     icon: <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.5a9.58 9.58 0 0 0 3.75.75c2.2 0 4.22-.74 5.81-1.99a4.5 4.5 0 0 0-8.22-2.78M15 19.5v-.3c0-1.08-.26-2.1-.72-3M15 19.5A12.7 12.7 0 0 1 9 21c-3.05 0-5.84-1.08-8-2.87v-.18a6.75 6.75 0 0 1 12.53-3.75M10.5 6.75a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />,
   },
 ];
