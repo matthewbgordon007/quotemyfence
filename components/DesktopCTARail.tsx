@@ -30,11 +30,11 @@ export function DesktopCTARail() {
         className="pointer-events-auto w-52 rounded-[1.6rem] bg-white/80 p-4 text-slate-800 shadow-[0_20px_50px_-24px_rgba(37,99,235,0.55)] backdrop-blur-xl"
         style={{ x, y, scale }}
       >
-        <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-blue-700/70">Ready</p>
+        <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-slate-500">Ready</p>
         <div className="mt-3 flex flex-col gap-2">
           <a
             href={DEMO_URL}
-            className="rounded-full bg-blue-600 px-3 py-2.5 text-center text-sm font-semibold text-white shadow-md shadow-blue-600/30 transition hover:bg-blue-500"
+            className="rounded-full bg-slate-950 px-3 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-slate-800"
           >
             Try demo
           </a>

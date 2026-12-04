@@ -99,21 +99,21 @@ function ChainLink() {
 export function FenceBackdrop({ sparse = false }: { sparse?: boolean }) {
   return (
     <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden>
-      <Mark className="left-[-2rem] top-28 w-[18rem] -rotate-6 text-sky-600/80 sm:w-[24rem]" label="Chain link">
+      <Mark className="left-[-2rem] top-28 w-[18rem] -rotate-6 text-[#5c6d84]/90 sm:w-[24rem]" label="Chain link">
         <ChainLink />
       </Mark>
-      <Mark className="right-[-1rem] top-[34rem] w-[17rem] rotate-3 text-amber-800/75 sm:w-[22rem]" label="Pressure treated">
+      <Mark className="right-[-1rem] top-[34rem] w-[17rem] rotate-3 text-[#6d655c]/85 sm:w-[22rem]" label="Pressure treated">
         <PressureTreated />
       </Mark>
       {!sparse && (
         <>
-          <Mark className="left-[-1rem] top-[78rem] w-[17rem] -rotate-2 text-sky-700/75 sm:w-[22rem]" label="PVC">
+          <Mark className="left-[-1rem] top-[78rem] w-[17rem] -rotate-2 text-[#7d8b9e] sm:w-[22rem]" label="PVC">
             <Pvc />
           </Mark>
-          <Mark className="right-[-1rem] top-[118rem] w-[18rem] rotate-2 text-indigo-600/70 sm:w-[23rem]" label="Shadow box">
+          <Mark className="right-[-1rem] top-[118rem] w-[18rem] rotate-2 text-[#3e4c60]/90 sm:w-[23rem]" label="Shadow box">
             <ShadowBox />
           </Mark>
-          <Mark className="left-[-2rem] top-[162rem] w-[18rem] -rotate-3 text-indigo-500/70 sm:w-[24rem]" label="Hybrid">
+          <Mark className="left-[-2rem] top-[162rem] w-[18rem] -rotate-3 text-[#4a596e]/90 sm:w-[24rem]" label="Hybrid">
             <Hybrid />
           </Mark>
         </>

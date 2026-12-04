@@ -13,8 +13,8 @@ function FeatureCard({
   icon: ReactNode;
 }) {
   return (
-    <div className="rounded-[1.6rem] bg-white/75 p-6 shadow-[0_18px_40px_-28px_rgba(37,99,235,0.5)] backdrop-blur">
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 text-white shadow-md shadow-blue-500/30">
+    <div className="rounded-[1.6rem] bg-white/80 p-6 shadow-[0_18px_40px_-28px_rgba(20,24,32,0.22)] backdrop-blur">
+      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-950 text-white">
         {icon}
       </div>
       <p className="mt-5 font-medium text-slate-950">{title}</p>
@@ -25,17 +25,16 @@ function FeatureCard({
 
 export default function SupplierLandingPage() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#eef3fb] text-slate-900">
+    <div className="relative min-h-screen overflow-hidden bg-[#e4e7ee] text-slate-900">
       <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="absolute -left-24 top-[-6rem] h-[32rem] w-[32rem] rounded-full bg-sky-300/70 blur-3xl" />
-        <div className="absolute right-[-6rem] top-16 h-[26rem] w-[26rem] rounded-full bg-indigo-300/55 blur-3xl" />
-        <div className="absolute bottom-0 left-1/3 h-[22rem] w-[22rem] rounded-full bg-amber-200/50 blur-3xl" />
+        <div className="absolute -left-24 top-[-6rem] h-[32rem] w-[32rem] rounded-full bg-[#b7c3d4]/80 blur-3xl" />
+        <div className="absolute right-[-6rem] top-16 h-[26rem] w-[26rem] rounded-full bg-[#c5cedb]/90 blur-3xl" />
       </div>
       <FenceBackdrop sparse />
       <SiteNav />
 
       <main className="relative mx-auto max-w-5xl px-4 pb-24 pt-32 sm:px-6 lg:px-8">
-        <p className="inline-flex rounded-full bg-white/70 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.22em] text-blue-700 shadow-sm">Supplier portal</p>
+        <p className="inline-flex rounded-full bg-white/80 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500 shadow-sm">Supplier portal</p>
         <h1 className="mt-5 max-w-3xl font-serif text-5xl leading-[1.02] tracking-tight text-slate-950 sm:text-6xl">
           Give every contractor a link that sends you the job.
         </h1>
@@ -77,7 +76,7 @@ export default function SupplierLandingPage() {
         <div className="mt-12 flex flex-col gap-3 sm:flex-row">
           <Link
             href="/supplier/signup"
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-blue-600 px-6 text-sm font-semibold text-white shadow-[0_12px_30px_-12px_rgba(37,99,235,0.8)] transition hover:bg-blue-500"
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-slate-950 px-6 text-sm font-semibold text-white transition hover:bg-slate-800"
           >
             Create supplier account
           </Link>
@@ -93,7 +92,7 @@ export default function SupplierLandingPage() {
           <p className="text-sm text-slate-600">
             <span className="font-medium text-slate-950">Fence contractor?</span> Use the company dashboard.
           </p>
-          <Link href="/login" className="text-sm font-medium text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-800">
+          <Link href="/login" className="text-sm font-medium text-slate-950 underline decoration-slate-300 underline-offset-4 hover:decoration-slate-950">
             Contractor login
           </Link>
         </div>

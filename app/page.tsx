@@ -109,7 +109,7 @@ const websiteJsonLd = {
 };
 
 const lightBtn =
-  'inline-flex min-h-12 items-center justify-center rounded-full bg-blue-600 px-6 text-sm font-semibold text-white shadow-[0_12px_30px_-12px_rgba(37,99,235,0.8)] transition hover:bg-blue-500';
+  'inline-flex min-h-12 items-center justify-center rounded-full bg-slate-950 px-6 text-sm font-semibold text-white shadow-[0_12px_30px_-14px_rgba(15,18,24,0.55)] transition hover:bg-slate-800';
 const ghostBtn =
   'inline-flex min-h-12 items-center justify-center rounded-full bg-white/80 px-6 text-sm font-semibold text-slate-800 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.45)] backdrop-blur transition hover:bg-white';
 const inkBtn = lightBtn;
@@ -127,13 +127,12 @@ export default function HomePage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#eef3fb] text-slate-900">
+    <div className="relative min-h-screen overflow-hidden bg-[#e4e7ee] text-slate-900">
       <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="absolute -left-24 top-[-6rem] h-[34rem] w-[34rem] rounded-full bg-sky-300/70 blur-3xl" />
-        <div className="absolute right-[-6rem] top-10 h-[28rem] w-[28rem] rounded-full bg-indigo-300/55 blur-3xl" />
-        <div className="absolute left-1/3 top-[42rem] h-[26rem] w-[26rem] rounded-full bg-amber-200/50 blur-3xl" />
-        <div className="absolute bottom-20 right-0 h-[32rem] w-[32rem] rounded-full bg-blue-200/70 blur-3xl" />
-        <div className="absolute bottom-[28rem] left-[-4rem] h-[22rem] w-[22rem] rounded-full bg-violet-200/50 blur-3xl" />
+        <div className="absolute -left-24 top-[-8rem] h-[36rem] w-[36rem] rounded-full bg-[#b7c3d4]/80 blur-3xl" />
+        <div className="absolute right-[-10rem] top-10 h-[30rem] w-[30rem] rounded-full bg-[#c5cedb]/90 blur-3xl" />
+        <div className="absolute left-1/3 top-[46rem] h-[28rem] w-[28rem] rounded-full bg-white/70 blur-3xl" />
+        <div className="absolute bottom-0 right-[-4rem] h-[32rem] w-[32rem] rounded-full bg-[#aebaca]/70 blur-3xl" />
       </div>
       <FenceBackdrop />
       <JsonLd data={organizationJsonLd} />
@@ -145,10 +144,10 @@ export default function HomePage() {
         <section id="hero" className="scroll-mt-28">
           <div className="mx-auto grid w-full max-w-6xl items-end gap-14 px-4 pb-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:pb-24">
             <div>
-              <p className="inline-flex rounded-full bg-white/70 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.22em] text-blue-700 shadow-sm backdrop-blur">Fence quote software</p>
+              <p className="inline-flex rounded-full bg-white/80 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500 shadow-sm backdrop-blur">Fence quote software</p>
               <h1 className="mt-5 font-serif text-[2.7rem] leading-[1.02] tracking-tight text-slate-950 sm:text-6xl lg:text-[4.4rem]">
                 Instant estimates.
-                <span className="block bg-gradient-to-r from-blue-600 via-indigo-500 to-sky-500 bg-clip-text text-transparent">Leads that already want the job.</span>
+                <span className="block text-[#2c3e56]">Leads that already want the job.</span>
               </h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
                 Homeowners draw the fence on a satellite map, pick styles and heights, and see a real price from your
@@ -165,8 +164,8 @@ export default function HomePage() {
               <p className="mt-4 text-xs tracking-wide text-slate-500">No signup. The demo is the product.</p>
             </div>
             <div className="relative">
-              <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-blue-400/40 via-indigo-300/30 to-amber-200/40 blur-2xl" aria-hidden />
-              <div className="overflow-hidden rounded-[2rem] bg-white/80 p-3 shadow-[0_30px_80px_-36px_rgba(37,99,235,0.55)] backdrop-blur">
+              <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-[#8fa0b8]/50 blur-2xl" aria-hidden />
+              <div className="overflow-hidden rounded-[2rem] bg-white/85 p-3 shadow-[0_30px_70px_-36px_rgba(20,22,28,0.35)] backdrop-blur">
                 <img src="/images/screenshots/app-10.png" alt="Quote review in QuoteMyFence" className="block w-full rounded-[1.4rem]" />
               </div>
             </div>
@@ -180,9 +179,9 @@ export default function HomePage() {
               ['24/7', 'Quotes while you sleep', 'Homeowners price the job nights and weekends. The pipeline keeps filling.'],
               ['$199.99', 'CAD / month', 'Promo pricing. No long contract. Cancel when you want.'],
             ].map(([kicker, title, body]) => (
-              <div key={title} className="rounded-[1.8rem] bg-white/75 px-6 py-8 shadow-[0_18px_50px_-28px_rgba(37,99,235,0.45)] backdrop-blur">
+              <div key={title} className="rounded-[1.8rem] bg-white/80 px-6 py-8 shadow-[0_18px_40px_-28px_rgba(20,22,28,0.28)] backdrop-blur">
                 <p className="font-serif text-4xl text-slate-950 sm:text-5xl">{kicker}</p>
-                <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.22em] text-blue-700/80">{title}</p>
+                <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500">{title}</p>
                 <p className="mt-2 max-w-xs text-sm leading-relaxed text-slate-600">{body}</p>
               </div>
             ))}
@@ -192,7 +191,7 @@ export default function HomePage() {
         <section id="spotlight" className="scroll-mt-28">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-28">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-blue-700/70">The website, working</p>
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500">The website, working</p>
               <h2 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-slate-950 sm:text-5xl">
                 Your site becomes a desk that never closes.
               </h2>
@@ -233,16 +232,16 @@ export default function HomePage() {
 
         <section id="setup" className="scroll-mt-28">
           <div className="mx-auto max-w-6xl px-4 pb-8 sm:px-6 lg:px-8">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-blue-700/70">How it works</p>
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500">How it works</p>
             <h2 className="mt-3 max-w-xl font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl">Live in three steps.</h2>
             <ol className="mt-10 grid gap-4 sm:grid-cols-3">
               {[
-                ['01', 'from-sky-100 to-white', 'Add your branded link', 'Website, ads, truck, email. One link opens your quote tool.'],
-                ['02', 'from-indigo-100 to-white', 'Load the catalog', 'Vinyl, wood, chain link, gates, heights, and the prices you already bid.'],
-                ['03', 'from-amber-100 to-white', 'Go live', 'Drawings, contact info, and footage land in the dashboard.'],
-              ].map(([n, wash, title, body]) => (
-                <li key={n} className={`rounded-[1.8rem] bg-gradient-to-br ${wash} p-7 shadow-[0_18px_40px_-28px_rgba(30,64,175,0.45)]`}>
-                  <p className="font-serif text-3xl text-blue-700/70">{n}</p>
+                ['01', 'Add your branded link', 'Website, ads, truck, email. One link opens your quote tool.'],
+                ['02', 'Load the catalog', 'Vinyl, wood, chain link, gates, heights, and the prices you already bid.'],
+                ['03', 'Go live', 'Drawings, contact info, and footage land in the dashboard.'],
+              ].map(([n, title, body]) => (
+                <li key={n} className="rounded-[1.8rem] bg-white/85 p-7 shadow-[0_18px_40px_-28px_rgba(20,22,28,0.2)]">
+                  <p className="font-serif text-3xl text-[#5c6d84]">{n}</p>
                   <h3 className="mt-6 text-lg font-semibold text-slate-950">{title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{body}</p>
                 </li>
@@ -254,7 +253,7 @@ export default function HomePage() {
         <section id="homeowner" className="scroll-mt-28">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-blue-700/70">For the homeowner</p>
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500">For the homeowner</p>
               <h2 className="mt-3 font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl">Find the yard. Draw the line. See the price.</h2>
             </div>
             <ol className="mt-10 grid gap-4 sm:grid-cols-3">
@@ -263,8 +262,8 @@ export default function HomePage() {
                 ['Draw', 'They trace the fence, the gates, the whole job.'],
                 ['Price', 'They see a range from your pricing before they ever call.'],
               ].map(([title, body], i) => (
-                <li key={title} className="rounded-[1.8rem] bg-white/70 p-7 shadow-[0_18px_40px_-28px_rgba(30,64,175,0.4)] backdrop-blur">
-                  <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-blue-600/80">0{i + 1}</p>
+                <li key={title} className="rounded-[1.8rem] bg-white/80 p-7 shadow-[0_18px_40px_-28px_rgba(20,22,28,0.2)] backdrop-blur">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#5c6d84]">0{i + 1}</p>
                   <h3 className="mt-3 text-lg font-semibold">{title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{body}</p>
                 </li>
@@ -275,8 +274,8 @@ export default function HomePage() {
 
         <section id="demo" className="scroll-mt-28 py-10 sm:py-16">
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="overflow-hidden rounded-[2.2rem] bg-gradient-to-br from-blue-600 via-indigo-500 to-sky-400 p-6 shadow-[0_30px_80px_-36px_rgba(37,99,235,0.7)] sm:p-10">
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/80">Demo video</p>
+            <div className="overflow-hidden rounded-[2.2rem] bg-[#1c1f26] p-6 shadow-[0_30px_70px_-36px_rgba(15,18,24,0.55)] sm:p-10">
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-400">Demo video</p>
               <h2 className="mt-3 font-serif text-4xl tracking-tight text-white sm:text-5xl">Watch the quote happen.</h2>
               <div className="mt-8 overflow-hidden rounded-[1.6rem] bg-white/15 p-2 shadow-inner">
                 <AutoplayOnViewVideo src="/videos/QuoteProcess.mp4" className="w-full rounded-[1.2rem]" />
@@ -301,7 +300,7 @@ export default function HomePage() {
 
         <section id="dashboard" className="scroll-mt-28">
           <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-blue-700/70">Dashboard</p>
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500">Dashboard</p>
             <h2 className="mt-3 max-w-2xl font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl">The actual product. Not a mockup.</h2>
             <p className="mt-4 max-w-xl text-slate-600">Leads, quotes, and the catalog live in one place. These are screens from the app.</p>
             <div className="mt-12 grid gap-5 sm:grid-cols-2">
@@ -311,7 +310,7 @@ export default function HomePage() {
                 ['/images/screenshots/app-15.png', 'Fence segments'],
                 ['/images/screenshots/app-03.png', 'Products and catalog'],
               ].map(([src, alt]) => (
-                <div key={src} className="overflow-hidden rounded-[1.8rem] bg-white/80 p-3 shadow-[0_20px_50px_-30px_rgba(37,99,235,0.45)]">
+                <div key={src} className="overflow-hidden rounded-[1.8rem] bg-white/85 p-3 shadow-[0_20px_50px_-30px_rgba(20,22,28,0.28)]">
                   <FadeInScreenshot src={src} alt={alt} />
                 </div>
               ))}
@@ -325,15 +324,15 @@ export default function HomePage() {
 
         <section id="features" className="scroll-mt-28">
           <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-blue-700/70">Why fence companies use it</p>
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500">Why fence companies use it</p>
             <h2 className="mt-3 max-w-2xl font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl">Built for fence sales.</h2>
             <div className="mt-10 grid gap-4 md:grid-cols-3">
               {[
-                ['Satellite drawing', 'They draw on the map. You get real footage and a layout.', 'from-sky-100/90 to-white'],
-                ['Your brand, your prices', 'Logo, colors, and catalog. Customers see your company.', 'from-indigo-100/90 to-white'],
-                ['Hotter leads', 'Name, phone, email, and the drawing, so the follow-up is short.', 'from-amber-100/80 to-white'],
-              ].map(([title, body, wash]) => (
-                <div key={title} className={`rounded-[1.8rem] bg-gradient-to-br ${wash} p-7 shadow-[0_18px_40px_-28px_rgba(30,64,175,0.4)]`}>
+                ['Satellite drawing', 'They draw on the map. You get real footage and a layout.'],
+                ['Your brand, your prices', 'Logo, colors, and catalog. Customers see your company.'],
+                ['Hotter leads', 'Name, phone, email, and the drawing, so the follow-up is short.'],
+              ].map(([title, body]) => (
+                <div key={title} className="rounded-[1.8rem] bg-white/85 p-7 shadow-[0_18px_40px_-28px_rgba(20,22,28,0.2)]">
                   <h3 className="text-lg font-semibold text-slate-950">{title}</h3>
                   <p className="mt-2 text-slate-600">{body}</p>
                 </div>
@@ -344,7 +343,7 @@ export default function HomePage() {
 
         <section id="get-started" className="scroll-mt-28">
           <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-            <div className="rounded-[2.2rem] bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-700 p-8 text-white shadow-[0_30px_80px_-36px_rgba(30,58,138,0.7)] sm:p-12">
+            <div className="rounded-[2.2rem] bg-[#1c1f26] p-8 text-white shadow-[0_30px_70px_-36px_rgba(15,18,24,0.5)] sm:p-12">
             <h2 className="font-serif text-4xl tracking-tight sm:text-5xl">From signup to a live quote page.</h2>
             <ol className="mt-10 grid gap-4 md:grid-cols-3">
               {[
@@ -353,14 +352,14 @@ export default function HomePage() {
                 ['03', 'Start winning jobs', 'Leads arrive with drawings and measurements.'],
               ].map(([n, title, body]) => (
                 <li key={n} className="rounded-[1.5rem] bg-white/10 p-6 backdrop-blur">
-                  <p className="font-serif text-3xl text-sky-200">{n}</p>
+                  <p className="font-serif text-3xl text-[#9aabbf]">{n}</p>
                   <h3 className="mt-4 text-lg font-semibold">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-blue-100">{body}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">{body}</p>
                 </li>
               ))}
             </ol>
             <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-              <Link href="/signup" className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-blue-800 shadow-lg transition hover:bg-blue-50">
+              <Link href="/signup" className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-slate-950 shadow-lg transition hover:bg-slate-100">
                 Create an account
               </Link>
               <a href={DEMO_URL} className="inline-flex min-h-12 items-center justify-center rounded-full bg-white/15 px-6 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/25">
@@ -373,16 +372,16 @@ export default function HomePage() {
 
         <section id="testimonials" className="scroll-mt-28">
           <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-blue-700/70">Testimonials</p>
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500">Testimonials</p>
             <h2 className="mt-3 font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl">What crews say.</h2>
             <TestimonialsCarousel items={testimonials} />
           </div>
         </section>
 
         <section id="pricing" className="scroll-mt-28 px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto grid w-full max-w-6xl items-end gap-10 rounded-[2.2rem] bg-white/75 px-6 py-12 shadow-[0_24px_60px_-36px_rgba(37,99,235,0.4)] backdrop-blur sm:px-10 lg:grid-cols-[1fr_auto] lg:px-12">
+          <div className="mx-auto grid w-full max-w-6xl items-end gap-10 rounded-[2.2rem] bg-white/85 px-6 py-12 shadow-[0_24px_50px_-36px_rgba(20,22,28,0.28)] backdrop-blur sm:px-10 lg:grid-cols-[1fr_auto] lg:px-12">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-blue-700/70">Pricing</p>
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500">Pricing</p>
               <h2 className="mt-3 font-serif text-5xl tracking-tight text-slate-950 sm:text-6xl">$199.99</h2>
               <p className="mt-2 text-sm uppercase tracking-[0.22em] text-slate-500">CAD / month</p>
               <p className="mt-5 max-w-md text-slate-600">
@@ -402,7 +401,7 @@ export default function HomePage() {
 
         <section id="faq" className="scroll-mt-28">
           <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-blue-700/70">FAQ</p>
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500">FAQ</p>
             <h2 className="mt-3 font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl">Questions, answered.</h2>
             <div className="mt-10">
               <FAQAccordion items={faqs} />
@@ -411,13 +410,13 @@ export default function HomePage() {
         </section>
 
         <section id="contact" className="scroll-mt-28 px-4 pb-8 sm:px-6 lg:px-8">
-          <div className="mx-auto w-full max-w-6xl rounded-[2.2rem] bg-gradient-to-br from-blue-600 via-indigo-500 to-sky-400 px-6 py-14 shadow-[0_30px_80px_-36px_rgba(37,99,235,0.65)] sm:px-10">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/80">Contact</p>
+          <div className="mx-auto w-full max-w-6xl rounded-[2.2rem] bg-[#1c1f26] px-6 py-14 shadow-[0_30px_70px_-36px_rgba(15,18,24,0.5)] sm:px-10">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-400">Contact</p>
             <h2 className="mt-3 max-w-xl font-serif text-4xl tracking-tight text-white sm:text-5xl">
               Want a walkthrough before you put it on the site?
             </h2>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href={SCHEDULE_CALL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-blue-700 shadow-lg transition hover:bg-blue-50">
+              <a href={SCHEDULE_CALL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-slate-950 shadow-lg transition hover:bg-slate-100">
                 Book a call
               </a>
               <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-12 items-center justify-center rounded-full bg-white/20 px-6 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/30">

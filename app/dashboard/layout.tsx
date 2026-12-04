@@ -83,7 +83,7 @@ export default async function DashboardLayout({
               {c?.company_name || 'QuoteMyFence'}
             </div>
             {isSupplier && (
-              <span className="shrink-0 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-blue-800">
+              <span className="shrink-0 rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-slate-700">
                 Supplier
               </span>
             )}
@@ -93,7 +93,7 @@ export default async function DashboardLayout({
 
       {/* Desktop Sidebar */}
       <aside className="hidden min-h-0 w-[16.5rem] shrink-0 flex-col border-r border-white/70 bg-white/75 text-slate-700 backdrop-blur-xl md:flex">
-        <div className="relative flex shrink-0 items-center gap-3 overflow-hidden border-b border-white/70 bg-gradient-to-br from-sky-100/80 via-white to-indigo-100/70 p-4">
+        <div className="relative flex shrink-0 items-center gap-3 overflow-hidden border-b border-slate-200/80 bg-white p-4">
           {c?.logo_url ? (
             <img
               src={c.logo_url}
@@ -119,7 +119,7 @@ export default async function DashboardLayout({
             <div className="flex min-w-0 items-center gap-2">
               <span className="truncate font-semibold tracking-tight text-slate-900">{c?.company_name}</span>
               {isSupplier && (
-                <span className="shrink-0 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-blue-800">
+                <span className="shrink-0 rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-slate-700">
                   Supplier
                 </span>
               )}
@@ -140,7 +140,7 @@ export default async function DashboardLayout({
           {!billingActive && !isSupplier ? (
             <FreeContractorOnboarding variant="sidebar" />
           ) : (
-            <div className="rounded-2xl bg-gradient-to-br from-sky-100 to-white p-3 text-xs text-slate-600 shadow-sm">
+            <div className="rounded-2xl bg-white p-3 text-xs text-slate-600 shadow-sm">
               <p className="font-medium text-slate-900">{c?.company_name || 'QuoteMyFence'}</p>
               <p className="mt-1">Workspace live</p>
             </div>
@@ -151,7 +151,7 @@ export default async function DashboardLayout({
       {/* Main Content Area */}
       <main
         id="main-content"
-        className="relative min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-none bg-[#eef3fb] p-4 pb-32 [-webkit-overflow-scrolling:touch] md:p-8 md:pb-8"
+        className="relative min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-none bg-[#e4e7ee] p-4 pb-32 [-webkit-overflow-scrolling:touch] md:p-8 md:pb-8"
       >
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-40"
@@ -169,7 +169,7 @@ export default async function DashboardLayout({
 
       {/* Mobile Bottom Nav */}
       <div
-        className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/70 bg-white/90 pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_40px_-24px_rgba(37,99,235,0.45)] backdrop-blur-xl md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/70 bg-white/90 pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_40px_-24px_rgba(20,24,32,0.28)] backdrop-blur-xl md:hidden"
       >
         <DashboardNav
           slug={c?.slug ?? ''}

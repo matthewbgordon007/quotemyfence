@@ -17,7 +17,7 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
   return (
     <div className="mx-auto max-w-2xl space-y-3">
       {items.map((item, i) => (
-        <div key={i} className="overflow-hidden rounded-[1.4rem] bg-white/80 shadow-[0_14px_36px_-24px_rgba(37,99,235,0.55)]">
+        <div key={i} className="overflow-hidden rounded-[1.4rem] bg-white/85 shadow-[0_14px_36px_-24px_rgba(20,22,28,0.25)]">
           <button
             type="button"
             onClick={() => setOpenIndex(openIndex === i ? null : i)}
@@ -25,7 +25,7 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
           >
             <span>{item.question}</span>
             <span
-              className={`ml-4 shrink-0 font-serif text-2xl font-normal text-blue-500 transition-transform duration-200 ${
+              className={`ml-4 shrink-0 font-serif text-2xl font-normal text-slate-400 transition-transform duration-200 ${
                 openIndex === i ? 'rotate-45' : ''
               }`}
             >

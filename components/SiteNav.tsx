@@ -33,7 +33,7 @@ const navLinks = [
 ];
 
 const linkInPill =
-  'relative rounded-full px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors duration-200 hover:bg-white hover:text-blue-700';
+  'relative rounded-full px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors duration-200 hover:bg-white hover:text-slate-950';
 
 export function SiteNav() {
   const pathname = usePathname();
@@ -73,14 +73,14 @@ export function SiteNav() {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-blue-600 focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-slate-950 focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2"
       >
         Skip to main content
       </a>
       <nav
         className={`safe-area-t fixed left-0 right-0 top-0 z-50 px-4 py-3 transition-all duration-300 sm:px-6 sm:py-3.5 lg:px-8 ${
           scrolled
-            ? 'bg-white/75 shadow-[0_10px_40px_-18px_rgba(37,99,235,0.35)] backdrop-blur-xl'
+            ? 'bg-white/75 shadow-[0_10px_40px_-18px_rgba(20,24,32,0.28)] backdrop-blur-xl'
             : 'bg-white/45 backdrop-blur-xl'
         }`}
       >
@@ -100,15 +100,15 @@ export function SiteNav() {
 
           {/* Desktop: centered nav rail */}
           <div className="hidden min-w-0 items-center justify-center lg:flex lg:justify-self-center">
-            <div className="flex items-center gap-1 rounded-full bg-white/70 p-1 pl-2 shadow-[0_8px_24px_-16px_rgba(37,99,235,0.6)]">
+            <div className="flex items-center gap-1 rounded-full bg-white/70 p-1 pl-2 shadow-[0_8px_24px_-16px_rgba(20,24,32,0.35)]">
               <div className="relative" ref={sectionsRef}>
                 <button
                   type="button"
                   onClick={() => setSectionsOpen((o) => !o)}
                   className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-200 ${
                     sectionsOpen
-                      ? 'bg-blue-600 text-white shadow-md'
-                      : 'text-slate-700 hover:bg-white hover:text-blue-700'
+                      ? 'bg-slate-950 text-white shadow-md'
+                      : 'text-slate-700 hover:bg-white hover:text-slate-950'
                   }`}
                   aria-expanded={sectionsOpen}
                   aria-haspopup="menu"
@@ -139,7 +139,7 @@ export function SiteNav() {
                         role="menuitem"
                         href={sectionHref(pathname, s.id)}
                         onClick={() => setSectionsOpen(false)}
-                        className="mx-1 block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-800"
+                        className="mx-1 block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950"
                       >
                         {s.label}
                       </a>
@@ -161,7 +161,7 @@ export function SiteNav() {
           <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-2.5 lg:justify-self-end">
             <Link
               href="/login"
-              className="hidden rounded-full px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:text-blue-700 sm:inline-flex"
+              className="hidden rounded-full px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:text-slate-950 sm:inline-flex"
             >
               Log in
             </Link>
@@ -181,7 +181,7 @@ export function SiteNav() {
             </a>
             <Link
               href="/signup"
-              className="rounded-full bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(37,99,235,0.9)] transition hover:bg-blue-500 sm:px-5"
+              className="rounded-full bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(15,18,24,0.55)] transition hover:bg-slate-800 sm:px-5"
             >
               Start
             </Link>
@@ -219,8 +219,8 @@ export function SiteNav() {
           mobileOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
-        <div className="bg-gradient-to-r from-blue-600 to-indigo-500 px-5 py-4 text-white">
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-blue-100">QuoteMyFence</p>
+        <div className="bg-[#1c1f26] px-5 py-4 text-white">
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-400">QuoteMyFence</p>
           <p className="mt-1 font-serif text-2xl leading-tight">Where next?</p>
         </div>
         <div className="max-h-[calc(100dvh-8rem)] overflow-y-auto px-3 pb-6 pt-2">
@@ -230,7 +230,7 @@ export function SiteNav() {
               key={s.id}
               href={sectionHref(pathname, s.id)}
               onClick={() => setMobileOpen(false)}
-              className="block rounded-xl px-3 py-2.5 text-[15px] font-medium text-slate-700 transition-colors hover:bg-blue-50"
+              className="block rounded-xl px-3 py-2.5 text-[15px] font-medium text-slate-700 transition-colors hover:bg-slate-100"
             >
               {s.label}
             </a>
@@ -242,7 +242,7 @@ export function SiteNav() {
               key={l.href}
               href={l.href}
               onClick={() => setMobileOpen(false)}
-              className="block rounded-xl px-3 py-2.5 text-[15px] font-medium text-slate-700 transition-colors hover:bg-blue-50"
+              className="block rounded-xl px-3 py-2.5 text-[15px] font-medium text-slate-700 transition-colors hover:bg-slate-100"
             >
               {l.label}
             </Link>
@@ -274,7 +274,7 @@ export function SiteNav() {
           <Link
             href="/signup"
             onClick={() => setMobileOpen(false)}
-            className="mt-3 block rounded-full bg-blue-600 px-3 py-3.5 text-center text-[15px] font-semibold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-500"
+            className="mt-3 block rounded-full bg-slate-950 px-3 py-3.5 text-center text-[15px] font-semibold text-white transition hover:bg-slate-800"
           >
             Start — $199.99/mo
           </Link>

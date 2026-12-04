@@ -51,8 +51,8 @@ body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #eef3fb;
-  color: #0f172a;
+  background: #e4e7ee;
+  color: #14161a;
   padding: 3rem 1rem;
 }
 
@@ -62,9 +62,8 @@ body {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 55% 40% at 15% 0%, rgba(125, 211, 252, 0.7), transparent 60%),
-    radial-gradient(ellipse 45% 40% at 100% 10%, rgba(165, 180, 252, 0.65), transparent 62%),
-    radial-gradient(ellipse 40% 35% at 70% 100%, rgba(253, 230, 138, 0.45), transparent 60%);
+    radial-gradient(ellipse 55% 40% at 15% 0%, rgba(150, 168, 190, 0.55), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 100% 10%, rgba(176, 186, 200, 0.45), transparent 62%);
 }
 
 .auth-stage > * {

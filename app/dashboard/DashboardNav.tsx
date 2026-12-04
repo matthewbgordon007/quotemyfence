@@ -134,7 +134,7 @@ function NavRows({
             disabled
               ? 'cursor-not-allowed text-slate-400 opacity-50'
               : isActive
-                ? 'text-blue-700'
+                ? 'text-slate-900'
                 : 'text-slate-500 hover:text-slate-800'
           }`;
           const content = (
@@ -180,13 +180,13 @@ function NavRows({
           disabled
             ? 'cursor-not-allowed text-slate-400 opacity-60'
             : isActive
-              ? 'text-blue-800'
+              ? 'text-slate-950'
               : 'text-slate-600 hover:bg-white/80 hover:text-slate-950'
         }`;
         const content = (
           <>
             <svg
-              className={`h-5 w-5 shrink-0 ${isActive ? 'stroke-[2.25px] text-blue-700' : 'stroke-2 text-slate-400'}`}
+              className={`h-5 w-5 shrink-0 ${isActive ? 'stroke-[2.25px] text-slate-900' : 'stroke-2 text-slate-400'}`}
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
