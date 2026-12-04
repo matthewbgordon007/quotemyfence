@@ -33,7 +33,7 @@ const navLinks = [
 ];
 
 const linkInPill =
-  'relative rounded-full px-3.5 py-2 text-sm font-medium text-zinc-300 transition-colors duration-200 hover:bg-white/10 hover:text-white';
+  'relative rounded-full px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors duration-200 hover:bg-white hover:text-blue-700';
 
 export function SiteNav() {
   const pathname = usePathname();
@@ -78,21 +78,17 @@ export function SiteNav() {
         Skip to main content
       </a>
       <nav
-        className={`safe-area-t fixed left-0 right-0 top-0 z-50 border-b px-4 py-3 transition-all duration-300 sm:px-6 sm:py-3.5 lg:px-8 ${
+        className={`safe-area-t fixed left-0 right-0 top-0 z-50 px-4 py-3 transition-all duration-300 sm:px-6 sm:py-3.5 lg:px-8 ${
           scrolled
-            ? 'border-white/10 bg-[#07080c]/90 shadow-[0_12px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl'
-            : 'border-white/10 bg-[#07080c]/70 backdrop-blur-xl'
+            ? 'bg-white/75 shadow-[0_10px_40px_-18px_rgba(37,99,235,0.35)] backdrop-blur-xl'
+            : 'bg-white/45 backdrop-blur-xl'
         }`}
       >
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
-          aria-hidden
-        />
 
         <div className="relative mx-auto flex max-w-[1600px] items-center justify-between gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:justify-between lg:gap-6">
           <Link
             href="/"
-            className="group flex shrink-0 items-center rounded-xl p-1 ring-1 ring-transparent transition-all hover:bg-white/5 lg:justify-self-start"
+            className="group flex shrink-0 items-center rounded-xl p-1 transition-all hover:bg-white/70 lg:justify-self-start"
             aria-label="QuoteMyFence home"
           >
             <img
@@ -104,15 +100,15 @@ export function SiteNav() {
 
           {/* Desktop: centered nav rail */}
           <div className="hidden min-w-0 items-center justify-center lg:flex lg:justify-self-center">
-            <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1 pl-2">
+            <div className="flex items-center gap-1 rounded-full bg-white/70 p-1 pl-2 shadow-[0_8px_24px_-16px_rgba(37,99,235,0.6)]">
               <div className="relative" ref={sectionsRef}>
                 <button
                   type="button"
                   onClick={() => setSectionsOpen((o) => !o)}
                   className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-200 ${
                     sectionsOpen
-                      ? 'bg-white text-zinc-950'
-                      : 'text-zinc-200 hover:bg-white/10 hover:text-white'
+                      ? 'bg-blue-600 text-white shadow-md'
+                      : 'text-slate-700 hover:bg-white hover:text-blue-700'
                   }`}
                   aria-expanded={sectionsOpen}
                   aria-haspopup="menu"
@@ -134,16 +130,16 @@ export function SiteNav() {
                 {sectionsOpen && (
                   <div
                     role="menu"
-                    className="absolute left-0 z-50 mt-2 max-h-[min(70vh,24rem)] w-[min(100vw-2rem,15.5rem)] overflow-y-auto rounded-2xl border border-white/10 bg-[#12141a] py-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.7)]"
+                    className="absolute left-0 z-50 mt-2 max-h-[min(70vh,24rem)] w-[min(100vw-2rem,15.5rem)] overflow-y-auto rounded-2xl bg-white/95 py-2 shadow-[0_24px_60px_-24px_rgba(37,99,235,0.45)] backdrop-blur"
                   >
-                    <p className="px-4 pb-2 pt-1 text-[10px] font-medium uppercase tracking-[0.16em] text-zinc-500">On this page</p>
+                    <p className="px-4 pb-2 pt-1 text-[10px] font-medium uppercase tracking-[0.16em] text-slate-400">On this page</p>
                     {SECTION_LINKS.map((s) => (
                       <a
                         key={s.id}
                         role="menuitem"
                         href={sectionHref(pathname, s.id)}
                         onClick={() => setSectionsOpen(false)}
-                        className="mx-1 block rounded-lg px-3 py-2 text-sm font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                        className="mx-1 block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-800"
                       >
                         {s.label}
                       </a>
@@ -152,7 +148,7 @@ export function SiteNav() {
                 )}
               </div>
 
-              <span className="mx-0.5 hidden h-5 w-px bg-white/15 sm:block" aria-hidden />
+              <span className="mx-0.5 hidden h-5 w-px bg-slate-200 sm:block" aria-hidden />
 
               {navLinks.map((l) => (
                 <Link key={l.href} href={l.href} className={linkInPill}>
@@ -165,13 +161,13 @@ export function SiteNav() {
           <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-2.5 lg:justify-self-end">
             <Link
               href="/login"
-              className="hidden rounded-full px-4 py-2.5 text-sm font-medium text-zinc-300 transition hover:text-white sm:inline-flex"
+              className="hidden rounded-full px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:text-blue-700 sm:inline-flex"
             >
               Log in
             </Link>
             <Link
               href="/supplier"
-              className="hidden rounded-full border border-white/15 px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:bg-white/10 sm:inline-flex"
+              className="hidden rounded-full bg-white/70 px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-white sm:inline-flex"
             >
               Suppliers
             </Link>
@@ -179,13 +175,13 @@ export function SiteNav() {
               href={SCHEDULE_CALL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/10 sm:inline-flex sm:items-center sm:justify-center"
+              className="hidden rounded-full bg-white/70 px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-white sm:inline-flex sm:items-center sm:justify-center"
             >
               Book a call
             </a>
             <Link
               href="/signup"
-              className="rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 sm:px-5"
+              className="rounded-full bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(37,99,235,0.9)] transition hover:bg-blue-500 sm:px-5"
             >
               Start
             </Link>
@@ -193,7 +189,7 @@ export function SiteNav() {
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="ml-1 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition hover:bg-white/10 lg:hidden"
+              className="ml-1 flex h-11 w-11 items-center justify-center rounded-full bg-white/80 text-slate-700 shadow-sm transition hover:bg-white lg:hidden"
               aria-label="Toggle menu"
               aria-expanded={mobileOpen}
             >
@@ -213,56 +209,56 @@ export function SiteNav() {
 
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-slate-900/30 backdrop-blur-sm lg:hidden"
           onClick={() => setMobileOpen(false)}
           aria-hidden="true"
         />
       )}
       <div
-        className={`fixed right-0 top-[57px] z-40 w-full max-w-sm overflow-hidden border border-t-0 border-white/10 bg-[#0c0e14] text-zinc-100 shadow-[0_24px_64px_-16px_rgba(0,0,0,0.6)] transition-transform duration-300 ease-out lg:hidden ${
+        className={`fixed right-0 top-[57px] z-40 w-full max-w-sm overflow-hidden rounded-bl-3xl bg-white/95 text-slate-800 shadow-[0_24px_64px_-16px_rgba(37,99,235,0.35)] backdrop-blur transition-transform duration-300 ease-out lg:hidden ${
           mobileOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
-        <div className="border-b border-white/10 px-5 py-4">
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-zinc-500">QuoteMyFence</p>
-          <p className="mt-1 font-serif text-2xl leading-tight text-white">Where next?</p>
+        <div className="bg-gradient-to-r from-blue-600 to-indigo-500 px-5 py-4 text-white">
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-blue-100">QuoteMyFence</p>
+          <p className="mt-1 font-serif text-2xl leading-tight">Where next?</p>
         </div>
         <div className="max-h-[calc(100dvh-8rem)] overflow-y-auto px-3 pb-6 pt-2">
-          <p className="px-3 pb-2 pt-2 text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-500">On this page</p>
+          <p className="px-3 pb-2 pt-2 text-[11px] font-medium uppercase tracking-[0.16em] text-slate-400">On this page</p>
           {SECTION_LINKS.map((s) => (
             <a
               key={s.id}
               href={sectionHref(pathname, s.id)}
               onClick={() => setMobileOpen(false)}
-              className="block rounded-xl px-3 py-2.5 text-[15px] font-medium text-zinc-200 transition-colors hover:bg-white/10"
+              className="block rounded-xl px-3 py-2.5 text-[15px] font-medium text-slate-700 transition-colors hover:bg-blue-50"
             >
               {s.label}
             </a>
           ))}
-          <div className="mx-3 my-3 h-px bg-white/10" />
-          <p className="px-3 pb-2 text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-500">Site</p>
+          <div className="mx-3 my-3 h-px bg-slate-200" />
+          <p className="px-3 pb-2 text-[11px] font-medium uppercase tracking-[0.16em] text-slate-400">Site</p>
           {navLinks.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               onClick={() => setMobileOpen(false)}
-              className="block rounded-xl px-3 py-2.5 text-[15px] font-medium text-zinc-200 transition-colors hover:bg-white/10"
+              className="block rounded-xl px-3 py-2.5 text-[15px] font-medium text-slate-700 transition-colors hover:bg-blue-50"
             >
               {l.label}
             </Link>
           ))}
-          <div className="mx-3 my-3 h-px bg-white/10" />
+          <div className="mx-3 my-3 h-px bg-slate-200" />
           <Link
             href="/login"
             onClick={() => setMobileOpen(false)}
-            className="block rounded-full border border-white/15 px-3 py-3 text-center text-[15px] font-medium text-white transition hover:bg-white/10"
+            className="block rounded-full bg-slate-100 px-3 py-3 text-center text-[15px] font-medium text-slate-800 transition hover:bg-slate-200"
           >
             Log in
           </Link>
           <Link
             href="/supplier"
             onClick={() => setMobileOpen(false)}
-            className="mt-2 block rounded-full border border-white/15 px-3 py-3 text-center text-[15px] font-medium text-white transition hover:bg-white/10"
+            className="mt-2 block rounded-full bg-slate-100 px-3 py-3 text-center text-[15px] font-medium text-slate-800 transition hover:bg-slate-200"
           >
             Suppliers
           </Link>
@@ -271,14 +267,14 @@ export function SiteNav() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMobileOpen(false)}
-            className="mt-2 block rounded-full border border-white/15 px-3 py-3 text-center text-[15px] font-medium text-white transition hover:bg-white/10"
+            className="mt-2 block rounded-full bg-slate-100 px-3 py-3 text-center text-[15px] font-medium text-slate-800 transition hover:bg-slate-200"
           >
             Book a call
           </a>
           <Link
             href="/signup"
             onClick={() => setMobileOpen(false)}
-            className="mt-3 block rounded-full bg-white px-3 py-3.5 text-center text-[15px] font-semibold text-zinc-950 transition hover:bg-zinc-200"
+            className="mt-3 block rounded-full bg-blue-600 px-3 py-3.5 text-center text-[15px] font-semibold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-500"
           >
             Start — $199.99/mo
           </Link>

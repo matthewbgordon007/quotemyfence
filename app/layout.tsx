@@ -17,7 +17,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#07080c',
+  themeColor: '#eef3fb',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',

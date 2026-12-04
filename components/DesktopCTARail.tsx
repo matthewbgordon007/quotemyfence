@@ -27,20 +27,20 @@ export function DesktopCTARail() {
   return (
     <div className="pointer-events-none fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 xl:block 2xl:right-8">
       <motion.div
-        className="pointer-events-auto w-52 rounded-3xl border border-white/10 bg-[#0c0e14]/90 p-4 text-white shadow-2xl shadow-black/40 backdrop-blur-xl"
+        className="pointer-events-auto w-52 rounded-[1.6rem] bg-white/80 p-4 text-slate-800 shadow-[0_20px_50px_-24px_rgba(37,99,235,0.55)] backdrop-blur-xl"
         style={{ x, y, scale }}
       >
-        <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-500">Ready</p>
+        <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-blue-700/70">Ready</p>
         <div className="mt-3 flex flex-col gap-2">
           <a
             href={DEMO_URL}
-            className="rounded-full bg-white px-3 py-2.5 text-center text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200"
+            className="rounded-full bg-blue-600 px-3 py-2.5 text-center text-sm font-semibold text-white shadow-md shadow-blue-600/30 transition hover:bg-blue-500"
           >
             Try demo
           </a>
           <Link
             href="/signup"
-            className="rounded-full border border-white/15 px-3 py-2.5 text-center text-sm font-medium text-white transition hover:bg-white/10"
+            className="rounded-full bg-slate-100 px-3 py-2.5 text-center text-sm font-medium text-slate-800 transition hover:bg-white"
           >
             Get started
           </Link>
@@ -48,7 +48,7 @@ export function DesktopCTARail() {
             href={SCHEDULE_CALL_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-white/15 px-3 py-2.5 text-center text-sm font-medium text-white transition hover:bg-white/10"
+            className="rounded-full bg-slate-100 px-3 py-2.5 text-center text-sm font-medium text-slate-800 transition hover:bg-white"
           >
             Book call
           </a>

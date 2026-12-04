@@ -12,37 +12,32 @@ function FeatureCard({
   icon: ReactNode;
 }) {
   return (
-    <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
-      <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white">
+    <div className="rounded-[1.6rem] bg-white/75 p-6 shadow-[0_18px_40px_-28px_rgba(37,99,235,0.5)] backdrop-blur">
+      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 text-white shadow-md shadow-blue-500/30">
         {icon}
       </div>
-      <p className="mt-5 font-medium text-white">{title}</p>
-      <p className="mt-2 text-sm leading-relaxed text-zinc-400">{description}</p>
+      <p className="mt-5 font-medium text-slate-950">{title}</p>
+      <p className="mt-2 text-sm leading-relaxed text-slate-600">{description}</p>
     </div>
   );
 }
 
 export default function SupplierLandingPage() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#07080c] text-zinc-100">
-      <div
-        className="pointer-events-none absolute inset-0"
-        aria-hidden
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)',
-          backgroundSize: '72px 72px',
-          maskImage: 'radial-gradient(ellipse 70% 50% at 50% 0%, black, transparent 70%)',
-        }}
-      />
+    <div className="relative min-h-screen overflow-hidden bg-[#eef3fb] text-slate-900">
+      <div className="pointer-events-none absolute inset-0" aria-hidden>
+        <div className="absolute -left-24 top-[-6rem] h-[32rem] w-[32rem] rounded-full bg-sky-300/70 blur-3xl" />
+        <div className="absolute right-[-6rem] top-16 h-[26rem] w-[26rem] rounded-full bg-indigo-300/55 blur-3xl" />
+        <div className="absolute bottom-0 left-1/3 h-[22rem] w-[22rem] rounded-full bg-amber-200/50 blur-3xl" />
+      </div>
       <SiteNav />
 
       <main className="relative mx-auto max-w-5xl px-4 pb-24 pt-32 sm:px-6 lg:px-8">
-        <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-zinc-500">Supplier portal</p>
-        <h1 className="mt-5 max-w-3xl font-serif text-5xl leading-[1.02] tracking-tight text-white sm:text-6xl">
+        <p className="inline-flex rounded-full bg-white/70 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.22em] text-blue-700 shadow-sm">Supplier portal</p>
+        <h1 className="mt-5 max-w-3xl font-serif text-5xl leading-[1.02] tracking-tight text-slate-950 sm:text-6xl">
           Give every contractor a link that sends you the job.
         </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-400">
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">
           They pick a product from your catalog, type the feet and the gates, and leave their number. You price
           materials on your own sheet. A calculator built to your specs is a separate add-on.
         </p>
@@ -80,23 +75,23 @@ export default function SupplierLandingPage() {
         <div className="mt-12 flex flex-col gap-3 sm:flex-row">
           <Link
             href="/supplier/signup"
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200"
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-blue-600 px-6 text-sm font-semibold text-white shadow-[0_12px_30px_-12px_rgba(37,99,235,0.8)] transition hover:bg-blue-500"
           >
             Create supplier account
           </Link>
           <Link
             href="/supplier/login"
-            className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/15 px-6 text-sm font-semibold text-white transition hover:bg-white/10"
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-white/80 px-6 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-white"
           >
             Supplier login
           </Link>
         </div>
 
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-8">
-          <p className="text-sm text-zinc-400">
-            <span className="text-white">Fence contractor?</span> Use the company dashboard.
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 rounded-[1.6rem] bg-white/70 px-5 py-4 shadow-[0_16px_40px_-28px_rgba(37,99,235,0.45)]">
+          <p className="text-sm text-slate-600">
+            <span className="font-medium text-slate-950">Fence contractor?</span> Use the company dashboard.
           </p>
-          <Link href="/login" className="text-sm font-medium text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+          <Link href="/login" className="text-sm font-medium text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-800">
             Contractor login
           </Link>
         </div>

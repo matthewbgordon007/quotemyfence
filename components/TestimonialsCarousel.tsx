@@ -25,13 +25,13 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
           const active = i === index;
           return (
             <TiltCard key={t.name} className={`${active ? 'scale-[1.02]' : 'scale-100 opacity-80'} transition-all`}>
-              <div className={`rounded-3xl border p-6 ${active ? 'border-zinc-900 bg-white' : 'border-zinc-200 bg-transparent'}`}>
-                <p className="font-serif text-xl leading-snug text-zinc-800">&ldquo;{t.quote}&rdquo;</p>
+              <div className={`rounded-[1.6rem] p-6 shadow-[0_18px_40px_-28px_rgba(37,99,235,0.55)] ${active ? 'bg-white' : 'bg-white/60'}`}>
+                <p className="font-serif text-xl leading-snug text-slate-800">&ldquo;{t.quote}&rdquo;</p>
                 <div className="mt-6 flex items-center gap-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-zinc-950 text-sm font-medium text-white">{t.avatar}</div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 text-sm font-medium text-white">{t.avatar}</div>
                   <div>
-                    <p className="font-medium text-zinc-950">{t.name}</p>
-                    <p className="text-sm text-zinc-500">{t.role}</p>
+                    <p className="font-medium text-slate-950">{t.name}</p>
+                    <p className="text-sm text-slate-500">{t.role}</p>
                   </div>
                 </div>
               </div>
@@ -44,7 +44,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
           <button
             key={i}
             onClick={() => setIndex(i)}
-            className={`h-1.5 w-1.5 rounded-full ${i === index ? 'bg-zinc-950' : 'bg-zinc-300'}`}
+            className={`h-1.5 rounded-full transition-all ${i === index ? 'w-6 bg-blue-600' : 'w-1.5 bg-slate-300'}`}
             aria-label={`Go to testimonial ${i + 1}`}
           />
         ))}
