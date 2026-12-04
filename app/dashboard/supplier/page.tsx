@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { MATERIAL_QUOTE_REQUEST_SELECT } from '@/lib/supplier-material-quote-request-fields';
+import { materialQuoteUserNotes } from '@/lib/material-quote-request-display';
 import { enrichMaterialQuoteRequests, materialQuoteRequestTitle } from '@/lib/supplier-material-quote-requests-enrich';
 import { requireSupplierDashboard } from '@/lib/supplier-dashboard-guard';
 
@@ -297,7 +298,8 @@ export default async function SupplierDashboardHomePage() {
               </div>
             ) : (
               recentQuotes.map((q) => {
-                const title = materialQuoteRequestTitle(q.project);
+                const title = materialQuoteRequestTitle(q.project, q.description);
+                const notes = materialQuoteUserNotes(q.description, q.project?.home_address);
                 const ft = Math.round(Number(q.project?.total_length_ft || 0));
                 const isNew = !q.supplier_seen_at;
                 return (
@@ -323,7 +325,7 @@ export default async function SupplierDashboardHomePage() {
                           </span>
                         </div>
                         <p className="mt-1 font-medium text-slate-800">{title}</p>
-                        <p className="mt-1 line-clamp-2 text-sm text-slate-600">{q.description || '—'}</p>
+                        {notes ? <p className="mt-1 line-clamp-2 text-sm text-slate-600">{notes}</p> : null}
                       </div>
                     </div>
                     <div className="flex shrink-0 flex-row items-center justify-between gap-4 border-t border-slate-100 pt-3 sm:w-40 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">

@@ -1,6 +1,7 @@
 import { getLayoutDrawingFootage } from '@/lib/layout-drawing-footage';
 import { normalizeMaterialListJson, type MaterialQuoteLine } from '@/lib/material-quote-lines';
 import { createServiceRoleClient } from '@/lib/supabase-service-role';
+import { materialQuoteProductLabel, productLineFromDescription } from '@/lib/material-quote-request-display';
 import { stripSupplierFromTypeName } from '@/lib/supplier-import-label';
 
 export type MaterialQuoteRequestContractor = {
@@ -56,14 +57,17 @@ export type MaterialQuoteRequestDto = {
   project: MaterialQuoteRequestProject;
 };
 
-/** Primary label for lists and detail headers: job site when known, else fence design summary. */
+/** Primary label for lists and detail headers: job site, then the fence, then a short fallback. */
 export function materialQuoteRequestTitle(
-  project: Pick<MaterialQuoteRequestProject, 'home_address' | 'design_summary'> | null | undefined
+  project: Pick<MaterialQuoteRequestProject, 'home_address' | 'design_summary' | 'design_option'> | null | undefined,
+  description?: string | null
 ): string {
   const addr = project?.home_address?.trim();
   if (addr) return addr;
+  const product = materialQuoteProductLabel(project) || productLineFromDescription(description);
+  if (product && !/^not selected$/i.test(product)) return product;
   const ds = project?.design_summary?.trim();
-  if (ds) return ds;
+  if (ds && !/^not selected$/i.test(ds)) return ds;
   return 'Material request';
 }
 

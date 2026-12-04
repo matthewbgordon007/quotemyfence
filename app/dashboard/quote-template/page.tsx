@@ -138,7 +138,7 @@ export default function QuoteTemplatePage() {
 
   const tokenValues: Record<QuoteTokenId, string> = useMemo(
     () => ({
-      brand: 'TitanFencing.ca',
+      brand: companyName?.trim() || 'Your company',
       homeowner: 'John Doe',
       location: '123 Main St, Toronto, ON',
       product: 'PVC • Privacy • White • 6 ft',
@@ -163,7 +163,7 @@ export default function QuoteTemplatePage() {
       grandTotal: '$9,802.75',
       deposit: '$980.28',
     }),
-    []
+    [companyName]
   );
 
   const previewText = composeQuoteText(templateText, tokenValues);

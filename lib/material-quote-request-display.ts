@@ -14,6 +14,17 @@ export function materialQuoteProductLabel(
   return null;
 }
 
+/** Pull "PVC · Privacy · White" out of a stored request description. */
+export function productLineFromDescription(description: string | null | undefined): string | null {
+  const match = String(description ?? '').match(/—\s*Product:\s*([^\n]+)/i);
+  if (!match) return null;
+  const cleaned = match[1]
+    .replace(/^(?:\s*·\s*)+/, '')
+    .replace(/\s*·\s*/g, ' · ')
+    .trim();
+  return cleaned || null;
+}
+
 /** Strip auto-appended metadata from stored description — show only contractor-typed notes. */
 export function materialQuoteUserNotes(
   description: string | null | undefined,

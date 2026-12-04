@@ -1,6 +1,7 @@
 'use client';
 
 import type { MaterialQuoteRequestDto } from '@/lib/supplier-material-quote-requests-enrich';
+import { materialQuoteUserNotes } from '@/lib/material-quote-request-display';
 import { materialQuoteRequestTitle } from '@/lib/supplier-material-quote-requests-enrich';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -148,7 +149,8 @@ export function ContractorQuotesClient() {
           </div>
         ) : (
           filtered.map((req) => {
-            const title = materialQuoteRequestTitle(req.project);
+            const title = materialQuoteRequestTitle(req.project, req.description);
+            const notes = materialQuoteUserNotes(req.description, req.project?.home_address);
             const ft = Math.round(Number(req.project?.total_length_ft || 0));
             const metaParts = [
               `${ft} ft`,
@@ -174,14 +176,13 @@ export function ContractorQuotesClient() {
                       ) : null}
                     </div>
                     <p className="mt-1 font-medium text-slate-800">{title}</p>
-                    <p className="mt-1 line-clamp-2 text-sm text-slate-600">{req.description || '—'}</p>
+                    {notes ? <p className="mt-1 line-clamp-2 text-sm text-slate-600">{notes}</p> : null}
                   </div>
                 </div>
 
                 <div className="flex shrink-0 flex-row items-center justify-between gap-4 border-t border-slate-100 pt-3 sm:border-t-0 sm:pt-0">
                   <div className="text-left sm:text-right">
-                    <p className="text-sm font-semibold text-slate-900">Material request</p>
-                    <p className="mt-0.5 text-xs text-slate-500">{metaParts.join(' · ')}</p>
+                    <p className="text-sm font-semibold text-slate-900">{metaParts.join(' · ')}</p>
                     <p className="mt-1 hidden text-xs text-slate-400 sm:block">{formatDateShort(req.created_at)}</p>
                   </div>
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-300 transition group-hover:bg-slate-50 group-hover:text-indigo-600">
