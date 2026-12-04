@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { isBillingActive } from '@/lib/billing';
 import { DashboardNav } from './DashboardNav';
 import { FreeContractorOnboarding } from '@/components/dashboard/FreeContractorOnboarding';
+import { HelpAssistant } from '@/components/dashboard/HelpAssistant';
 
 function hexToRgb(hex: string | null | undefined): string {
   const raw = String(hex || '').trim().replace('#', '');
@@ -214,6 +215,10 @@ export default async function DashboardLayout({
           isMobile={true}
         />
       </div>
+      <HelpAssistant
+        accountType={c?.account_type}
+        isAdmin={userRow?.role === 'owner' || userRow?.role === 'admin'}
+      />
     </div>
   );
 }
