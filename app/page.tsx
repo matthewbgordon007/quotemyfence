@@ -109,9 +109,9 @@ const websiteJsonLd = {
 };
 
 const lightBtn =
-  'inline-flex min-h-12 items-center justify-center rounded-full bg-slate-950 px-6 text-sm font-semibold text-white shadow-[0_12px_30px_-14px_rgba(15,18,24,0.55)] transition hover:bg-slate-800';
+  'inline-flex min-h-12 items-center justify-center rounded-full bg-slate-950 px-6 text-base font-semibold text-white shadow-[0_12px_30px_-14px_rgba(15,18,24,0.55)] transition hover:bg-slate-800 lg:min-h-14 lg:px-8 lg:text-lg';
 const ghostBtn =
-  'inline-flex min-h-12 items-center justify-center rounded-full bg-white/80 px-6 text-sm font-semibold text-slate-800 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.45)] backdrop-blur transition hover:bg-white';
+  'inline-flex min-h-12 items-center justify-center rounded-full bg-white/80 px-6 text-base font-semibold text-slate-800 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.45)] backdrop-blur transition hover:bg-white lg:min-h-14 lg:px-8 lg:text-lg';
 const inkBtn = lightBtn;
 const lineBtn = ghostBtn;
 
@@ -142,14 +142,14 @@ export default function HomePage() {
 
       <main id="main-content" className="relative z-10 w-full pb-24 pt-28 sm:pt-32">
         <section id="hero" className="scroll-mt-28">
-          <div className="mx-auto grid w-full max-w-6xl items-end gap-14 px-4 pb-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:pb-24">
+          <div className="mx-auto grid w-full max-w-[1600px] items-end gap-14 px-4 pb-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:pb-24">
             <div>
-              <p className="inline-flex rounded-full bg-white/80 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500 shadow-sm backdrop-blur">Fence quote software</p>
-              <h1 className="mt-5 font-serif text-[2.7rem] leading-[1.02] tracking-tight text-slate-950 sm:text-6xl lg:text-[4.4rem]">
+              <p className="inline-flex rounded-full bg-white/80 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] lg:text-sm text-slate-500 shadow-sm backdrop-blur">Fence quote software</p>
+              <h1 className="mt-5 font-serif text-5xl leading-[1.02] tracking-tight text-slate-950 sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
                 Instant estimates.
                 <span className="block text-[#2c3e56]">Leads that already want the job.</span>
               </h1>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600 lg:text-xl">
                 Homeowners draw the fence on a satellite map, pick styles and heights, and see a real price from your
                 catalog. You get the name, the phone, and the footage.
               </p>
@@ -173,29 +173,29 @@ export default function HomePage() {
         </section>
 
         <section id="stats" className="scroll-mt-28">
-          <div className="mx-auto grid max-w-6xl gap-4 px-4 sm:grid-cols-3 sm:px-6 lg:px-8">
+          <div className="mx-auto grid max-w-[1600px] gap-4 px-4 sm:grid-cols-3 sm:px-6 lg:px-8">
             {[
               ['03', 'Fast setup', 'Add the link, load your styles and prices, go live. No IT project.'],
               ['24/7', 'Quotes while you sleep', 'Homeowners price the job nights and weekends. The pipeline keeps filling.'],
               ['$199.99', 'CAD / month', 'Promo pricing. No long contract. Cancel when you want.'],
             ].map(([kicker, title, body]) => (
-              <div key={title} className="rounded-[1.8rem] bg-white/80 px-6 py-8 shadow-[0_18px_40px_-28px_rgba(20,22,28,0.28)] backdrop-blur">
-                <p className="font-serif text-4xl text-slate-950 sm:text-5xl">{kicker}</p>
-                <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500">{title}</p>
-                <p className="mt-2 max-w-xs text-sm leading-relaxed text-slate-600">{body}</p>
+              <div key={title} className="rounded-[1.8rem] bg-white/80 px-7 py-9 shadow-[0_18px_40px_-28px_rgba(20,22,28,0.28)] backdrop-blur lg:px-9 lg:py-11">
+                <p className="font-serif text-5xl text-slate-950 lg:text-6xl">{kicker}</p>
+                <p className="mt-4 text-xs font-medium uppercase tracking-[0.22em] text-slate-500">{title}</p>
+                <p className="mt-3 max-w-sm text-base leading-relaxed text-slate-600 lg:text-lg">{body}</p>
               </div>
             ))}
           </div>
         </section>
 
         <section id="spotlight" className="scroll-mt-28">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-28">
+          <div className="mx-auto grid max-w-[1600px] items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-28">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500">The website, working</p>
-              <h2 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-slate-950 sm:text-5xl">
+              <p className="text-xs font-medium uppercase tracking-[0.18em] lg:text-sm text-slate-500">The website, working</p>
+              <h2 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
                 Your site becomes a desk that never closes.
               </h2>
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600 lg:text-xl">
                 Satellite drawing, your styles, your gates, your prices. They leave with a range. You open a lead that
                 already shows the job.
               </p>
@@ -207,15 +207,15 @@ export default function HomePage() {
               src="/images/screenshots/app-02.png"
               alt="Customer contact step in the quote flow"
               delay={0}
-              className="w-full max-w-sm justify-self-center lg:justify-self-end"
+              className="w-full max-w-xl justify-self-center lg:justify-self-end"
             />
           </div>
         </section>
 
         <section id="pitch" className="scroll-mt-28">
-          <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 sm:py-24">
-            <h2 className="font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl">Stop chasing empty forms.</h2>
-            <p className="mt-5 text-lg leading-relaxed text-slate-600">
+          <div className="mx-auto max-w-5xl px-4 py-20 text-center sm:px-6 sm:py-28">
+            <h2 className="font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">Stop chasing empty forms.</h2>
+            <p className="mt-5 text-lg leading-relaxed text-slate-600 lg:text-xl">
               Homeowners show the job on the map and see a price range first. Estimators spend time on serious fence
               jobs.
             </p>
@@ -231,19 +231,19 @@ export default function HomePage() {
         </section>
 
         <section id="setup" className="scroll-mt-28">
-          <div className="mx-auto max-w-6xl px-4 pb-8 sm:px-6 lg:px-8">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500">How it works</p>
-            <h2 className="mt-3 max-w-xl font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl">Live in three steps.</h2>
+          <div className="mx-auto max-w-[1600px] px-4 pb-8 sm:px-6 lg:px-8">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] lg:text-sm text-slate-500">How it works</p>
+            <h2 className="mt-3 max-w-3xl font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">Live in three steps.</h2>
             <ol className="mt-10 grid gap-4 sm:grid-cols-3">
               {[
                 ['01', 'Add your branded link', 'Website, ads, truck, email. One link opens your quote tool.'],
                 ['02', 'Load the catalog', 'Vinyl, wood, chain link, gates, heights, and the prices you already bid.'],
                 ['03', 'Go live', 'Drawings, contact info, and footage land in the dashboard.'],
               ].map(([n, title, body]) => (
-                <li key={n} className="rounded-[1.8rem] bg-white/85 p-7 shadow-[0_18px_40px_-28px_rgba(20,22,28,0.2)]">
-                  <p className="font-serif text-3xl text-[#5c6d84]">{n}</p>
-                  <h3 className="mt-6 text-lg font-semibold text-slate-950">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{body}</p>
+                <li key={n} className="rounded-[1.8rem] bg-white/85 p-8 shadow-[0_18px_40px_-28px_rgba(20,22,28,0.2)] lg:p-10">
+                  <p className="font-serif text-4xl text-[#5c6d84] lg:text-5xl">{n}</p>
+                  <h3 className="mt-6 text-xl font-semibold text-slate-950 lg:text-2xl">{title}</h3>
+                  <p className="mt-3 text-base leading-relaxed text-slate-600 lg:text-lg">{body}</p>
                 </li>
               ))}
             </ol>
@@ -251,10 +251,10 @@ export default function HomePage() {
         </section>
 
         <section id="homeowner" className="scroll-mt-28">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 py-16 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500">For the homeowner</p>
-              <h2 className="mt-3 font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl">Find the yard. Draw the line. See the price.</h2>
+              <p className="text-xs font-medium uppercase tracking-[0.18em] lg:text-sm text-slate-500">For the homeowner</p>
+              <h2 className="mt-3 font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">Find the yard. Draw the line. See the price.</h2>
             </div>
             <ol className="mt-10 grid gap-4 sm:grid-cols-3">
               {[
@@ -262,10 +262,10 @@ export default function HomePage() {
                 ['Draw', 'They trace the fence, the gates, the whole job.'],
                 ['Price', 'They see a range from your pricing before they ever call.'],
               ].map(([title, body], i) => (
-                <li key={title} className="rounded-[1.8rem] bg-white/80 p-7 shadow-[0_18px_40px_-28px_rgba(20,22,28,0.2)] backdrop-blur">
-                  <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#5c6d84]">0{i + 1}</p>
-                  <h3 className="mt-3 text-lg font-semibold">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{body}</p>
+                <li key={title} className="rounded-[1.8rem] bg-white/80 p-8 shadow-[0_18px_40px_-28px_rgba(20,22,28,0.2)] backdrop-blur lg:p-10">
+                  <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#5c6d84]">0{i + 1}</p>
+                  <h3 className="mt-4 text-xl font-semibold lg:text-2xl">{title}</h3>
+                  <p className="mt-3 text-base leading-relaxed text-slate-600 lg:text-lg">{body}</p>
                 </li>
               ))}
             </ol>
@@ -273,10 +273,10 @@ export default function HomePage() {
         </section>
 
         <section id="demo" className="scroll-mt-28 py-10 sm:py-16">
-          <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
             <div className="overflow-hidden rounded-[2.2rem] bg-[#1c1f26] p-6 shadow-[0_30px_70px_-36px_rgba(15,18,24,0.55)] sm:p-10">
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-400">Demo video</p>
-              <h2 className="mt-3 font-serif text-4xl tracking-tight text-white sm:text-5xl">Watch the quote happen.</h2>
+              <p className="text-xs font-medium uppercase tracking-[0.18em] lg:text-sm text-slate-400">Demo video</p>
+              <h2 className="mt-3 font-serif text-4xl tracking-tight text-white sm:text-5xl lg:text-6xl">Watch the quote happen.</h2>
               <div className="mt-8 overflow-hidden rounded-[1.6rem] bg-white/15 p-2 shadow-inner">
                 <AutoplayOnViewVideo src="/videos/QuoteProcess.mp4" className="w-full rounded-[1.2rem]" />
               </div>
@@ -285,11 +285,11 @@ export default function HomePage() {
         </section>
 
         <section id="value-prop" className="scroll-mt-28">
-          <div className="mx-auto max-w-4xl px-4 py-12 text-center sm:px-6">
-            <h2 className="font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl">
+          <div className="mx-auto max-w-5xl px-4 py-16 text-center sm:px-6">
+            <h2 className="font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
               The call starts after they have already seen the job.
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
+            <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-slate-600 lg:text-xl">
               A drawn fence and a price range means less back-and-forth, more site visits, more sold jobs.
             </p>
             <a href={DEMO_URL} className={`${lightBtn} mt-8`}>
@@ -299,10 +299,10 @@ export default function HomePage() {
         </section>
 
         <section id="dashboard" className="scroll-mt-28">
-          <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500">Dashboard</p>
-            <h2 className="mt-3 max-w-2xl font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl">The actual product. Not a mockup.</h2>
-            <p className="mt-4 max-w-xl text-slate-600">Leads, quotes, and the catalog live in one place. These are screens from the app.</p>
+          <div className="mx-auto w-full max-w-[1600px] px-4 py-12 sm:px-6 lg:px-8">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] lg:text-sm text-slate-500">Dashboard</p>
+            <h2 className="mt-3 max-w-3xl font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">The actual product. Not a mockup.</h2>
+            <p className="mt-4 max-w-2xl text-lg text-slate-600">Leads, quotes, and the catalog live in one place. These are screens from the app.</p>
             <div className="mt-12 grid gap-5 sm:grid-cols-2">
               {[
                 ['/images/screenshots/app-01.png', 'Leads dashboard'],
@@ -323,18 +323,18 @@ export default function HomePage() {
         </section>
 
         <section id="features" className="scroll-mt-28">
-          <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500">Why fence companies use it</p>
-            <h2 className="mt-3 max-w-2xl font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl">Built for fence sales.</h2>
+          <div className="mx-auto w-full max-w-[1600px] px-4 py-12 sm:px-6 lg:px-8">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] lg:text-sm text-slate-500">Why fence companies use it</p>
+            <h2 className="mt-3 max-w-3xl font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">Built for fence sales.</h2>
             <div className="mt-10 grid gap-4 md:grid-cols-3">
               {[
                 ['Satellite drawing', 'They draw on the map. You get real footage and a layout.'],
                 ['Your brand, your prices', 'Logo, colors, and catalog. Customers see your company.'],
                 ['Hotter leads', 'Name, phone, email, and the drawing, so the follow-up is short.'],
               ].map(([title, body]) => (
-                <div key={title} className="rounded-[1.8rem] bg-white/85 p-7 shadow-[0_18px_40px_-28px_rgba(20,22,28,0.2)]">
-                  <h3 className="text-lg font-semibold text-slate-950">{title}</h3>
-                  <p className="mt-2 text-slate-600">{body}</p>
+                <div key={title} className="rounded-[1.8rem] bg-white/85 p-8 shadow-[0_18px_40px_-28px_rgba(20,22,28,0.2)] lg:p-10">
+                  <h3 className="text-xl font-semibold text-slate-950 lg:text-2xl">{title}</h3>
+                  <p className="mt-3 text-base leading-relaxed text-slate-600 lg:text-lg">{body}</p>
                 </div>
               ))}
             </div>
@@ -342,27 +342,27 @@ export default function HomePage() {
         </section>
 
         <section id="get-started" className="scroll-mt-28">
-          <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 py-8 sm:px-6 lg:px-8">
             <div className="rounded-[2.2rem] bg-[#1c1f26] p-8 text-white shadow-[0_30px_70px_-36px_rgba(15,18,24,0.5)] sm:p-12">
-            <h2 className="font-serif text-4xl tracking-tight sm:text-5xl">From signup to a live quote page.</h2>
+            <h2 className="font-serif text-4xl tracking-tight sm:text-5xl lg:text-6xl">From signup to a live quote page.</h2>
             <ol className="mt-10 grid gap-4 md:grid-cols-3">
               {[
                 ['01', 'Get set up', 'Load styles, gates, heights, and pricing so the first quotes look right.'],
                 ['02', 'Put the link up', 'Homepage, ads, or email. One door for every homeowner.'],
                 ['03', 'Start winning jobs', 'Leads arrive with drawings and measurements.'],
               ].map(([n, title, body]) => (
-                <li key={n} className="rounded-[1.5rem] bg-white/10 p-6 backdrop-blur">
-                  <p className="font-serif text-3xl text-[#9aabbf]">{n}</p>
-                  <h3 className="mt-4 text-lg font-semibold">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">{body}</p>
+                <li key={n} className="rounded-[1.5rem] bg-white/10 p-7 backdrop-blur lg:p-9">
+                  <p className="font-serif text-4xl text-[#9aabbf] lg:text-5xl">{n}</p>
+                  <h3 className="mt-4 text-xl font-semibold lg:text-2xl">{title}</h3>
+                  <p className="mt-3 text-base leading-relaxed text-slate-300 lg:text-lg">{body}</p>
                 </li>
               ))}
             </ol>
             <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-              <Link href="/signup" className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-slate-950 shadow-lg transition hover:bg-slate-100">
+              <Link href="/signup" className="inline-flex min-h-14 items-center justify-center rounded-full bg-white px-8 text-lg font-semibold text-slate-950 shadow-lg transition hover:bg-slate-100">
                 Create an account
               </Link>
-              <a href={DEMO_URL} className="inline-flex min-h-12 items-center justify-center rounded-full bg-white/15 px-6 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/25">
+              <a href={DEMO_URL} className="inline-flex min-h-14 items-center justify-center rounded-full bg-white/15 px-8 text-lg font-semibold text-white backdrop-blur transition hover:bg-white/25">
                 Try the demo first
               </a>
             </div>
@@ -371,20 +371,20 @@ export default function HomePage() {
         </section>
 
         <section id="testimonials" className="scroll-mt-28">
-          <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500">Testimonials</p>
-            <h2 className="mt-3 font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl">What crews say.</h2>
+          <div className="mx-auto w-full max-w-[1600px] px-4 py-16 sm:px-6 lg:px-8">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] lg:text-sm text-slate-500">Testimonials</p>
+            <h2 className="mt-3 font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">What crews say.</h2>
             <TestimonialsCarousel items={testimonials} />
           </div>
         </section>
 
         <section id="pricing" className="scroll-mt-28 px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto grid w-full max-w-6xl items-end gap-10 rounded-[2.2rem] bg-white/85 px-6 py-12 shadow-[0_24px_50px_-36px_rgba(20,22,28,0.28)] backdrop-blur sm:px-10 lg:grid-cols-[1fr_auto] lg:px-12">
+          <div className="mx-auto grid w-full max-w-[1600px] items-end gap-10 rounded-[2.2rem] bg-white/85 px-6 py-12 shadow-[0_24px_50px_-36px_rgba(20,22,28,0.28)] backdrop-blur sm:px-10 lg:grid-cols-[1fr_auto] lg:px-12">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500">Pricing</p>
-              <h2 className="mt-3 font-serif text-5xl tracking-tight text-slate-950 sm:text-6xl">$199.99</h2>
-              <p className="mt-2 text-sm uppercase tracking-[0.22em] text-slate-500">CAD / month</p>
-              <p className="mt-5 max-w-md text-slate-600">
+              <p className="text-xs font-medium uppercase tracking-[0.18em] lg:text-sm text-slate-500">Pricing</p>
+              <h2 className="mt-3 font-serif text-6xl tracking-tight text-slate-950 lg:text-7xl">$199.99</h2>
+              <p className="mt-3 text-sm uppercase tracking-[0.22em] text-slate-500 lg:text-base">CAD / month</p>
+              <p className="mt-5 max-w-lg text-lg text-slate-600">
                 The quote tool and the dashboard. Promo pricing. Cancel anytime.
               </p>
             </div>
@@ -400,9 +400,9 @@ export default function HomePage() {
         </section>
 
         <section id="faq" className="scroll-mt-28">
-          <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500">FAQ</p>
-            <h2 className="mt-3 font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl">Questions, answered.</h2>
+          <div className="mx-auto w-full max-w-[1600px] px-4 py-16 sm:px-6 lg:px-8">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] lg:text-sm text-slate-500">FAQ</p>
+            <h2 className="mt-3 font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">Questions, answered.</h2>
             <div className="mt-10">
               <FAQAccordion items={faqs} />
             </div>
@@ -410,16 +410,16 @@ export default function HomePage() {
         </section>
 
         <section id="contact" className="scroll-mt-28 px-4 pb-8 sm:px-6 lg:px-8">
-          <div className="mx-auto w-full max-w-6xl rounded-[2.2rem] bg-[#1c1f26] px-6 py-14 shadow-[0_30px_70px_-36px_rgba(15,18,24,0.5)] sm:px-10">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-400">Contact</p>
-            <h2 className="mt-3 max-w-xl font-serif text-4xl tracking-tight text-white sm:text-5xl">
+          <div className="mx-auto w-full max-w-[1600px] rounded-[2.2rem] bg-[#1c1f26] px-6 py-14 shadow-[0_30px_70px_-36px_rgba(15,18,24,0.5)] sm:px-10">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] lg:text-sm text-slate-400">Contact</p>
+            <h2 className="mt-3 max-w-3xl font-serif text-4xl tracking-tight text-white sm:text-5xl lg:text-6xl">
               Want a walkthrough before you put it on the site?
             </h2>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href={SCHEDULE_CALL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-slate-950 shadow-lg transition hover:bg-slate-100">
+              <a href={SCHEDULE_CALL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center rounded-full bg-white px-8 text-lg font-semibold text-slate-950 shadow-lg transition hover:bg-slate-100">
                 Book a call
               </a>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-12 items-center justify-center rounded-full bg-white/20 px-6 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/30">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-14 items-center justify-center rounded-full bg-white/20 px-8 text-lg font-semibold text-white backdrop-blur transition hover:bg-white/30">
                 Email us
               </a>
             </div>
@@ -428,7 +428,7 @@ export default function HomePage() {
       </main>
 
       <footer className="relative z-10 py-8 text-sm text-slate-500">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>© <span suppressHydrationWarning>{new Date().getFullYear()}</span> QuoteMyFence</p>
           <div className="flex items-center gap-5">
             <Link href="/blog" className="transition hover:text-slate-900">

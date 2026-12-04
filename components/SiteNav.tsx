@@ -33,7 +33,7 @@ const navLinks = [
 ];
 
 const linkInPill =
-  'relative rounded-full px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors duration-200 hover:bg-white hover:text-slate-950';
+  'relative rounded-full px-4 py-2.5 text-base font-medium text-slate-600 transition-colors duration-200 hover:bg-white hover:text-slate-950';
 
 export function SiteNav() {
   const pathname = usePathname();
@@ -85,7 +85,7 @@ export function SiteNav() {
         }`}
       >
 
-        <div className="relative mx-auto flex max-w-[1600px] items-center justify-between gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:justify-between lg:gap-6">
+        <div className="relative mx-auto flex max-w-[1600px] items-center justify-between gap-3 lg:grid lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center lg:gap-6">
           <Link
             href="/"
             className="group flex shrink-0 items-center rounded-xl p-1 transition-all hover:bg-white/70 lg:justify-self-start"
@@ -105,7 +105,7 @@ export function SiteNav() {
                 <button
                   type="button"
                   onClick={() => setSectionsOpen((o) => !o)}
-                  className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-200 ${
+                  className={`flex items-center gap-1.5 rounded-full px-4 py-2.5 text-base font-medium transition-all duration-200 ${
                     sectionsOpen
                       ? 'bg-slate-950 text-white shadow-md'
                       : 'text-slate-700 hover:bg-white hover:text-slate-950'
@@ -158,16 +158,16 @@ export function SiteNav() {
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-2.5 lg:justify-self-end">
+          <div className="flex shrink-0 flex-nowrap items-center justify-end gap-2 whitespace-nowrap sm:gap-2.5 lg:justify-self-end">
             <Link
               href="/login"
-              className="hidden rounded-full px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:text-slate-950 sm:inline-flex"
+              className="hidden rounded-full px-4 py-2.5 text-base font-medium text-slate-600 transition hover:text-slate-950 sm:inline-flex"
             >
               Log in
             </Link>
             <Link
               href="/supplier"
-              className="hidden rounded-full bg-white/70 px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-white sm:inline-flex"
+              className="hidden rounded-full bg-white/70 px-5 py-2.5 text-base font-medium text-slate-700 shadow-sm transition hover:bg-white sm:inline-flex"
             >
               Suppliers
             </Link>
@@ -175,13 +175,13 @@ export function SiteNav() {
               href={SCHEDULE_CALL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden rounded-full bg-white/70 px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-white sm:inline-flex sm:items-center sm:justify-center"
+              className="hidden rounded-full bg-white/70 px-5 py-2.5 text-base font-medium text-slate-700 shadow-sm transition hover:bg-white sm:inline-flex sm:items-center sm:justify-center"
             >
               Book a call
             </a>
             <Link
               href="/signup"
-              className="rounded-full bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(15,18,24,0.55)] transition hover:bg-slate-800 sm:px-5"
+              className="rounded-full bg-slate-950 px-5 py-2.5 text-base font-semibold text-white shadow-[0_10px_24px_-12px_rgba(15,18,24,0.55)] transition hover:bg-slate-800 sm:px-6"
             >
               Start
             </Link>

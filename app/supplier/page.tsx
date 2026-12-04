@@ -13,12 +13,12 @@ function FeatureCard({
   icon: ReactNode;
 }) {
   return (
-    <div className="rounded-[1.6rem] bg-white/80 p-6 shadow-[0_18px_40px_-28px_rgba(20,24,32,0.22)] backdrop-blur">
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-950 text-white">
+    <div className="rounded-[1.6rem] bg-white/80 p-8 shadow-[0_18px_40px_-28px_rgba(20,24,32,0.22)] backdrop-blur lg:p-10">
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-950 text-white">
         {icon}
       </div>
-      <p className="mt-5 font-medium text-slate-950">{title}</p>
-      <p className="mt-2 text-sm leading-relaxed text-slate-600">{description}</p>
+      <p className="mt-5 text-xl font-medium text-slate-950">{title}</p>
+      <p className="mt-3 text-base leading-relaxed text-slate-600 lg:text-lg">{description}</p>
     </div>
   );
 }
@@ -33,12 +33,12 @@ export default function SupplierLandingPage() {
       <FenceBackdrop sparse />
       <SiteNav />
 
-      <main className="relative mx-auto max-w-5xl px-4 pb-24 pt-32 sm:px-6 lg:px-8">
+      <main className="relative mx-auto max-w-[1600px] px-4 pb-24 pt-32 sm:px-6 lg:px-8">
         <p className="inline-flex rounded-full bg-white/80 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500 shadow-sm">Supplier portal</p>
-        <h1 className="mt-5 max-w-3xl font-serif text-5xl leading-[1.02] tracking-tight text-slate-950 sm:text-6xl">
+        <h1 className="mt-5 max-w-4xl font-serif text-5xl leading-[1.02] tracking-tight text-slate-950 sm:text-6xl lg:text-7xl">
           Give every contractor a link that sends you the job.
         </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">
+        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-600 lg:text-xl">
           They pick a product from your catalog, type the feet and the gates, and leave their number. You price
           materials on your own sheet. A calculator built to your specs is a separate add-on.
         </p>
@@ -76,13 +76,13 @@ export default function SupplierLandingPage() {
         <div className="mt-12 flex flex-col gap-3 sm:flex-row">
           <Link
             href="/supplier/signup"
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-slate-950 px-6 text-sm font-semibold text-white transition hover:bg-slate-800"
+            className="inline-flex min-h-14 items-center justify-center rounded-full bg-slate-950 px-8 text-lg font-semibold text-white transition hover:bg-slate-800"
           >
             Create supplier account
           </Link>
           <Link
             href="/supplier/login"
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-white/80 px-6 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-white"
+            className="inline-flex min-h-14 items-center justify-center rounded-full bg-white/80 px-8 text-lg font-semibold text-slate-800 shadow-sm transition hover:bg-white"
           >
             Supplier login
           </Link>

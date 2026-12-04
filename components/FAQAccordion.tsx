@@ -15,13 +15,13 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="mx-auto max-w-2xl space-y-3">
+    <div className="w-full space-y-3">
       {items.map((item, i) => (
         <div key={i} className="overflow-hidden rounded-[1.4rem] bg-white/85 shadow-[0_14px_36px_-24px_rgba(20,22,28,0.25)]">
           <button
             type="button"
             onClick={() => setOpenIndex(openIndex === i ? null : i)}
-            className="flex w-full items-center justify-between px-6 py-5 text-left text-lg font-medium text-slate-950"
+            className="flex w-full items-center justify-between px-7 py-6 text-left text-xl font-medium text-slate-950 lg:px-8 lg:py-7 lg:text-2xl"
           >
             <span>{item.question}</span>
             <span
@@ -33,7 +33,7 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
             </span>
           </button>
           {openIndex === i && (
-            <p className="px-6 pb-5 leading-relaxed text-slate-600">{item.answer}</p>
+            <p className="px-7 pb-6 text-lg leading-relaxed text-slate-600 lg:px-8 lg:pb-7">{item.answer}</p>
           )}
         </div>
       ))}
