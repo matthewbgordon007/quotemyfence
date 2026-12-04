@@ -22,7 +22,9 @@ interface CustomerRow {
   contractor_viewed_at: string | null;
   first_name: string;
   last_name: string;
+  phone?: string | null;
   last_active_at: string;
+  lead_status?: string;
   total_length_ft: number | null;
   subtotal_low: number | null;
   subtotal_high: number | null;
@@ -77,6 +79,8 @@ export function DashboardOverview() {
   const [analytics, setAnalytics] = useState<AnalyticsData | null>(null);
   const [analyticsLoading, setAnalyticsLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [callList, setCallList] = useState<CustomerRow[]>([]);
+  const [practiceBusy, setPracticeBusy] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -84,15 +88,26 @@ export function DashboardOverview() {
     (async () => {
       if (cancelled) return;
 
-      Promise.all([fetch('/api/contractor/me'), fetch('/api/contractor/customers?limit=5&unviewed_count=1')])
-        .then(async ([meRes, custRes]) => {
+      Promise.all([
+        fetch('/api/contractor/me'),
+        fetch('/api/contractor/customers?limit=5&unviewed_count=1'),
+        fetch('/api/contractor/customers?lead_filter=quoted&limit=30'),
+      ])
+        .then(async ([meRes, custRes, quotedRes]) => {
           const me = meRes.ok ? ((await meRes.json()) as MeResponse) : {};
           const cust = custRes.ok ? await custRes.json() : {};
+          const quoted = quotedRes.ok ? await quotedRes.json() : {};
           if (cancelled) return;
           setContractor(meRes.ok ? me : null);
           setIsAdmin(ADMIN_ROLES.includes(me?.user_role || ''));
           setRecent(cust.customers || []);
           setUnviewedCount(cust.unviewed_count ?? 0);
+          const quietBefore = Date.now() - 3 * 24 * 60 * 60 * 1000;
+          const calls = ((quoted.customers || []) as CustomerRow[]).filter((row) => {
+            const at = new Date(row.last_active_at).getTime();
+            return Number.isFinite(at) && at < quietBefore;
+          });
+          setCallList(calls.slice(0, 5));
         })
         .catch(() => {
           if (!cancelled) {
@@ -302,6 +317,56 @@ export function DashboardOverview() {
           <p className="mt-1 text-sm text-slate-600">CAD, from quotes</p>
         </div>
       </div>
+
+      {callList.length > 0 ? (
+        <section className="mt-8 rounded-2xl border border-amber-200 bg-amber-50/80 p-5 shadow-sm">
+          <h2 className="text-base font-semibold text-slate-900">Call them</h2>
+          <p className="mt-1 text-sm text-slate-600">Quoted, and quiet for at least three days.</p>
+          <ul className="mt-3 space-y-2">
+            {callList.map((row) => (
+              <li key={row.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                <span className="font-medium text-slate-900">
+                  {row.first_name} {row.last_name}
+                  {row.phone ? <span className="ml-2 font-normal text-slate-600">{row.phone}</span> : null}
+                </span>
+                <Link href={`/dashboard/customers/${row.id}`} className="font-semibold text-amber-900 underline">
+                  Open lead
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {!loading && recent.length === 0 ? (
+        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 className="text-base font-semibold text-slate-900">Practice job</h2>
+          <p className="mt-1 text-sm text-slate-600">
+            A sample lead with a drawing and one gate, so you can price it and send it once.
+          </p>
+          <button
+            type="button"
+            disabled={practiceBusy}
+            onClick={async () => {
+              setPracticeBusy(true);
+              try {
+                const res = await fetch('/api/contractor/sample-lead', { method: 'POST' });
+                const body = await res.json().catch(() => ({}));
+                if (!res.ok || !body.id) {
+                  alert(body.error || 'Could not open the practice job.');
+                  return;
+                }
+                window.location.href = `/dashboard/customers/${body.id}`;
+              } finally {
+                setPracticeBusy(false);
+              }
+            }}
+            className="mt-3 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+          >
+            {practiceBusy ? 'Opening…' : 'Open the practice job'}
+          </button>
+        </div>
+      ) : null}
 
       <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-start">
         {/* Analytics */}

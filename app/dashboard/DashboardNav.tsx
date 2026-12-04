@@ -250,16 +250,13 @@ export function DashboardNav({
   const isAdmin = userRole && ADMIN_ROLES.includes(userRole);
   const isSupplier = accountType === 'supplier';
   const filteredBusiness = businessLinks.filter((l) => !l.adminOnly || isAdmin);
-  // Free (unpaid) contractor accounts only get Draw, Requests and Suppliers outside Business.
-  const drawNavLink = workspaceLinks.find((l) => l.href === '/dashboard/layout')!;
-  const freeDrawNavLink = { ...drawNavLink, label: 'Draw layout' };
-  const byHref = Object.fromEntries(workspaceLinks.map((link) => [link.href, link]));
+  const dailyWorkspace = workspaceLinks.filter((link) => link.href !== '/dashboard/layout');
+  const byHref = Object.fromEntries(dailyWorkspace.map((link) => [link.href, link]));
   const contractorWorkspace = (
     billingActive
       ? [
           byHref['/dashboard'],
           byHref['/dashboard/customers'],
-          byHref['/dashboard/layout'],
           byHref['/dashboard/calculator'],
           materialsNavLink,
           byHref['/dashboard/products'],
@@ -267,11 +264,11 @@ export function DashboardNav({
           materialRequestsNavLink,
           suppliersNavLink,
         ]
-      : [freeDrawNavLink, suppliersNavLink, materialRequestsNavLink]
+      : [suppliersNavLink, materialRequestsNavLink]
   ) as NavLink[];
   const mobileLinks = (
     isSupplier
-      ? ([...workspaceLinks, ...supplierNavLinks, ...filteredBusiness] as NavLink[])
+      ? ([...dailyWorkspace, ...supplierNavLinks, ...filteredBusiness] as NavLink[])
       : ([...contractorWorkspace, ...filteredBusiness] as NavLink[])
   ) as NavLink[];
 
@@ -307,7 +304,7 @@ export function DashboardNav({
         </p>
         <div className="flex flex-col gap-0.5">
           <NavRows
-            links={(isSupplier ? workspaceLinks : contractorWorkspace) as NavLink[]}
+            links={(isSupplier ? dailyWorkspace : contractorWorkspace) as NavLink[]}
             pathname={pathname}
             isMobile={false}
           />

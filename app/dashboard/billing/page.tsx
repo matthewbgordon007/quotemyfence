@@ -28,13 +28,11 @@ export default function BillingPage() {
       .then((data: { user_role?: string }) => {
         if (cancelled) return;
         if (!isContractorAdminRole(data?.user_role)) {
-          // Non-admins can't manage billing; send them to the free layout tools
-          // (going to /dashboard would bounce unpaid accounts right back here).
-          router.replace('/dashboard/layout');
+          router.replace('/dashboard/suppliers');
         }
       })
       .catch(() => {
-        if (!cancelled) router.replace('/dashboard/layout');
+        if (!cancelled) router.replace('/dashboard/suppliers');
       });
     return () => {
       cancelled = true;
@@ -168,10 +166,9 @@ export default function BillingPage() {
 
       {!loading && !state?.billing_active ? (
         <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-6 shadow-sm md:p-8">
-          <h2 className="text-base font-semibold text-slate-900">Free on every account</h2>
+          <h2 className="text-base font-semibold text-slate-900">While you are setting up</h2>
           <p className="mt-1 text-sm text-slate-600">
-            No subscription needed for these — link up with your supplier, draw your fence layouts, and send them
-            over for a material list.
+            Pricing leads, the quote letter, and products unlock with the trial. A supplier link stays available when you need a material list.
           </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <Link
@@ -184,12 +181,12 @@ export default function BillingPage() {
               </div>
             </Link>
             <Link
-              href="/dashboard/layout"
+              href="/dashboard/material-requests"
               className="rounded-xl border border-emerald-200 bg-white p-4 transition hover:border-emerald-300 hover:shadow-sm"
             >
-              <div className="text-sm font-semibold text-slate-900">Draw a fence layout →</div>
+              <div className="text-sm font-semibold text-slate-900">Material requests →</div>
               <div className="mt-1 text-xs text-slate-500">
-                Sketch the job, then send it to your linked supplier for a material list.
+                See what a supplier has sent back.
               </div>
             </Link>
           </div>

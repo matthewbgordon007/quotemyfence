@@ -35,7 +35,7 @@ export const CONTRACTOR_PATH: ContractorPathStep[] = [
     id: 'quote',
     step: 4,
     title: 'Send the price',
-    body: 'The letter fills in. Save it, then email the customer.',
+    body: 'The letter fills in. Save and email from this page. The customer can accept it.',
     href: '/dashboard/calculator',
   },
 ];
@@ -58,13 +58,13 @@ export const CONTRACTOR_PAGE_TIP: Record<
   },
   leads: {
     kicker: 'Step 3 of 4',
-    here: 'Open a person, then send their quote. New leads land here from your public page.',
+    here: 'Open a person and press Price and send. New leads land here from your public page.',
     nextHref: '/dashboard/calculator',
     nextLabel: 'Next: price a job',
   },
   quote: {
     kicker: 'Step 4 of 4',
-    here: 'Pick the fence and the feet. Your letter fills in below. Save, then email it from the lead.',
+    here: 'Pick the fence and the feet. Gate openings are not billed by the foot. Save and email from this page.',
     nextHref: '/dashboard/customers',
     nextLabel: 'Back to leads',
   },

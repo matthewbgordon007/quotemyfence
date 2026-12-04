@@ -6,6 +6,7 @@ import {
   getContractorFieldConflicts,
   normalizeWebsite,
 } from '@/lib/contractor-uniqueness';
+import { ensurePracticeLead } from '@/lib/sample-lead';
 
 function slugify(s: string): string {
   return s
@@ -147,6 +148,12 @@ export async function POST(request: NextRequest) {
         { error: 'Failed to link account. Please try again.' },
         { status: 500 }
       );
+    }
+
+    try {
+      await ensurePracticeLead(supabaseAdmin, contractor.id, user.email || '');
+    } catch (practiceError) {
+      console.warn('signup practice lead skipped', practiceError);
     }
 
     return NextResponse.json({

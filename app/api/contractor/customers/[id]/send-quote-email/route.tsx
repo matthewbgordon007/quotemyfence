@@ -49,23 +49,29 @@ export async function POST(
     quoteId = null;
   }
   let quoteText = (session as { contractor_quote_text?: string | null }).contractor_quote_text;
+  let quoteGrandTotal = 0;
+  let acceptQuoteId: string | null = null;
   if (quoteId) {
     const { data: savedQuote } = await supabase
       .from('saved_quotes')
-      .select('quote_text')
+      .select('id, quote_text, grand_total')
       .eq('id', quoteId)
       .eq('quote_session_id', sessionId)
       .maybeSingle();
     if (savedQuote?.quote_text) quoteText = savedQuote.quote_text;
+    if (savedQuote?.id) acceptQuoteId = savedQuote.id;
+    quoteGrandTotal = Number(savedQuote?.grand_total) || 0;
   } else {
     const { data: latestQuote } = await supabase
       .from('saved_quotes')
-      .select('quote_text')
+      .select('id, quote_text, grand_total')
       .eq('quote_session_id', sessionId)
       .order('created_at', { ascending: false })
       .limit(1)
       .maybeSingle();
     if (latestQuote?.quote_text) quoteText = latestQuote.quote_text;
+    if (latestQuote?.id) acceptQuoteId = latestQuote.id;
+    quoteGrandTotal = Number(latestQuote?.grand_total) || 0;
   }
   if (!quoteText) return NextResponse.json({ error: 'No saved quote' }, { status: 400 });
 
@@ -78,7 +84,7 @@ export async function POST(
   ] = await Promise.all([
     supabase.from('customers').select('*').eq('quote_session_id', sessionId).single(),
     supabase.from('properties').select('*').eq('quote_session_id', sessionId).single(),
-    supabase.from('contractors').select('company_name, phone, website, email, quote_notification_email').eq('id', contractorId).single(),
+    supabase.from('contractors').select('company_name, phone, website, email, quote_notification_email, quote_deposit_pct').eq('id', contractorId).single(),
     supabase.from('fences').select('*').eq('quote_session_id', sessionId),
     supabase.from('sales_team_members').select('email').eq('contractor_id', contractorId).eq('receives_leads', true).limit(1).maybeSingle(),
   ]);
@@ -152,6 +158,13 @@ export async function POST(
 
     const resend = new Resend(resendKey);
     const from = process.env.EMAIL_FROM || 'quotes@quotemyfence.com';
+    const host = req.headers.get('x-forwarded-host') || req.headers.get('host');
+    const proto = req.headers.get('x-forwarded-proto') || 'https';
+    const acceptUrl = acceptQuoteId && host ? `${proto}://${host}/q/${acceptQuoteId}` : null;
+    const pctRaw = Number((contractor as { quote_deposit_pct?: number } | null)?.quote_deposit_pct);
+    const depositPct = Number.isFinite(pctRaw) ? Math.max(0, Math.min(100, pctRaw)) : 10;
+    const depositDue = quoteGrandTotal * (depositPct / 100);
+    const depositLabel = depositDue.toLocaleString('en-CA', { style: 'currency', currency: 'CAD' });
 
     const { error } = await resend.emails.send({
       from,
@@ -164,7 +177,13 @@ export async function POST(
           <h1 style="font-size: 22px; color: #1e3a5f;">Your fence quote is ready</h1>
           <p style="font-size: 16px; color: #334155; line-height: 1.6;">Hi ${customer.first_name},</p>
           <p style="font-size: 16px; color: #334155; line-height: 1.6;">Please find your detailed fence quote attached. We've included your property layout, line measurements, and full pricing breakdown.</p>
-          <p style="font-size: 16px; color: #334155; line-height: 1.6;">If you have any questions or would like to proceed, simply reply to this email.</p>
+          ${
+            acceptUrl
+              ? `<p style="font-size: 16px; color: #334155; line-height: 1.6;">To go ahead, accept the quote. The deposit due is ${depositLabel}.</p>
+          <p style="margin: 24px 0;"><a href="${acceptUrl}" style="display: inline-block; background: #1e3a5f; color: #ffffff; text-decoration: none; font-weight: 600; padding: 12px 18px; border-radius: 10px;">Accept this quote</a></p>`
+              : ''
+          }
+          <p style="font-size: 16px; color: #334155; line-height: 1.6;">If you have any questions, reply to this email.</p>
           <p style="margin-top: 32px; color: #64748b; font-size: 14px;">— ${companyName}</p>
         </div>
       `,

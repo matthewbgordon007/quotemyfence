@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { createClient as createServerClient } from '@/lib/supabase/server';
 import { seedCatalogFromStandard } from '@/lib/seed-catalog-from-standard';
+import { ensurePracticeLead } from '@/lib/sample-lead';
 import {
   contractorConflictsErrorMessage,
   getContractorFieldConflicts,
@@ -148,6 +149,12 @@ export async function POST(request: NextRequest) {
     const seedResult = await seedCatalogFromStandard(supabaseAdmin, contractor.id);
     if (!seedResult.ok) {
       console.warn('complete-setup: catalog seed failed', seedResult.error);
+    }
+
+    try {
+      await ensurePracticeLead(supabaseAdmin, contractor.id, user.email || '');
+    } catch (practiceError) {
+      console.warn('complete-setup practice lead skipped', practiceError);
     }
 
     return NextResponse.json({ ok: true, contractor_id: contractor.id, slug });

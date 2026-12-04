@@ -51,7 +51,7 @@ export default function SignupPage() {
       const { error: signUpError } = await supabase.auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: `${location.origin}/auth/callback?next=/dashboard/layout` },
+        options: { emailRedirectTo: `${location.origin}/auth/callback?next=/dashboard` },
       });
 
       if (signUpError) {
@@ -88,7 +88,7 @@ export default function SignupPage() {
         return;
       }
 
-      router.push('/dashboard/layout');
+      router.push('/dashboard');
       router.refresh();
     } catch (err) {
       setError('Something went wrong. Please try again.');

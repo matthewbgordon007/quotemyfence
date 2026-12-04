@@ -79,7 +79,7 @@ export default function MaterialRequestsPage() {
           href="/dashboard/layout"
           className="rounded-xl bg-[var(--accent,#2563eb)] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
         >
-          Draw a layout
+          Sketch a job
         </Link>
       </div>
 
@@ -97,7 +97,7 @@ export default function MaterialRequestsPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
             <p className="text-sm font-medium text-slate-700">No material requests yet.</p>
             <p className="mt-1 text-sm text-slate-500">
-              Draw a layout and tap <span className="font-semibold">Get material list</span> to send it to your supplier.
+              Open a lead, choose Sketch this job, and send it when you need a material list.
             </p>
             <Link
               href="/dashboard/layout"

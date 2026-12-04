@@ -88,6 +88,11 @@ export default function CustomerDetailPage() {
   const notesDebounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [projectsList, setProjectsList] = useState<{ id: string; name: string }[]>([]);
   const [projectSaving, setProjectSaving] = useState(false);
+  const [showPastQuotes, setShowPastQuotes] = useState(false);
+  const [pastQuotes, setPastQuotes] = useState<
+    { id: string; homeowner: string; address: string; grand_total: number; quote_session_id: string }[]
+  >([]);
+  const [copyingQuoteId, setCopyingQuoteId] = useState<string | null>(null);
   const [editForm, setEditForm] = useState({
     first_name: '',
     last_name: '',
@@ -463,6 +468,43 @@ export default function CustomerDetailPage() {
     }, 650);
   }
 
+  async function openPastQuotes() {
+    setShowPastQuotes(true);
+    if (pastQuotes.length > 0) return;
+    const res = await fetch('/api/contractor/quotes/past');
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      alert(body.error || 'Could not load past quotes.');
+      return;
+    }
+    setPastQuotes(
+      (body.quotes || []).filter(
+        (q: { quote_session_id: string }) => q.quote_session_id !== id
+      )
+    );
+  }
+
+  async function copyPastQuote(sourceQuoteId: string) {
+    setCopyingQuoteId(sourceQuoteId);
+    try {
+      const res = await fetch(`/api/contractor/customers/${id}/copy-quote`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ source_quote_id: sourceQuoteId }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.quote_id) {
+        alert(body.error || 'Could not copy that quote.');
+        return;
+      }
+      router.push(`/dashboard/calculator?from=${id}&quote_id=${body.quote_id}`);
+    } catch {
+      alert('Could not copy that quote.');
+    } finally {
+      setCopyingQuoteId(null);
+    }
+  }
+
   async function handleProjectChange(projectId: string) {
     setProjectSaving(true);
     try {
@@ -525,6 +567,65 @@ export default function CustomerDetailPage() {
           </button>
         </div>
       </div>
+
+      <div className="mt-6 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => router.push(`/dashboard/calculator?from=${id}`)}
+          className="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white"
+        >
+          Price and send
+        </button>
+        <Link
+          href={`/dashboard/customers/${id}/crew`}
+          className="rounded-xl border border-[var(--line)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--text)]"
+        >
+          Crew sheet
+        </Link>
+        <button
+          type="button"
+          onClick={() => router.push(`/dashboard/layout?from=${id}`)}
+          className="rounded-xl border border-[var(--line)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--text)]"
+        >
+          Sketch this job
+        </button>
+        <button
+          type="button"
+          onClick={openPastQuotes}
+          className="rounded-xl border border-[var(--line)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--text)]"
+        >
+          Copy a past quote
+        </button>
+      </div>
+
+      {showPastQuotes && (
+        <div className="mt-4 rounded-2xl border border-[var(--line)] bg-white p-4 shadow-sm">
+          <h2 className="text-sm font-semibold">Use the fence and price from another job</h2>
+          {pastQuotes.length === 0 ? (
+            <p className="mt-2 text-sm text-[var(--muted)]">No other saved quotes yet.</p>
+          ) : (
+            <ul className="mt-3 space-y-2">
+              {pastQuotes.map((q) => (
+                <li key={q.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                  <span>
+                    {q.homeowner}
+                    {q.address ? ` · ${q.address}` : ''} · $
+                    {Number(q.grand_total || 0).toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={copyingQuoteId === q.id}
+                    onClick={() => copyPastQuote(q.id)}
+                    className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
+                  >
+                    {copyingQuoteId === q.id ? 'Copying…' : 'Use this quote'}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
 
       <div className="mt-8 space-y-6">
         <section className="rounded-2xl border border-[var(--line)] bg-white p-6 shadow-sm">
@@ -789,14 +890,14 @@ export default function CustomerDetailPage() {
                 onClick={() => router.push(`/dashboard/calculator?from=${id}`)}
                 className="rounded-xl border border-[var(--accent)] bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
               >
-                Export to Quote Calculator →
+                Price and send
               </button>
               <button
                 type="button"
                 onClick={() => router.push(`/dashboard/layout?from=${id}`)}
                 className="rounded-xl border border-[var(--accent)] bg-white px-4 py-2 text-sm font-semibold text-[var(--accent)] transition hover:bg-[var(--accent)]/5"
               >
-                Export to layout →
+                Sketch this job
               </button>
             </div>
           </div>

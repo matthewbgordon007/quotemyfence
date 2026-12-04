@@ -72,18 +72,18 @@ export const HELP_TOPICS: HelpTopic[] = [
   },
   {
     words: ['lead', 'leads', 'customer list', 'pipeline', 'follow'],
-    say: 'Leads are quote submissions and jobs you add. Filter by needs follow-up, contacted, quoted, won, or lost. Open a person for the address, the drawing, notes, and Export to Quote Calculator. Saving a quote marks the lead quoted. Opening a lead clears the “new” mark.',
+    say: 'Leads are quote submissions and jobs you add. Filter by needs follow-up, contacted, quoted, won, or lost. Open a person and press Price and send. The overview lists quoted leads that have been quiet for a few days under Call them. A customer who accepts the emailed quote is marked won. Opening a lead clears the “new” mark.',
     href: '/dashboard/customers',
   },
   {
     words: ['quote', 'calculator', 'estimate', 'price a job'],
-    say: 'Quote is the calculator. Pick the type, style, and colour, enter each side in feet or meters, add gates, removal, and tax, then save it onto the lead or copy the letter. From a lead, Export to Quote Calculator brings the name and address with you.',
+    say: 'Quote is the calculator. Pick the type, style, and colour, enter each side in feet, add gates, removal, and tax, then press Save and email. A lead that never picked a fence waits for you to choose one. Gate openings, 4 ft for a single and 8 ft for a double, are not billed by the foot. Metres and the material list sit under More.',
     href: '/dashboard/calculator',
   },
   {
     words: ['draw', 'drawing', 'sketch', 'map', 'layout'],
-    say: 'Draw is the fence sketch. Draw each run on the map or on the plan. Gates sit on a line. From a lead you can open the same drawing, or send it to the quote calculator or the material list.',
-    href: '/dashboard/layout',
+    say: 'There is no Draw tab. The homeowner’s map is already on the lead. When you need your own sketch, open the lead and press Sketch this job.',
+    href: '/dashboard/customers',
   },
   {
     words: ['material', 'takeoff', 'bom', 'rail', 'post', 'order list'],

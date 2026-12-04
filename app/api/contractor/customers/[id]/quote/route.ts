@@ -33,17 +33,19 @@ export async function POST(
   if (fetchError || !session)
     return NextResponse.json({ error: 'Not found' }, { status: 404 });
 
-  const { error: insertError } = await supabase
+  const { data: saved, error: insertError } = await supabase
     .from('saved_quotes')
     .insert({
       quote_session_id: sessionId,
       quote_text,
       grand_total: Number(grand_total) || 0,
       calculator_state: calculator_state || null,
-    });
+    })
+    .select('id')
+    .single();
 
-  if (insertError) {
-    return NextResponse.json({ error: insertError.message }, { status: 500 });
+  if (insertError || !saved) {
+    return NextResponse.json({ error: insertError?.message || 'Could not save' }, { status: 500 });
   }
 
   const now = new Date().toISOString();
@@ -59,7 +61,7 @@ export async function POST(
     })
     .eq('id', sessionId);
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, quote_id: saved.id });
 }
 
 export async function DELETE(

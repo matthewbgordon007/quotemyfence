@@ -43,33 +43,32 @@ function loadOnboardingState(): Promise<OnboardingState> {
 
 function buildSteps(s: OnboardingState): Step[] {
   const hasSupplier = s.linkedSuppliers > 0;
-  const hasLayout = s.savedLayouts > 0 || s.materialRequests > 0;
   const hasResponse = s.quotedRequests > 0;
 
   return [
     {
       n: 1,
+      title: 'Start the trial',
+      detail: 'Products, the quote letter, leads, and sending a price unlock with billing.',
+      done: false,
+      href: '/dashboard/billing',
+      cta: 'Open billing →',
+    },
+    {
+      n: 2,
       title: 'Link your supplier',
-      detail: 'Search for your material supplier and connect your account (takes about a minute).',
+      detail: 'When you need a material list, connect the supplier you buy from.',
       done: hasSupplier,
       href: '/dashboard/suppliers',
       cta: hasSupplier ? 'Manage suppliers' : 'Link supplier →',
     },
     {
-      n: 2,
-      title: 'Draw the fence layout',
-      detail: 'Sketch the job, then type each line length in the boxes — lengths are not guessed from the drawing.',
-      done: hasLayout,
-      href: '/dashboard/layout',
-      cta: hasLayout ? 'Open drawing' : 'Start drawing →',
-    },
-    {
       n: 3,
-      title: 'Send for a material list',
-      detail: 'Tap Get material list, enter job address/PO #, pick product colour, and send. Check Requests when your supplier replies.',
+      title: 'Check material requests',
+      detail: 'Answers from your supplier show up under Requests.',
       done: hasResponse,
       href: '/dashboard/material-requests',
-      cta: hasResponse ? 'View responses' : 'Track requests →',
+      cta: hasResponse ? 'View responses' : 'Open requests →',
     },
   ];
 }
@@ -104,8 +103,8 @@ export function FreeContractorOnboarding({
   if (variant === 'sidebar') {
     return (
       <div className={`rounded-2xl border border-emerald-200/80 bg-emerald-50/90 p-3 text-xs text-slate-700 ${className}`}>
-        <p className="font-semibold text-slate-900">Free tools</p>
-        <p className="mt-1 leading-relaxed">Draw layouts and get material lists from your supplier — no subscription needed.</p>
+        <p className="font-semibold text-slate-900">Get quoting</p>
+        <p className="mt-1 leading-relaxed">The trial unlocks leads, products, and sending a price. Suppliers stay available for material lists.</p>
         {active ? (
           <Link
             href={active.href}
@@ -151,10 +150,10 @@ export function FreeContractorOnboarding({
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-800">Get started free</p>
-          <h2 className="mt-1 text-lg font-bold text-slate-900 sm:text-xl">Material lists in three steps</h2>
+          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-800">Start here</p>
+          <h2 className="mt-1 text-lg font-bold text-slate-900 sm:text-xl">Price and send quotes</h2>
           <p className="mt-1 max-w-xl text-sm text-slate-600">
-            No credit card required. Link your supplier, draw the job, and they send back the material list.
+            Start the trial for leads and quotes. Link a supplier when a job needs a material list.
           </p>
         </div>
         <Link
@@ -167,9 +166,9 @@ export function FreeContractorOnboarding({
 
       <ol className="mt-5 grid gap-3 sm:grid-cols-3">
         {(steps ?? [
-          { n: 1, title: 'Link your supplier', detail: '', done: false, href: '/dashboard/suppliers', cta: '' },
-          { n: 2, title: 'Draw the fence layout', detail: '', done: false, href: '/dashboard/layout', cta: '' },
-          { n: 3, title: 'Send for a material list', detail: '', done: false, href: '/dashboard/material-requests', cta: '' },
+          { n: 1, title: 'Start the trial', detail: '', done: false, href: '/dashboard/billing', cta: '' },
+          { n: 2, title: 'Link your supplier', detail: '', done: false, href: '/dashboard/suppliers', cta: '' },
+          { n: 3, title: 'Check material requests', detail: '', done: false, href: '/dashboard/material-requests', cta: '' },
         ]).map((step) => {
           const isActive = active?.n === step.n;
           return (

@@ -6,7 +6,7 @@ export function ContractorPathCards() {
     <div className="mt-6">
       <p className="text-sm font-semibold text-slate-900">Do the job in this order</p>
       <p className="mt-1 max-w-2xl text-sm text-slate-600">
-        One pass is enough. Products, then the letter, then a lead, then send the price. Draw and materials are there when you need them.
+        One pass is enough. Products, then the letter, then a lead, then send the price. A sketch stays on the lead when a job needs one.
       </p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {CONTRACTOR_PATH.map((item) => (

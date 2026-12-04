@@ -17,6 +17,7 @@ import { hydrateQuoteTemplatesFromCompany } from '@/lib/hydrate-quote-templates'
 import { materialLinesToTsv, normalizeMaterialListJson } from '@/lib/material-quote-lines';
 import { segmentsFromLayoutLengthsFeet } from '@/lib/layout-segments-to-latlng';
 import { ContractorPathTip } from '@/components/dashboard/ContractorPathTip';
+import { DOUBLE_GATE_OPENING_FT, SINGLE_GATE_OPENING_FT, billedFeetScale, gateOpeningFeet } from '@/lib/billed-feet';
 
 const field =
   'rounded-xl border border-slate-200/90 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20';
@@ -315,6 +316,7 @@ export default function CalculatorPage() {
   const [contractorId, setContractorId] = useState<string | null>(null);
   const [contractorBrand, setContractorBrand] = useState<string>('');
   const [quoteDepositPct, setQuoteDepositPct] = useState(10);
+  const [showMeters, setShowMeters] = useState(false);
   const draftHandledRef = useRef(false);
   const draftSaveTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -400,7 +402,8 @@ export default function CalculatorPage() {
         setStylePricingRules(styleRules);
         setStyleInstallLengthTiers(installTiers);
 
-        const firstType = hierarchyTypes[0];
+        const openedFromJob = Boolean(fromCustomerId || quoteId || materialQuoteId);
+        const firstType = openedFromJob ? null : hierarchyTypes[0];
         if (firstType) {
           const typeStyles = hierarchyStyles.filter((s: FenceStyle) => s.fence_type_id === firstType.id);
           const firstStyle = typeStyles[0];
@@ -686,6 +689,10 @@ export default function CalculatorPage() {
           } else if (proj?.fence_type_id && proj?.fence_style_id) {
             setSelectedTypeId(proj.fence_type_id);
             setSelectedStyleId(proj.fence_style_id);
+          } else {
+            setSelectedTypeId(null);
+            setSelectedStyleId(null);
+            setSelectedColourId(null);
           }
         })
         .catch(() => {});
@@ -957,11 +964,20 @@ export default function CalculatorPage() {
     styleHasPricing(c.fence_style_id) || colourPricingRules.some((r) => r.colour_option_id === c.id);
   const coloursWithPricing = coloursForStyle.filter(colourHasPricing);
 
+  const drawnFeetByKey: Record<string, number> = {};
+  let drawnLength = 0;
+  for (const seg of segments) {
+    const ft = calcFeetFinal(seg, extendAdd);
+    drawnFeetByKey[seg.key] = ft;
+    drawnLength += ft;
+  }
+  const gateOpeningFt = Math.min(drawnLength, gateOpeningFeet(singleGateQty, doubleGateQty));
+  const gateScale = billedFeetScale(drawnLength, gateOpeningFt);
   const feetFinalByKey: Record<string, number> = {};
   let billableLength = 0;
   let totalLength = 0;
   for (const seg of segments) {
-    const ft = calcFeetFinal(seg, extendAdd);
+    const ft = drawnFeetByKey[seg.key] * gateScale;
     feetFinalByKey[seg.key] = ft;
     totalLength += ft;
     billableLength += seg.shared ? ft * 0.5 : ft;
@@ -1088,7 +1104,7 @@ export default function CalculatorPage() {
   if (hasRemoval) {
     for (const seg of segments) {
       if (!removalLineKeys.has(seg.key)) continue;
-      const ft = feetFinalByKey[seg.key];
+      const ft = drawnFeetByKey[seg.key];
       if (ft <= 0) continue;
       const billable = ft * effectiveRemovalPricePerFt * (seg.shared ? 0.5 : 1);
       if (seg.shared) {
@@ -1108,7 +1124,7 @@ export default function CalculatorPage() {
   const removalTotal = removalPrivateTotal + removalSharedTotal;
   const removalLengthFt = segments.reduce((acc, seg) => {
     if (!removalLineKeys.has(seg.key)) return acc;
-    return acc + (feetFinalByKey[seg.key] || 0);
+    return acc + (drawnFeetByKey[seg.key] || 0);
   }, 0);
   const subtotal = Math.max(privateTotal + sharedTotal + removalTotal, minJob);
   const taxAmount = applyTax ? subtotal * (taxRate / 100) : 0;
@@ -1414,28 +1430,68 @@ export default function CalculatorPage() {
     };
   }
 
+  async function persistCustomerQuote(): Promise<string | null> {
+    if (!effectiveCustomerId) return null;
+    const res = await fetch(`/api/contractor/customers/${effectiveCustomerId}/quote`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        quote_text: quoteText,
+        grand_total: grandTotal,
+        calculator_state: getCalculatorState(),
+      }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      alert((body as { error?: string }).error || 'Failed to save quote.');
+      return null;
+    }
+    return typeof (body as { quote_id?: string }).quote_id === 'string'
+      ? (body as { quote_id: string }).quote_id
+      : '';
+  }
+
   async function saveToCustomer() {
     if (!effectiveCustomerId) return;
     setSavingToCustomer(true);
     try {
-      const res = await fetch(`/api/contractor/customers/${effectiveCustomerId}/quote`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          quote_text: quoteText, 
-          grand_total: grandTotal,
-          calculator_state: getCalculatorState(),
-        }),
-      });
-      if (res.ok) {
+      const quoteSaved = await persistCustomerQuote();
+      if (quoteSaved !== null) {
         alert('Quote saved to customer.');
         router.push(`/dashboard/customers/${effectiveCustomerId}`);
-      } else {
-        const err = await res.json();
-        alert(err.error || 'Failed to save quote.');
       }
     } catch {
       alert('Failed to save quote.');
+    } finally {
+      setSavingToCustomer(false);
+    }
+  }
+
+  async function saveAndEmail() {
+    if (!effectiveCustomerId) return;
+    if (!selectedStyleId) {
+      alert('Pick a fence before sending.');
+      return;
+    }
+    setSavingToCustomer(true);
+    try {
+      const savedQuoteId = await persistCustomerQuote();
+      if (savedQuoteId === null) return;
+      const emailRes = await fetch(`/api/contractor/customers/${effectiveCustomerId}/send-quote-email`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(savedQuoteId ? { quote_id: savedQuoteId } : {}),
+      });
+      const emailBody = await emailRes.json().catch(() => ({}));
+      if (!emailRes.ok) {
+        alert((emailBody as { error?: string }).error || 'The quote was saved. The email did not send.');
+        router.push(`/dashboard/customers/${effectiveCustomerId}`);
+        return;
+      }
+      alert('Quote saved and emailed. The customer can accept it from the link.');
+      router.push(`/dashboard/customers/${effectiveCustomerId}`);
+    } catch {
+      alert('Failed to send the quote.');
     } finally {
       setSavingToCustomer(false);
     }
@@ -1538,7 +1594,7 @@ export default function CalculatorPage() {
             <p className="text-sm font-medium text-slate-500">Sales tools</p>
             <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Quote calculator</h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-              Build quotes from your catalog. Enter lengths in meters or feet, map customer drawing lines to sides when
+              Build quotes from your catalog. Enter lengths in feet, map customer drawing lines to sides when
               available, then copy or save.
             </p>
             <div className="mt-4 max-w-3xl">
@@ -1603,7 +1659,10 @@ export default function CalculatorPage() {
       <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(300px,400px)] lg:items-start">
         <div className="space-y-6">
           {materialQuoteId ? (
-            <div className={cardShell}>
+            <details className={cardShell}>
+              <summary className="cursor-pointer list-none px-5 py-4 text-sm font-semibold text-slate-900 sm:px-6">
+                More — material list
+              </summary>
               <div className={cardHeader}>
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/40" aria-hidden />
@@ -1625,7 +1684,7 @@ export default function CalculatorPage() {
                   spellCheck={false}
                 />
               </div>
-            </div>
+            </details>
           ) : null}
           <div className={cardShell}>
             <div className={`${cardHeader} flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between`}>
@@ -1669,6 +1728,11 @@ export default function CalculatorPage() {
                 </div>
               </div>
               <div className="space-y-4 border-t border-slate-100 pt-6">
+                {fromCustomerId && !selectedStyleId ? (
+                  <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950">
+                    This lead did not pick a fence. Choose the type and style before the price is sent.
+                  </p>
+                ) : null}
                 <div>
                   <label className="mb-1.5 block text-sm font-medium text-slate-700">Fence type</label>
                   <select
@@ -2196,15 +2260,29 @@ export default function CalculatorPage() {
                   <span className="h-2 w-2 shrink-0 rounded-full bg-indigo-500 shadow-sm shadow-indigo-500/40" aria-hidden />
                   <h2 className="text-base font-semibold text-slate-900">Segments</h2>
                 </div>
-                <p className="mt-1 text-xs text-slate-500">Meters or feet • Extend • Shared fence (50%)</p>
+                <p className="mt-1 text-xs text-slate-500">
+                  Feet. A single gate opening is {SINGLE_GATE_OPENING_FT} ft and a double is {DOUBLE_GATE_OPENING_FT} ft, and those openings are not billed by the foot. Shared fence is billed at half.
+                </p>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center rounded-lg border border-slate-200/80 bg-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                  Run {fmtFeet(totalLength)}
+                  Drawn {fmtFeet(drawnLength)}
                 </span>
+                {gateOpeningFt > 0 ? (
+                  <span className="inline-flex items-center rounded-lg border border-amber-100 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-amber-900">
+                    Gates {fmtFeet(gateOpeningFt)}
+                  </span>
+                ) : null}
                 <span className="inline-flex items-center rounded-lg border border-blue-100 bg-blue-50/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-blue-800">
                   Billable {fmtFeet(billableLength)}
                 </span>
+                <button
+                  type="button"
+                  onClick={() => setShowMeters((open) => !open)}
+                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-600"
+                >
+                  {showMeters ? 'Hide metres' : 'Show metres'}
+                </button>
               </div>
             </div>
             {customerSegments.length > 0 && (
@@ -2220,20 +2298,20 @@ export default function CalculatorPage() {
                   className="min-h-[220px] overflow-hidden rounded-xl border border-slate-200/80 shadow-inner shadow-slate-900/[0.03]"
                 />
                 {exportQuoteSessionId ? (
-                  <div className="mt-4 flex flex-col gap-2 rounded-xl border border-slate-200/90 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-xs leading-relaxed text-slate-600">
-                      <span className="font-semibold text-slate-800">FMS material list.</span> Opens a confirmation first so
-                      you can save this map to your profile or continue to the calculator when you are ready.
+                  <details className="mt-4 rounded-xl border border-slate-200/90 bg-white px-4 py-3">
+                    <summary className="cursor-pointer text-sm font-semibold text-slate-800">More — material list</summary>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                      Opens a confirmation first so you can save this map to your profile or continue to the material calculator.
                     </p>
                     <button
                       type="button"
                       disabled={exportingMapToMaterial || customerSegments.length === 0}
                       onClick={() => setMaterialExportModalOpen(true)}
-                      className="shrink-0 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="mt-3 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       Open material calculator from map
                     </button>
-                  </div>
+                  </details>
                 ) : null}
               </div>
             )}
@@ -2249,9 +2327,11 @@ export default function CalculatorPage() {
                         From line
                       </th>
                     )}
-                    <th className="px-3 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-500">
-                      Meters
-                    </th>
+                    {showMeters ? (
+                      <th className="px-3 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-500">
+                        Meters
+                      </th>
+                    ) : null}
                     <th className="px-3 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-500">
                       Feet
                     </th>
@@ -2299,16 +2379,18 @@ export default function CalculatorPage() {
                           </select>
                         </td>
                       )}
-                      <td className="px-3 py-2.5 text-right">
-                        <input
-                          type="number"
-                          step="0.01"
-                          min={0}
-                          value={seg.meters || ''}
-                          onChange={(e) => syncFromMeters(idx, safeNum(e.target.value))}
-                          className="w-24 rounded-lg border border-slate-200/90 bg-white px-2 py-1.5 text-right text-sm tabular-nums outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-500/25"
-                        />
-                      </td>
+                      {showMeters ? (
+                        <td className="px-3 py-2.5 text-right">
+                          <input
+                            type="number"
+                            step="0.01"
+                            min={0}
+                            value={seg.meters || ''}
+                            onChange={(e) => syncFromMeters(idx, safeNum(e.target.value))}
+                            className="w-24 rounded-lg border border-slate-200/90 bg-white px-2 py-1.5 text-right text-sm tabular-nums outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-500/25"
+                          />
+                        </td>
+                      ) : null}
                       <td className="px-3 py-2.5 text-right">
                         <input
                           type="number"
@@ -2411,18 +2493,20 @@ export default function CalculatorPage() {
                     </div>
                   )}
 
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="mb-1 block text-xs font-medium text-slate-600">Meters</label>
-                      <input
-                        type="number"
-                        step="0.01"
-                        min={0}
-                        value={seg.meters || ''}
-                        onChange={(e) => syncFromMeters(idx, safeNum(e.target.value))}
-                        className={field}
-                      />
-                    </div>
+                  <div className={showMeters ? 'grid grid-cols-2 gap-3' : ''}>
+                    {showMeters ? (
+                      <div>
+                        <label className="mb-1 block text-xs font-medium text-slate-600">Meters</label>
+                        <input
+                          type="number"
+                          step="0.01"
+                          min={0}
+                          value={seg.meters || ''}
+                          onChange={(e) => syncFromMeters(idx, safeNum(e.target.value))}
+                          className={field}
+                        />
+                      </div>
+                    ) : null}
                     <div>
                       <label className="mb-1 block text-xs font-medium text-slate-600">Feet</label>
                       <input
@@ -2542,23 +2626,24 @@ export default function CalculatorPage() {
             </div>
             <div className="space-y-3 border-t border-slate-100 bg-gradient-to-b from-slate-50/80 to-white p-5">
               {effectiveCustomerId ? (
-                <button
-                  type="button"
-                  onClick={saveToCustomer}
-                  disabled={savingToCustomer}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-500 active:scale-[0.98] disabled:opacity-50"
-                >
-                  {savingToCustomer ? (
-                    'Saving…'
-                  ) : (
-                    <>
-                      <svg className="h-4 w-4 opacity-90" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                      </svg>
-                      Save to customer
-                    </>
-                  )}
-                </button>
+                <>
+                  <button
+                    type="button"
+                    onClick={saveAndEmail}
+                    disabled={savingToCustomer || !selectedStyleId}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-500 active:scale-[0.98] disabled:opacity-50"
+                  >
+                    {savingToCustomer ? 'Sending…' : 'Save and email'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={saveToCustomer}
+                    disabled={savingToCustomer || !selectedStyleId}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-50"
+                  >
+                    Save only
+                  </button>
+                </>
               ) : (
                 <button
                   type="button"

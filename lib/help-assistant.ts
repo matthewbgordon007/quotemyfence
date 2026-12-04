@@ -61,13 +61,13 @@ const PAGES: PageGuide[] = [
     phrases: ['lead', 'leads', 'customers', 'customer'],
     href: '/dashboard/customers',
     title: 'Leads',
-    how: 'Leads is the list of quote submissions. Open a name for the drawing, notes, and Export to Quote Calculator.',
+    how: 'Leads is the list of quote submissions. Open a name and press Price and send. Sketch this job is on that same page when you need a picture.',
   },
   {
     phrases: ['draw', 'drawing', 'layout', 'sketch'],
-    href: '/dashboard/layout',
-    title: 'Draw',
-    how: 'Draw is the fence sketch. Draw the lines, then continue into a quote or a material list.',
+    href: '/dashboard/customers',
+    title: 'Sketch',
+    how: 'There is no Draw tab. Open the lead and press Sketch this job when you need your own picture. The homeowner’s map is already on the lead.',
   },
   {
     phrases: ['billing', 'subscription', 'invoice'],

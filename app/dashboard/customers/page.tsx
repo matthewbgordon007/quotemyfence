@@ -183,6 +183,7 @@ export default function CustomersPage() {
   const [sortKey, setSortKey] = useState<SortKey>('date_submitted');
   const [sortDir, setSortDir] = useState<SortDir>('desc');
   const [showNewLead, setShowNewLead] = useState(false);
+  const [practiceBusy, setPracticeBusy] = useState(false);
   const [showNewProject, setShowNewProject] = useState(false);
   const [workspaceMain, setWorkspaceMain] = useState<'leads' | 'layouts' | 'projects'>('leads');
   const [layoutRows, setLayoutRows] = useState<LayoutListRow[]>([]);
@@ -441,6 +442,27 @@ export default function CustomersPage() {
           </button>
           <button
             type="button"
+            disabled={practiceBusy}
+            onClick={async () => {
+              setPracticeBusy(true);
+              try {
+                const res = await fetch('/api/contractor/sample-lead', { method: 'POST' });
+                const body = await res.json().catch(() => ({}));
+                if (!res.ok || !body.id) {
+                  alert(body.error || 'Could not open the practice job.');
+                  return;
+                }
+                router.push(`/dashboard/customers/${body.id}`);
+              } finally {
+                setPracticeBusy(false);
+              }
+            }}
+            className="inline-flex items-center justify-center rounded-xl border border-slate-200/90 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-slate-50 disabled:opacity-60"
+          >
+            {practiceBusy ? 'Opening…' : 'Practice job'}
+          </button>
+          <button
+            type="button"
             onClick={() => setShowNewProject(true)}
             className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200/90 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-slate-50 active:scale-[0.98]"
           >
@@ -503,7 +525,7 @@ export default function CustomersPage() {
             <Skeleton className="h-32 w-full rounded-2xl" />
           ) : layoutRows.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 px-6 py-12 text-center text-sm text-slate-600">
-              No saved layouts yet. Use <strong className="text-slate-800">Draw</strong> in the sidebar to create one.
+              No saved layouts yet. Open a lead and choose Sketch this job.
             </div>
           ) : (
             <div className="space-y-3">
