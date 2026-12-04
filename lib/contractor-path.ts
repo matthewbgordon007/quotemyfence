@@ -76,7 +76,7 @@ export const CONTRACTOR_PAGE_TIP: Record<
   },
   materials: {
     kicker: 'After the quote',
-    here: 'Build the material list once the job is priced. This does not change the customer letter.',
+    here: 'Material lists come back from the supplier. Send the job from the lead, then read the answer under Requests.',
     nextHref: '/dashboard/calculator',
     nextLabel: 'Back to the quote',
   },

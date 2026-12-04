@@ -23,9 +23,9 @@ const PAGES: PageGuide[] = [
   },
   {
     phrases: ['material calculator', 'materials', 'material list', 'takeoff'],
-    href: '/dashboard/material-calculator',
-    title: 'Materials',
-    how: 'Materials is the takeoff. Open a contractor request from Contractor quotes, then use Material calculator + quote on that request.',
+    href: '/dashboard/material-requests',
+    title: 'Requests',
+    how: 'QuoteMyFence does not count posts and screws. Send the job to the supplier. They paste the list from their own sheet, and it shows up under Requests.',
   },
   {
     phrases: ['material request', 'contractor quote', 'contractor quotes', 'supplier request'],

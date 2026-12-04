@@ -168,12 +168,6 @@ export function ContractorQuoteDetailClient() {
           </div>
           {editing ? (
             <div className="w-full min-w-[240px] max-w-lg space-y-2">
-              <Link
-                href={`/dashboard/material-calculator?materialRequest=${encodeURIComponent(request.id)}`}
-                className="inline-flex rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-500"
-              >
-                Material calculator + quote
-              </Link>
               <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">
                 Final material list (tab-separated rows; paste from Excel or Google Sheets)
               </label>
@@ -218,12 +212,6 @@ export function ContractorQuoteDetailClient() {
             </div>
           ) : (
             <div className="flex flex-wrap items-center gap-2">
-              <Link
-                href={`/dashboard/material-calculator?materialRequest=${encodeURIComponent(request.id)}`}
-                className="shrink-0 rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-500"
-              >
-                Material calculator + quote
-              </Link>
               <button
                 type="button"
                 onClick={() => {
@@ -231,9 +219,9 @@ export function ContractorQuoteDetailClient() {
                   setDraftResponse(request.supplier_response || '');
                   setDraftMaterialTsv(materialLinesToTsv(request.supplier_material_list || []));
                 }}
-                className="shrink-0 rounded-lg border border-indigo-200 bg-white px-3 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-50"
+                className="shrink-0 rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-500"
               >
-                {request.supplier_response ? 'Edit response' : 'Respond'}
+                {request.supplier_response ? 'Edit list' : 'Paste your list'}
               </button>
             </div>
           )}

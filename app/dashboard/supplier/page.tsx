@@ -160,7 +160,7 @@ export default async function SupplierDashboardHomePage() {
               )}
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-              Contractors send you a layout. Open Material requests, build the list, and mark it Quoted. That contractor
+              Contractors send you a layout. Open Material requests, paste the list from your own sheet, and mark it Quoted. That contractor
               gets an email with the list. Use Contractors to see who is linked to you.
             </p>
           </div>
@@ -184,13 +184,6 @@ export default async function SupplierDashboardHomePage() {
               style={{ borderColor: 'var(--dashboard-line)' }}
             >
               Contractors ({linkedCount})
-            </Link>
-            <Link
-              href="/dashboard/material-calculator"
-              className="inline-flex items-center justify-center rounded-xl border bg-white/90 px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-sm backdrop-blur-sm transition hover:bg-white"
-              style={{ borderColor: 'var(--dashboard-line)' }}
-            >
-              Material calculator
             </Link>
             {quotePageUrl ? (
               <a
@@ -417,7 +410,7 @@ export default async function SupplierDashboardHomePage() {
       {/* Quick tools */}
       <section className="mt-12">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Quick tools</h2>
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <li>
             <Link
               href="/dashboard/customers"
@@ -425,7 +418,7 @@ export default async function SupplierDashboardHomePage() {
             >
               <h3 className="font-semibold text-slate-900">Your leads &amp; jobs</h3>
               <p className="mt-2 flex-1 text-sm text-slate-600">
-                Your own customer leads. Open any lead to build a material list for that job in one click.
+                Your own customer leads. Price them from the lead, or send a layout when a supplier should return a list.
               </p>
               <span className="mt-4 text-sm font-semibold text-indigo-600">Open →</span>
             </Link>
@@ -447,18 +440,6 @@ export default async function SupplierDashboardHomePage() {
             >
               <h3 className="font-semibold text-slate-900">Contractor management</h3>
               <p className="mt-2 flex-1 text-sm text-slate-600">View or remove linked contractor companies.</p>
-              <span className="mt-4 text-sm font-semibold text-indigo-600">Open →</span>
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/dashboard/material-calculator"
-              className="flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition hover:border-indigo-200 hover:shadow-md"
-            >
-              <h3 className="font-semibold text-slate-900">Material calculator</h3>
-              <p className="mt-2 flex-1 text-sm text-slate-600">
-                PVC, chain, and hybrid takeoffs for your own jobs, and to reply to contractor material requests.
-              </p>
               <span className="mt-4 text-sm font-semibold text-indigo-600">Open →</span>
             </Link>
           </li>

@@ -537,16 +537,6 @@ export default function LayoutPage() {
           ? 'Material quote request sent to the platform team. Track it under Requests in the menu.'
           : 'Material quote request sent to your supplier. Track it under Requests in the menu.'
       );
-      const newId = data?.id;
-      // Free accounts can't open the material calculator — don't offer it.
-      if (
-        billingActive &&
-        newId &&
-        typeof window !== 'undefined' &&
-        window.confirm('Open the FMS material calculator with this plan sketch (line lengths and gates)?')
-      ) {
-        window.location.href = `/dashboard/material-calculator?from_material_quote=${encodeURIComponent(String(newId))}`;
-      }
     } catch (e) {
       alert(e instanceof Error ? e.message : 'Failed to send request');
     } finally {
@@ -628,12 +618,6 @@ export default function LayoutPage() {
                   );
                 })}
               </select>
-              <Link
-                href={`/dashboard/material-calculator?from_layout=${encodeURIComponent(layoutId)}`}
-                className="whitespace-nowrap text-sm font-medium text-slate-600 underline decoration-slate-200 underline-offset-2 hover:text-[var(--accent)]"
-              >
-                PVC material takeoff
-              </Link>
             </>
           )}
           {savedLayouts.length > 0 && (

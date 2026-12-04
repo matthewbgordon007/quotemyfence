@@ -169,8 +169,7 @@ export default function AccountPage() {
         <div className={cardHeader}>
           <h2 className="text-base font-semibold text-slate-900">Material lists</h2>
           <p className="mt-1 text-xs text-slate-500">
-            Map sketches you saved from the quote calculator (job address as the title). Open one in the FMS material
-            calculator anytime.
+            Sketches saved from the quote page before the parts calculator was removed. They stay here so you can delete them.
           </p>
         </div>
         <div className="p-5 sm:p-6">
@@ -178,9 +177,7 @@ export default function AccountPage() {
             <p className="text-sm text-slate-500">Loading…</p>
           ) : materialLists.length === 0 ? (
             <p className="text-sm text-slate-600">
-              Nothing saved yet. On the quote page, under the customer map, choose{' '}
-              <span className="font-medium text-slate-800">Save map to my profile first</span> before opening the
-              material calculator.
+              Nothing saved here. Material lists now come back from your supplier under Requests.
             </p>
           ) : (
             <ul className="divide-y divide-slate-100">
@@ -198,12 +195,6 @@ export default function AccountPage() {
                     </p>
                   </div>
                   <div className="flex shrink-0 flex-wrap gap-2">
-                    <Link
-                      href={`/dashboard/material-calculator?from_material_sketch_save=${encodeURIComponent(row.id)}`}
-                      className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
-                    >
-                      Open in calculator
-                    </Link>
                     <button
                       type="button"
                       disabled={deletingMaterialListId === row.id}

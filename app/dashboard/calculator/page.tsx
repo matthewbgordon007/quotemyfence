@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
@@ -292,13 +292,6 @@ export default function CalculatorPage() {
   const [doubleGatePriceOverride, setDoubleGatePriceOverride] = useState<number | null>(null);
   const [minJobOverride, setMinJobOverride] = useState<number | null>(null);
   const [materialQuoteCustomerId, setMaterialQuoteCustomerId] = useState<string | null>(null);
-  /** Quote session for one-click map → material calculator (saved quote row). */
-  const [linkedQuoteSessionId, setLinkedQuoteSessionId] = useState<string | null>(null);
-  /** Quote session when opened via supplier material quote bootstrap. */
-  const [materialQuoteBootstrapSessionId, setMaterialQuoteBootstrapSessionId] = useState<string | null>(null);
-  const [materialExportModalOpen, setMaterialExportModalOpen] = useState(false);
-  const [savingSketchToProfile, setSavingSketchToProfile] = useState(false);
-  const [exportingMapToMaterial, setExportingMapToMaterial] = useState(false);
   /** Supplier BOM / notes pasted on calculator (saved with quote / customer). */
   const [materialBomTsv, setMaterialBomTsv] = useState('');
   const [taxRate, setTaxRate] = useState(13);
@@ -328,22 +321,6 @@ export default function CalculatorPage() {
   const fromLayoutId = searchParams.get('from_layout');
   const layoutHomeownerFilter = searchParams.get('layout_homeowner');
   const effectiveCustomerId = fromCustomerId || materialQuoteCustomerId;
-
-  const exportQuoteSessionId = useMemo(
-    () =>
-      linkedQuoteSessionId ||
-      materialQuoteBootstrapSessionId ||
-      (fromCustomerId && fromCustomerId.trim() !== '' ? fromCustomerId.trim() : null),
-    [linkedQuoteSessionId, materialQuoteBootstrapSessionId, fromCustomerId],
-  );
-
-  useEffect(() => {
-    if (!quoteId) setLinkedQuoteSessionId(null);
-  }, [quoteId]);
-
-  useEffect(() => {
-    if (!materialQuoteId) setMaterialQuoteBootstrapSessionId(null);
-  }, [materialQuoteId]);
 
   useEffect(() => {
     fetch('/api/contractor/me', { cache: 'no-store' })
@@ -475,8 +452,6 @@ export default function CalculatorPage() {
           return r.json();
         })
         .then((data) => {
-          if (data.quote?.quote_session_id) setLinkedQuoteSessionId(String(data.quote.quote_session_id));
-          else setLinkedQuoteSessionId(null);
           const st = data.quote?.calculator_state;
           if (st) {
             if (st.homeownerName) setHomeownerName(st.homeownerName);
@@ -561,8 +536,6 @@ export default function CalculatorPage() {
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           if (!data) return;
-          if (data.quoteSessionId) setMaterialQuoteBootstrapSessionId(String(data.quoteSessionId));
-          else setMaterialQuoteBootstrapSessionId(null);
           if (data.homeownerName) setHomeownerName(data.homeownerName);
           if (data.quoteAddress) setQuoteAddress(data.quoteAddress);
           if (data.customerId) setMaterialQuoteCustomerId(data.customerId);
@@ -1333,65 +1306,6 @@ export default function CalculatorPage() {
   const activeTemplate = baseTemplate.replaceAll('[[HEIGHT]]', inferredHeight);
   const quoteText = composeQuoteText(activeTemplate, quoteTokenValues);
 
-  const performExportMapToMaterialCalculator = useCallback(async () => {
-    const sid = exportQuoteSessionId;
-    if (!sid || customerSegments.length === 0) {
-      alert(
-        'Open this calculator from a lead (Customers) or a saved quote so the map fence is tied to a job, then try again.',
-      );
-      return;
-    }
-    setExportingMapToMaterial(true);
-    try {
-      const res = await fetch('/api/contractor/material-quote', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          quote_session_id: sid,
-          description: 'Contractor quote — map fence to FMS material calculator',
-          supplier_contractor_id: null,
-        }),
-      });
-      const json = (await res.json()) as { error?: string; id?: string };
-      if (!res.ok) throw new Error(json.error || 'Failed to create material request');
-      if (!json.id) throw new Error('No material request id returned');
-      setMaterialExportModalOpen(false);
-      window.location.href = `/dashboard/material-calculator?from_material_quote=${encodeURIComponent(String(json.id))}`;
-    } catch (e) {
-      alert(e instanceof Error ? e.message : 'Failed to open material calculator');
-    } finally {
-      setExportingMapToMaterial(false);
-    }
-  }, [exportQuoteSessionId, customerSegments.length]);
-
-  const handleSaveMapSketchToProfile = useCallback(async () => {
-    const sid = exportQuoteSessionId;
-    if (!sid) return;
-    setSavingSketchToProfile(true);
-    try {
-      const res = await fetch('/api/contractor/material-list-saves', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          quote_session_id: sid,
-          title: quoteAddress.trim() || undefined,
-        }),
-      });
-      const json = (await res.json()) as { error?: string; id?: string };
-      if (!res.ok) throw new Error(json.error || 'Failed to save');
-      alert(
-        `Saved under your account as “${quoteAddress.trim() || 'Material list'}”. Open Account → Material lists to reopen this sketch, or continue to the calculator when you are ready.`,
-      );
-      setMaterialExportModalOpen(false);
-    } catch (e) {
-      alert(e instanceof Error ? e.message : 'Failed to save');
-    } finally {
-      setSavingSketchToProfile(false);
-    }
-  }, [exportQuoteSessionId, quoteAddress]);
-
   async function copyQuote() {
     try {
       await navigator.clipboard.writeText(quoteText);
@@ -1616,12 +1530,6 @@ export default function CalculatorPage() {
                 Loaded from a supplier material request. Per-foot, gate, and minimum pricing use your linked supplier’s{' '}
                 <span className="font-semibold">contractor material</span> rates when that style is imported from them;
                 otherwise your normal catalogue prices apply.
-                <Link
-                  href={`/dashboard/material-calculator?from_material_quote=${encodeURIComponent(materialQuoteId)}`}
-                  className="mt-2 block font-semibold text-emerald-900 underline hover:text-emerald-950"
-                >
-                  Open the same job in the FMS material calculator (plan sketch, line lengths, gates)
-                </Link>
               </p>
             ) : null}
           </div>
@@ -2297,22 +2205,6 @@ export default function CalculatorPage() {
                   center={customerMapCenter}
                   className="min-h-[220px] overflow-hidden rounded-xl border border-slate-200/80 shadow-inner shadow-slate-900/[0.03]"
                 />
-                {exportQuoteSessionId ? (
-                  <details className="mt-4 rounded-xl border border-slate-200/90 bg-white px-4 py-3">
-                    <summary className="cursor-pointer text-sm font-semibold text-slate-800">More — material list</summary>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                      Opens a confirmation first so you can save this map to your profile or continue to the material calculator.
-                    </p>
-                    <button
-                      type="button"
-                      disabled={exportingMapToMaterial || customerSegments.length === 0}
-                      onClick={() => setMaterialExportModalOpen(true)}
-                      className="mt-3 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                      Open material calculator from map
-                    </button>
-                  </details>
-                ) : null}
               </div>
             )}
             <div className="hidden overflow-x-auto md:block">
@@ -2714,58 +2606,6 @@ export default function CalculatorPage() {
         </div>
       </div>
     </div>
-    {materialExportModalOpen ? (
-      <div className="fixed inset-0 z-[70] flex items-end justify-center p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="material-export-modal-title">
-        <button
-          type="button"
-          className="absolute inset-0 bg-slate-900/50"
-          aria-label="Close dialog"
-          disabled={exportingMapToMaterial || savingSketchToProfile}
-          onClick={() => setMaterialExportModalOpen(false)}
-        />
-        <div className="relative w-full max-w-md rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xl shadow-slate-900/15">
-          <h2 id="material-export-modal-title" className="text-lg font-bold text-slate-900">
-            Open FMS material calculator?
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            Leaving this page does <span className="font-semibold text-slate-800">not</span> save your quote work unless
-            you have used <span className="font-semibold">Save to customer</span> or a saved quote. Opening the material
-            calculator also loads a fresh material request and can replace the material draft this browser had open for
-            the same account.
-          </p>
-          <p className="mt-2 text-sm text-slate-600">
-            You can <span className="font-semibold">save this map sketch to your profile</span> first (uses the job
-            address as the title under Account → Material lists), then open the calculator when you are ready.
-          </p>
-          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
-            <button
-              type="button"
-              disabled={exportingMapToMaterial || savingSketchToProfile}
-              onClick={() => setMaterialExportModalOpen(false)}
-              className="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-50"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              disabled={savingSketchToProfile || exportingMapToMaterial || !exportQuoteSessionId}
-              onClick={() => void handleSaveMapSketchToProfile()}
-              className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-900 hover:bg-emerald-100 disabled:opacity-50"
-            >
-              {savingSketchToProfile ? 'Saving…' : 'Save map to my profile first'}
-            </button>
-            <button
-              type="button"
-              disabled={exportingMapToMaterial || savingSketchToProfile || customerSegments.length === 0}
-              onClick={() => void performExportMapToMaterialCalculator()}
-              className="rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
-            >
-              {exportingMapToMaterial ? 'Opening…' : 'Continue and open calculator'}
-            </button>
-          </div>
-        </div>
-      </div>
-    ) : null}
     </>
   );
 }

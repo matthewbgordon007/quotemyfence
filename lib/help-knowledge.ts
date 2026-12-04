@@ -87,12 +87,12 @@ export const HELP_TOPICS: HelpTopic[] = [
   },
   {
     words: ['material', 'takeoff', 'bom', 'rail', 'post', 'order list'],
-    say: 'Materials turns a drawing into a takeoff: posts, rails, boards, and the rest. Suppliers open a contractor request and use Material calculator + quote. When that request is marked Quoted, the contractor gets an email.',
-    href: '/dashboard/material-calculator',
+    say: 'QuoteMyFence does not count posts, rails, or screws. Each supplier uses their own sheet. Send the job from the lead, then the supplier pastes their list on the request and marks it quoted. The answer shows under Requests, including a PDF if they attached one.',
+    href: '/dashboard/material-requests',
   },
   {
     words: ['supplier', 'suppliers', 'linked', 'material request', 'contractor quote'],
-    say: 'A contractor links a supplier, then sends a layout as a material request. The supplier sees it under Contractor quotes, builds the list, and marks it Quoted. The contractor sees the answer under Requests. Supplier home shows who is linked and what is waiting.',
+    say: 'A contractor links a supplier, then sends a layout as a material request. The supplier opens it under Contractor quotes, pastes the list from their own sheet, and marks it Quoted. The contractor sees the answer under Requests.',
     href: '/dashboard/supplier/contractor-quotes',
   },
   {
@@ -141,7 +141,7 @@ export const HELP_TOPICS: HelpTopic[] = [
   },
   {
     words: ['overview', 'dashboard', 'home', 'start'],
-    say: 'Overview is the front of the workspace. From there you share the public quote page, open leads, and go to the calculator to email a quote. The left menu is the full list: Leads, Draw, Quote, Materials, Products, Quote letter, Requests, and Suppliers.',
+    say: 'Overview is the front of the workspace. From there you share the public quote page, open leads, and go to the quote to email a price. The left menu is Leads, Quote, Products, Quote letter, Requests, and Suppliers.',
     href: '/dashboard',
   },
   {

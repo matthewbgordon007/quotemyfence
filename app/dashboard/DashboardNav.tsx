@@ -42,12 +42,6 @@ const suppliersNavLink = {
   icon: <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 18a.75.75 0 0 1 .75-.75h6a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75Zm.75-11.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5H9ZM3 6.75A2.25 2.25 0 0 1 5.25 4.5h13.5A2.25 2.25 0 0 1 21 6.75v10.5A2.25 2.25 0 0 1 18.75 19.5H5.25A2.25 2.25 0 0 1 3 17.25V6.75Zm2.25-.75a.75.75 0 0 0-.75.75v10.5c0 .414.336.75.75.75h13.5a.75.75 0 0 0 .75-.75V6.75a.75.75 0 0 0-.75-.75H5.25Z" />,
 };
 
-const materialsNavLink = {
-  href: '/dashboard/material-calculator',
-  label: 'Materials',
-  icon: <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h3.75M9 16h3.75m1.95-13.607a2.25 2.25 0 013.182 0l5.25 5.25a2.25 2.25 0 010 3.182l-9.193 9.192a2.25 2.25 0 01-1.091.645l-6.047 1.513a.75.75 0 01-.915-.915l1.513-6.047a2.25 2.25 0 01.645-1.091L16.5 7.5m-5.25-2.121 4.242 4.242" />,
-};
-
 const materialRequestsNavLink = {
   href: '/dashboard/material-requests',
   label: 'Requests',
@@ -102,11 +96,6 @@ const supplierToolLinks = [
     href: '/dashboard/supplier/contractor-management',
     label: 'Contractor Management',
     icon: <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.5a9.58 9.58 0 0 0 3.75.75c2.2 0 4.22-.74 5.81-1.99a4.5 4.5 0 0 0-8.22-2.78M15 19.5v-.3c0-1.08-.26-2.1-.72-3M15 19.5A12.7 12.7 0 0 1 9 21c-3.05 0-5.84-1.08-8-2.87v-.18a6.75 6.75 0 0 1 12.53-3.75M10.5 6.75a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />,
-  },
-  {
-    href: '/dashboard/material-calculator',
-    label: 'Material calculator',
-    icon: <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h3.75M9 16h3.75m1.95-13.607a2.25 2.25 0 013.182 0l5.25 5.25a2.25 2.25 0 010 3.182l-9.193 9.192a2.25 2.25 0 01-1.091.645l-6.047 1.513a.75.75 0 01-.915-.915l1.513-6.047a2.25 2.25 0 01.645-1.091L16.5 7.5m-5.25-2.121 4.242 4.242" />,
   },
 ];
 
@@ -258,7 +247,6 @@ export function DashboardNav({
           byHref['/dashboard'],
           byHref['/dashboard/customers'],
           byHref['/dashboard/calculator'],
-          materialsNavLink,
           byHref['/dashboard/products'],
           byHref['/dashboard/quote-template'],
           materialRequestsNavLink,
