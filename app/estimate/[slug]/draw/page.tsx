@@ -1,56 +1,137 @@
 'use client';
 
-import { useRouter, useParams } from 'next/navigation';
-import { useState, useCallback, useEffect } from 'react';
-import { estimateStepPath } from '@/lib/estimate-session-url';
+import { useRouter, useParams, useSearchParams } from 'next/navigation';
+import { useState, useCallback, useEffect, useRef } from 'react';
+import { ESTIMATE_SESSION_QUERY, estimateStepPath } from '@/lib/estimate-session-url';
 import { useEstimate } from '../EstimateContext';
 import { DrawFenceMap } from '@/components/DrawFenceMap';
+
+type DrawingPayload = {
+  points: { lat: number; lng: number }[];
+  runs?: { lat: number; lng: number }[][];
+  segments: { length_ft: number }[];
+  gates: { type: 'single' | 'double'; quantity: number; lat?: number; lng?: number }[];
+  total_length_ft: number;
+};
 
 export default function DrawPage() {
   const router = useRouter();
   const params = useParams();
+  const searchParams = useSearchParams();
   const slug = params.slug as string;
   const { state, setDrawing, setHasRemoval } = useEstimate();
-  const [showInstructions, setShowInstructions] = useState(true);
+  const sessionId = state.sessionId || searchParams.get(ESTIMATE_SESSION_QUERY);
+  const [showInstructions, setShowInstructions] = useState(
+    () => !(state.drawing && state.drawing.points.length >= 2)
+  );
   const [resetKey, setResetKey] = useState(0);
-  const [drawingData, setDrawingData] = useState<{
-    points: { lat: number; lng: number }[];
-    segments: { length_ft: number }[];
-    gates: { type: 'single' | 'double'; quantity: number }[];
-    total_length_ft: number;
-  } | null>(state.drawing);
+  const [restoreNonce, setRestoreNonce] = useState(0);
+  const [drawingData, setDrawingData] = useState<DrawingPayload | null>(state.drawing);
+  const [draftSaved, setDraftSaved] = useState(false);
+  const drawingDataRef = useRef<DrawingPayload | null>(state.drawing);
+  const lastSavedRef = useRef<string>('');
+  drawingDataRef.current = drawingData;
 
   function handleReset() {
     setDrawing(null);
     setDrawingData(null);
+    lastSavedRef.current = '';
+    setDraftSaved(false);
     setResetKey((k) => k + 1);
+    if (!sessionId) return;
+    void fetch(`/api/public/quote-session/${sessionId}/drawing`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ reset: true, draft: true }),
+      keepalive: true,
+    }).catch(() => {});
   }
   const [saving, setSaving] = useState(false);
   const [removalModal, setRemovalModal] = useState(false);
   const [drawHint, setDrawHint] = useState<string | null>(null);
 
+  const restoredRef = useRef(false);
+  const userEditedRef = useRef(false);
   useEffect(() => {
-    if (state.drawing && state.drawing.points.length >= 2) {
-      setDrawingData(state.drawing);
-    }
+    if (userEditedRef.current || restoredRef.current) return;
+    if (!state.drawing || state.drawing.points.length < 2) return;
+    restoredRef.current = true;
+    setShowInstructions(false);
+    setRestoreNonce((n) => n + 1);
   }, [state.drawing]);
 
-  const mapRemountKey =
-    state.drawing && state.drawing.points.length >= 2
-      ? `${state.sessionId ?? 'local'}-${state.drawing.points.length}-${state.drawing.total_length_ft}`
-      : `new-${resetKey}`;
+  const mapRemountKey = `${sessionId ?? 'local'}-${resetKey}-${restoreNonce}`;
 
-  const handleDrawingComplete = useCallback(
-    (data: {
-      points: { lat: number; lng: number }[];
-      segments: { length_ft: number }[];
-      gates: { type: 'single' | 'double'; quantity: number }[];
-      total_length_ft: number;
-    }) => {
-      setDrawingData(data);
+  const handleDrawingComplete = useCallback((data: DrawingPayload) => {
+    if (data.points.length > 0) userEditedRef.current = true;
+    setDrawingData(data);
+    setDraftSaved(false);
+  }, []);
+
+  const saveDraft = useCallback(
+    async (data: DrawingPayload | null, keepalive = false) => {
+      if (!sessionId || !data || !data.runs || data.runs.length < 1) return;
+      const body = {
+        points: data.points,
+        runs: data.runs,
+        segments: data.segments,
+        gates: data.gates,
+        total_length_ft: data.total_length_ft,
+        has_removal: state.hasRemoval,
+        draft: true,
+      };
+      const fingerprint = JSON.stringify(body);
+      if (fingerprint === lastSavedRef.current) return;
+      lastSavedRef.current = fingerprint;
+      try {
+        const res = await fetch(`/api/public/quote-session/${sessionId}/drawing`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: fingerprint,
+          keepalive,
+        });
+        if (!res.ok) {
+          lastSavedRef.current = '';
+          return;
+        }
+        setDrawing(data);
+        setDraftSaved(true);
+      } catch {
+        /* a later edit or Continue will try again */
+      }
     },
-    []
+    [sessionId, setDrawing, state.hasRemoval]
   );
+
+  useEffect(() => {
+    if (!sessionId) return;
+    const hasLine = !!drawingData?.runs && drawingData.runs.length > 0;
+    if (!hasLine) {
+      if (!lastSavedRef.current) return;
+      lastSavedRef.current = '';
+      setDrawing(null);
+      setDraftSaved(false);
+      void fetch(`/api/public/quote-session/${sessionId}/drawing`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reset: true, draft: true }),
+        keepalive: true,
+      }).catch(() => {});
+      return;
+    }
+    const handle = window.setTimeout(() => {
+      void saveDraft(drawingData);
+    }, 700);
+    return () => window.clearTimeout(handle);
+  }, [drawingData, saveDraft, sessionId, setDrawing]);
+
+  useEffect(() => {
+    const flush = () => {
+      void saveDraft(drawingDataRef.current, true);
+    };
+    window.addEventListener('pagehide', flush);
+    return () => window.removeEventListener('pagehide', flush);
+  }, [saveDraft]);
 
   async function handleContinue() {
     if (!drawingData || drawingData.points.length < 2) {
@@ -66,30 +147,40 @@ export default function DrawPage() {
 
   async function handleRemovalChoice(hasRemoval: boolean) {
     setHasRemoval(hasRemoval);
-    if (!state.sessionId) {
+    if (!sessionId) {
       // Session lost (direct link / expired) — drawing can't be saved, restart at contact.
       alert('Your quote session expired. Please re-enter your contact info to continue.');
       router.push(estimateStepPath(slug, 'contact', null));
       return;
     }
     setSaving(true);
+    setDrawHint(null);
     try {
-      const res = await fetch(`/api/public/quote-session/${state.sessionId}/drawing`, {
+      const payload = {
+        points: drawingData!.points,
+        runs: drawingData!.runs,
+        segments: drawingData!.segments,
+        gates: drawingData!.gates,
+        total_length_ft: drawingData!.total_length_ft,
+        has_removal: hasRemoval,
+      };
+      const res = await fetch(`/api/public/quote-session/${sessionId}/drawing`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          points: drawingData!.points,
-          segments: drawingData!.segments,
-          gates: drawingData!.gates,
-          total_length_ft: drawingData!.total_length_ft,
-          has_removal: hasRemoval,
-        }),
+        body: JSON.stringify(payload),
       });
+      if (res.status === 409) {
+        router.push(estimateStepPath(slug, 'complete', sessionId));
+        return;
+      }
       if (!res.ok) throw new Error(await res.text());
-      router.push(estimateStepPath(slug, 'design-preload', state.sessionId));
+      lastSavedRef.current = JSON.stringify({ ...payload, draft: true });
+      setDrawing(drawingData);
+      router.push(estimateStepPath(slug, 'design-preload', sessionId));
     } catch (e) {
       console.error(e);
-      alert('We couldn\u2019t save your drawing. Please check your connection and try again.');
+      setRemovalModal(true);
+      setDrawHint('We couldn’t save your drawing. Check your connection and tap your choice again.');
     } finally {
       setSaving(false);
     }
@@ -98,8 +189,20 @@ export default function DrawPage() {
   return (
     <div className="flex h-[calc(100vh-5rem)] flex-col">
       <div className="flex items-center justify-between gap-4 border-b border-[var(--line)] bg-white/95 px-4 py-3 backdrop-blur-sm">
-        <h1 className="text-lg font-bold text-slate-800">Draw your fence</h1>
+        <div>
+          <button
+            type="button"
+            onClick={() => router.push(estimateStepPath(slug, 'location', sessionId))}
+            className="text-sm font-semibold text-slate-500 hover:text-slate-800"
+          >
+            Back to address
+          </button>
+          <h1 className="text-lg font-bold text-slate-800">Draw your fence</h1>
+        </div>
         <div className="flex items-center gap-3">
+          {draftSaved && (
+            <span className="text-xs font-semibold text-slate-500">Saved</span>
+          )}
           {drawingData && drawingData.total_length_ft > 0 && (
             <span className="rounded-full border border-[var(--line)] bg-slate-50/90 px-3 py-1.5 text-sm font-bold text-slate-700">
               Total: {drawingData.total_length_ft.toFixed(0)} ft

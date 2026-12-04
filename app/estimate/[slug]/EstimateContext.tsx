@@ -49,6 +49,8 @@ export interface EstimateState {
   property: { formattedAddress: string; lat: number | null; lng: number | null; placeId: string | null } | null;
   drawing: {
     points: { lat: number; lng: number }[];
+    /** Separate fence lines. A new line does not connect to the previous one. */
+    runs?: { lat: number; lng: number }[][];
     segments: { length_ft: number }[];
     gates: { type: 'single' | 'double'; quantity: number; lat?: number; lng?: number }[];
     total_length_ft: number;

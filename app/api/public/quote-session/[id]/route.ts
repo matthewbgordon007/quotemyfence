@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { runsFromSegments } from '@/lib/fence-drawing-runs';
 
 type GateRow = { gate_type: string; quantity: number; lat: number | null; lng: number | null };
 
@@ -12,22 +13,26 @@ function segmentsToDrawing(
     end_lng: number;
     length_ft: number;
   }[]
-): { points: { lat: number; lng: number }[]; segments: { length_ft: number }[]; total_length_ft: number } | null {
+): {
+  points: { lat: number; lng: number }[];
+  runs: { lat: number; lng: number }[][];
+  segments: { length_ft: number }[];
+  total_length_ft: number;
+} | null {
   if (!segments.length) return null;
   const ordered = [...segments].sort((a, b) => a.sort_order - b.sort_order);
-  const points: { lat: number; lng: number }[] = [
-    { lat: Number(ordered[0].start_lat), lng: Number(ordered[0].start_lng) },
-  ];
+  const runs = runsFromSegments(ordered);
+  const points = runs.flat();
   const segLengths: { length_ft: number }[] = [];
   let total = 0;
   for (const s of ordered) {
-    points.push({ lat: Number(s.end_lat), lng: Number(s.end_lng) });
     const ft = Number(s.length_ft) || 0;
     segLengths.push({ length_ft: Math.round(ft * 100) / 100 });
     total += ft;
   }
   return {
     points,
+    runs,
     segments: segLengths,
     total_length_ft: Math.round(total * 100) / 100,
   };

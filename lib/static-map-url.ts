@@ -28,13 +28,38 @@ export function normalizeFenceMapSegments(
   }));
 }
 
-function pathPointString(segments: FenceMapSegment[]): string {
-  const parts: string[] = [];
-  segments.forEach((seg, i) => {
-    if (i === 0) parts.push(`${seg.start_lat},${seg.start_lng}`);
-    parts.push(`${seg.end_lat},${seg.end_lng}`);
+function sameEndpoint(
+  aLat: number,
+  aLng: number,
+  bLat: number,
+  bLng: number
+): boolean {
+  return Math.abs(aLat - bLat) < 1e-6 && Math.abs(aLng - bLng) < 1e-6;
+}
+
+/** One path string per continuous line, so a second fence does not connect to the first. */
+function pathSpecs(segments: FenceMapSegment[]): string[] {
+  const runs: FenceMapSegment[][] = [];
+  for (const seg of segments) {
+    const last = runs[runs.length - 1];
+    const prev = last?.[last.length - 1];
+    if (
+      prev &&
+      sameEndpoint(prev.end_lat, prev.end_lng, seg.start_lat, seg.start_lng)
+    ) {
+      last.push(seg);
+    } else {
+      runs.push([seg]);
+    }
+  }
+  return runs.map((run) => {
+    const parts: string[] = [];
+    run.forEach((seg, i) => {
+      if (i === 0) parts.push(`${seg.start_lat},${seg.start_lng}`);
+      parts.push(`${seg.end_lat},${seg.end_lng}`);
+    });
+    return `color:0xe8c547ff|weight:6|${parts.join('|')}`;
   });
-  return parts.join('|');
 }
 
 /** Mercator latitude helper (same as common Maps zoom-from-bounds snippets) */
@@ -88,17 +113,11 @@ function boundsFromSegments(segments: FenceMapSegment[]): {
   let maxLat = -Infinity;
   let minLng = Infinity;
   let maxLng = -Infinity;
-  segments.forEach((seg, i) => {
-    if (i === 0) {
-      minLat = Math.min(minLat, seg.start_lat);
-      maxLat = Math.max(maxLat, seg.start_lat);
-      minLng = Math.min(minLng, seg.start_lng);
-      maxLng = Math.max(maxLng, seg.start_lng);
-    }
-    minLat = Math.min(minLat, seg.end_lat);
-    maxLat = Math.max(maxLat, seg.end_lat);
-    minLng = Math.min(minLng, seg.end_lng);
-    maxLng = Math.max(maxLng, seg.end_lng);
+  segments.forEach((seg) => {
+    minLat = Math.min(minLat, seg.start_lat, seg.end_lat);
+    maxLat = Math.max(maxLat, seg.start_lat, seg.end_lat);
+    minLng = Math.min(minLng, seg.start_lng, seg.end_lng);
+    maxLng = Math.max(maxLng, seg.start_lng, seg.end_lng);
   });
   return { minLat, maxLat, minLng, maxLng };
 }
@@ -180,9 +199,7 @@ export function buildFenceStaticMapUrl(
   if (segments.length === 0) return '';
   const w = options?.width ?? 640;
   const h = options?.height ?? 400;
-  const points = pathPointString(segments);
-  // Warm amber-gold (less neon than pure yellow), solid, modest stroke for satellite
-  const pathSpec = `color:0xe8c547ff|weight:6|${points}`;
+  const paths = pathSpecs(segments);
 
   const raw = boundsFromSegments(segments);
   const sized = expandBoundsWithMinSize(raw.minLat, raw.maxLat, raw.minLng, raw.maxLng);
@@ -205,7 +222,10 @@ export function buildFenceStaticMapUrl(
     key: apiKey,
   });
 
-  let url = `https://maps.googleapis.com/maps/api/staticmap?${params.toString()}&path=${encodeURIComponent(pathSpec)}`;
+  let url = `https://maps.googleapis.com/maps/api/staticmap?${params.toString()}`;
+  for (const pathSpec of paths) {
+    url += `&path=${encodeURIComponent(pathSpec)}`;
+  }
 
   const mids = segmentMidpoints(segments);
   mids.forEach((mid, i) => {

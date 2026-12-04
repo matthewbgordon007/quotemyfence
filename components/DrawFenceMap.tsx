@@ -51,12 +51,14 @@ export interface DrawFenceMapProps {
   onReset?: () => void;
   onDrawingComplete: (data: {
     points: { lat: number; lng: number }[];
+    runs: { lat: number; lng: number }[][];
     segments: { length_ft: number }[];
     gates: { type: 'single' | 'double'; quantity: number; lat?: number; lng?: number }[];
     total_length_ft: number;
   }) => void;
   initialDrawing?: {
     points: { lat: number; lng: number }[];
+    runs?: { lat: number; lng: number }[][];
     segments: { length_ft: number }[];
     gates: { type: 'single' | 'double'; quantity: number; lat?: number; lng?: number }[];
     total_length_ft: number;
@@ -84,6 +86,10 @@ export const DrawFenceMap = forwardRef<DrawFenceMapRef, DrawFenceMapProps>(funct
   const layersRef = useRef<{ remove: () => void }[]>([]);
   // Segments: each segment is a list of points. Double-click ends current segment.
   const [segments, setSegments] = useState<{ lat: number; lng: number }[][]>(() => {
+    const runs = (initialDrawing?.runs ?? []).filter((run) => Array.isArray(run) && run.length > 0);
+    if (runs.length > 0) {
+      return runs.map((run) => run.map((p) => ({ lat: Number(p.lat), lng: Number(p.lng) })));
+    }
     const pts = initialDrawing?.points ?? [];
     if (pts.length === 0) return [];
     return [pts];
@@ -95,7 +101,20 @@ export const DrawFenceMap = forwardRef<DrawFenceMapRef, DrawFenceMapProps>(funct
     let i = 0;
     const anchor = pts.length >= 1 ? pts[pts.length - 1] : { lat: 0, lng: 0 };
     for (const g of gates) {
-      for (let q = 0; q < (g.quantity || 0); q++) {
+      const qty = g.quantity || 0;
+      const hasPos =
+        g.lat != null && g.lng != null && Number.isFinite(Number(g.lat)) && Number.isFinite(Number(g.lng));
+      if (hasPos) {
+        for (let q = 0; q < qty; q++) {
+          result.push({
+            type: g.type,
+            lat: Number(g.lat) + (q === 0 ? 0 : 0.00004 * q),
+            lng: Number(g.lng) + (q === 0 ? 0 : 0.00004 * q),
+          });
+        }
+        continue;
+      }
+      for (let q = 0; q < qty; q++) {
         result.push({
           type: g.type,
           lat: anchor.lat + 0.00005 * (i % 5),
@@ -161,8 +180,12 @@ export const DrawFenceMap = forwardRef<DrawFenceMapRef, DrawFenceMapProps>(funct
       flatPts.push(...seg);
     }
     setTotalFeet(total);
+    const runs = segs
+      .map((seg) => seg.filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng)))
+      .filter((seg) => seg.length >= 2);
     onCompleteRef.current({
-      points: flatPts,
+      points: flatPts.filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng)),
+      runs,
       segments: segLengths,
       gates: gates.map((g) => ({
         type: g.type,
@@ -530,12 +553,10 @@ export const DrawFenceMap = forwardRef<DrawFenceMapRef, DrawFenceMapProps>(funct
     setSegments((prev) => {
       if (prev.length === 0) return prev;
       const last = prev[prev.length - 1];
-      if (last.length > 0) {
-        const newLast = last.slice(0, -1);
-        if (newLast.length === 0 && prev.length > 1) return prev.slice(0, -1);
-        return [...prev.slice(0, -1), newLast];
-      }
-      return prev.slice(0, -1);
+      if (!last || last.length === 0) return prev.slice(0, -1);
+      const newLast = last.slice(0, -1);
+      if (newLast.length === 0) return prev.slice(0, -1);
+      return [...prev.slice(0, -1), newLast];
     });
   }
 

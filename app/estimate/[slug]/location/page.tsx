@@ -1,8 +1,9 @@
 'use client';
 
-import { useRouter, useParams } from 'next/navigation';
+import { useRouter, useParams, useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { estimateStepPath } from '@/lib/estimate-session-url';
+import { ESTIMATE_SESSION_QUERY, estimateStepPath } from '@/lib/estimate-session-url';
 import { useEstimate } from '../EstimateContext';
 import { AddressAutocomplete } from '@/components/AddressAutocomplete';
 import { readApiError } from '@/lib/utils';
@@ -10,8 +11,10 @@ import { readApiError } from '@/lib/utils';
 export default function LocationPage() {
   const router = useRouter();
   const params = useParams();
+  const searchParams = useSearchParams();
   const slug = params.slug as string;
   const { state, setProperty } = useEstimate();
+  const sessionId = state.sessionId || searchParams.get(ESTIMATE_SESSION_QUERY);
   const [address, setAddress] = useState('');
   const [selectedPlace, setSelectedPlace] = useState<{
     formattedAddress: string;
@@ -41,40 +44,108 @@ export default function LocationPage() {
     setAddress(place.formattedAddress);
   }
 
+  function geocodeAddress(query: string): Promise<{
+    formattedAddress: string;
+    lat: number;
+    lng: number;
+    placeId: string | null;
+  } | null> {
+    return new Promise((resolve) => {
+      const google = (window as Window & {
+        google?: {
+          maps?: {
+            Geocoder?: new () => {
+              geocode: (
+                req: { address: string; componentRestrictions?: { country: string } },
+                cb: (
+                  results: { formatted_address?: string; place_id?: string; geometry?: { location?: { lat: () => number; lng: () => number } } }[] | null,
+                  status: string
+                ) => void
+              ) => void;
+            };
+          };
+        };
+      }).google;
+      if (!google?.maps?.Geocoder) {
+        resolve(null);
+        return;
+      }
+      const geocoder = new google.maps.Geocoder();
+      geocoder.geocode(
+        { address: query, componentRestrictions: { country: 'CA' } },
+        (results, status) => {
+          const hit = results?.[0];
+          const loc = hit?.geometry?.location;
+          if (status !== 'OK' || !hit || !loc) {
+            resolve(null);
+            return;
+          }
+          resolve({
+            formattedAddress: hit.formatted_address || query,
+            lat: loc.lat(),
+            lng: loc.lng(),
+            placeId: hit.place_id || null,
+          });
+        }
+      );
+    });
+  }
+
   async function handleConfirm() {
     const trimmed = address.trim();
     if (!trimmed) {
       setError('Please enter an address.');
       return;
     }
-    if (!state.sessionId) {
+    if (!sessionId) {
       setError('Session missing. Please go back to contact and try again.');
       return;
     }
-
     setError(null);
     setLoading(true);
+    let lat =
+      selectedPlace?.lat ??
+      (trimmed === state.property?.formattedAddress ? state.property?.lat ?? null : null);
+    let lng =
+      selectedPlace?.lng ??
+      (trimmed === state.property?.formattedAddress ? state.property?.lng ?? null : null);
+    let formatted = trimmed;
+    let placeId = selectedPlace?.placeId ?? state.property?.placeId ?? null;
+    if (lat == null || lng == null) {
+      const found = await geocodeAddress(trimmed);
+      if (!found) {
+        setError('We couldn\u2019t find that address. Choose it from the suggestions, or add the city.');
+        setLoading(false);
+        return;
+      }
+      lat = found.lat;
+      lng = found.lng;
+      formatted = found.formattedAddress;
+      placeId = found.placeId;
+      setSelectedPlace(found);
+      setAddress(found.formattedAddress);
+    }
     try {
-      const res = await fetch(`/api/public/quote-session/${state.sessionId}/property`, {
+      const res = await fetch(`/api/public/quote-session/${sessionId}/property`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          formattedAddress: trimmed,
-          latitude: selectedPlace?.lat ?? state.property?.lat ?? null,
-          longitude: selectedPlace?.lng ?? state.property?.lng ?? null,
-          placeId: selectedPlace?.placeId ?? state.property?.placeId ?? null,
+          formattedAddress: formatted,
+          latitude: lat,
+          longitude: lng,
+          placeId,
         }),
       });
       if (!res.ok) {
         throw new Error(await readApiError(res, 'Could not save that address. Please try again.'));
       }
       setProperty({
-        formattedAddress: trimmed,
-        lat: selectedPlace?.lat ?? state.property?.lat ?? null,
-        lng: selectedPlace?.lng ?? state.property?.lng ?? null,
-        placeId: selectedPlace?.placeId ?? state.property?.placeId ?? null,
+        formattedAddress: formatted,
+        lat,
+        lng,
+        placeId,
       });
-      router.push(estimateStepPath(slug, 'draw', state.sessionId));
+      router.push(estimateStepPath(slug, 'draw', sessionId));
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong');
     } finally {
@@ -93,7 +164,13 @@ export default function LocationPage() {
           style={{ background: 'linear-gradient(90deg, var(--accent), var(--accent-secondary))' }}
         />
         <div className="p-8">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-800">Find your property</h1>
+          <Link
+            href={estimateStepPath(slug, 'contact', sessionId)}
+            className="text-sm font-semibold text-slate-500 hover:text-slate-800"
+          >
+            Back to contact
+          </Link>
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-800">Find your property</h1>
           <p className="mt-2 text-sm text-slate-500">
             Enter your address so we can center the map for drawing your fence.
           </p>
@@ -112,7 +189,7 @@ export default function LocationPage() {
               className={`mt-2 ${inputClass}`}
             />
             <p className="mt-2 text-xs text-slate-500">
-              Start typing — pick your address from the dropdown to center the map correctly.
+              Start typing and pick a suggestion if you see one. If you don't, continue and we'll find the address.
             </p>
           </div>
 

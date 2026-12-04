@@ -58,14 +58,27 @@ export function FenceDrawingMap({ segments, gates = [], center, className = '' }
         maxZoom: 21,
       }).addTo(map);
 
-      const latlngs: [number, number][] = [];
-      segments.forEach((seg, i) => {
-        if (i === 0) latlngs.push([Number(seg.start_lat), Number(seg.start_lng)]);
-        latlngs.push([Number(seg.end_lat), Number(seg.end_lng)]);
+      const runs: [number, number][][] = [];
+      segments.forEach((seg) => {
+        const start: [number, number] = [Number(seg.start_lat), Number(seg.start_lng)];
+        const end: [number, number] = [Number(seg.end_lat), Number(seg.end_lng)];
+        const last = runs[runs.length - 1];
+        const prev = last?.[last.length - 1];
+        const continues =
+          prev &&
+          Math.abs(prev[0] - start[0]) < 1e-6 &&
+          Math.abs(prev[1] - start[1]) < 1e-6;
+        if (continues && last) last.push(end);
+        else runs.push([start, end]);
       });
+      const latlngs = runs.flat();
 
       if (latlngs.length >= 2) {
-        L.default.polyline(latlngs, { color: '#eab308', weight: 3 }).addTo(map);
+        for (const run of runs) {
+          if (run.length >= 2) {
+            L.default.polyline(run, { color: '#eab308', weight: 3 }).addTo(map);
+          }
+        }
         segments.forEach((seg, i) => {
           const midLat = (Number(seg.start_lat) + Number(seg.end_lat)) / 2;
           const midLng = (Number(seg.start_lng) + Number(seg.end_lng)) / 2;

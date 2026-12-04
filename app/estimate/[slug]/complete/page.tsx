@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { ESTIMATE_NEW_QUOTE_QUERY } from '@/lib/estimate-session-url';
+import { useEffect } from 'react';
+import { ESTIMATE_NEW_QUOTE_QUERY, forgetEstimateSession } from '@/lib/estimate-session-url';
 import { OptimizedProductImage } from '@/components/OptimizedProductImage';
 import { useEstimate } from '../EstimateContext';
 import { useIsPublicDemo } from '@/components/estimate/EstimatePublicDemoChrome';
@@ -14,6 +15,10 @@ export default function CompletePage() {
   const { contractor, salesTeam } = config;
   const totals = state.totals;
   const isDemo = useIsPublicDemo();
+
+  useEffect(() => {
+    forgetEstimateSession(slug);
+  }, [slug]);
 
   return (
     <div className="mx-auto max-w-xl px-4 py-10">

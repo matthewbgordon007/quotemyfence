@@ -2,7 +2,13 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ESTIMATE_SESSION_QUERY, estimateStepPath } from '@/lib/estimate-session-url';
+import {
+  ESTIMATE_SESSION_QUERY,
+  estimateResumeStep,
+  estimateStepPath,
+  forgetEstimateSession,
+  rememberEstimateSession,
+} from '@/lib/estimate-session-url';
 import { useEstimate } from './EstimateContext';
 
 export function EstimateSessionHydration({ slug }: { slug: string }) {
@@ -40,6 +46,11 @@ export function EstimateSessionHydration({ slug }: { slug: string }) {
         }
         const data = await res.json();
         if (cancelled) return;
+        if (estimateResumeStep(data.status, data.current_step)) {
+          rememberEstimateSession(slug, data.sessionId);
+        } else {
+          forgetEstimateSession(slug);
+        }
         hydrateFromServer({
           sessionId: data.sessionId,
           contact: data.contact,

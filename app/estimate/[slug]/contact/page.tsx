@@ -6,6 +6,10 @@ import {
   estimateStepPath,
   ESTIMATE_SESSION_QUERY,
   ESTIMATE_NEW_QUOTE_QUERY,
+  estimateResumeStep,
+  forgetEstimateSession,
+  readEstimateSession,
+  rememberEstimateSession,
 } from '@/lib/estimate-session-url';
 import { useEstimate } from '../EstimateContext';
 import { useIsPublicDemo } from '@/components/estimate/EstimatePublicDemoChrome';
@@ -26,7 +30,9 @@ const contactSchema = z.object({
   firstName: z.string().min(1, 'First name is required'),
   lastName: z.string().min(1, 'Last name is required'),
   email: z.string().email('Valid email required'),
-  phone: z.string().min(10, 'Phone must be at least 10 digits').regex(/[\d\s\-\(\)]+/, 'Invalid phone'),
+  phone: z.string().trim().refine((value) => (value.match(/\d/g) ?? []).length >= 10, {
+    message: 'Enter a phone number with at least 10 digits',
+  }),
   leadSource: z.string().optional(),
 });
 
@@ -61,6 +67,7 @@ export default function ContactPage() {
 
   useEffect(() => {
     if (searchParams.get(ESTIMATE_NEW_QUOTE_QUERY) !== '1') return;
+    forgetEstimateSession(slug);
     resetState();
     reset(defaultContactValues);
     contactPrefillKeyRef.current = '';
@@ -70,6 +77,39 @@ export default function ContactPage() {
     const rest = sp.toString();
     router.replace(`/estimate/${encodeURIComponent(slug)}/contact${rest ? `?${rest}` : ''}`);
   }, [searchParams, resetState, reset, router, slug]);
+
+  useEffect(() => {
+    if (searchParams.get(ESTIMATE_NEW_QUOTE_QUERY) === '1') return;
+    if (searchParams.get(ESTIMATE_SESSION_QUERY)) return;
+    const saved = readEstimateSession(slug);
+    if (!saved) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch(
+          `/api/public/quote-session/${encodeURIComponent(saved)}?slug=${encodeURIComponent(slug)}`,
+          { cache: 'no-store' }
+        );
+        if (!res.ok) {
+          forgetEstimateSession(slug);
+          return;
+        }
+        const data = await res.json();
+        if (cancelled) return;
+        const step = estimateResumeStep(data.status, data.current_step);
+        if (!step) {
+          forgetEstimateSession(slug);
+          return;
+        }
+        router.replace(estimateStepPath(slug, step, saved));
+      } catch {
+        /* stay on the form if we cannot reach the saved quote */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [searchParams, slug, router]);
 
   useEffect(() => {
     if (searchParams.get(ESTIMATE_NEW_QUOTE_QUERY) === '1') return;
@@ -105,6 +145,7 @@ export default function ContactPage() {
         body: JSON.stringify({
           contractorSlug: slug,
           demo: isDemo,
+          sessionId: state.sessionId || searchParams.get(ESTIMATE_SESSION_QUERY),
           contact: {
             firstName: data.firstName,
             lastName: data.lastName,
@@ -118,6 +159,7 @@ export default function ContactPage() {
         throw new Error(await readApiError(res, 'Could not start your quote. Please try again.'));
       }
       const json = await res.json();
+      rememberEstimateSession(slug, json.sessionId);
       setSessionId(json.sessionId);
       setContact({
         firstName: data.firstName,

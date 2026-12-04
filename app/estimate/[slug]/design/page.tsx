@@ -1,8 +1,8 @@
 'use client';
 
-import { useRouter, useParams } from 'next/navigation';
+import { useRouter, useParams, useSearchParams } from 'next/navigation';
 import { useState, useEffect, useMemo } from 'react';
-import { estimateStepPath } from '@/lib/estimate-session-url';
+import { ESTIMATE_SESSION_QUERY, estimateStepPath } from '@/lib/estimate-session-url';
 import { useEstimate } from '../EstimateContext';
 import { DesignSimpleOptions } from '../DesignSimpleOptions';
 import { OptimizedProductImage } from '@/components/OptimizedProductImage';
@@ -20,9 +20,11 @@ type ProductOption = {
 export default function DesignPage() {
   const router = useRouter();
   const params = useParams();
+  const searchParams = useSearchParams();
   const slug = params.slug as string;
   const { config, state, setSelectedProductOptionId, setSelectedColourOptionId, setSelectedFenceStyleId, setTotals } =
     useEstimate();
+  const sessionId = state.sessionId || searchParams.get(ESTIMATE_SESSION_QUERY);
 
   const isDemo = useIsPublicDemo();
   const hierarchy = config.productHierarchy;
@@ -137,7 +139,7 @@ export default function DesignPage() {
     (active ? 'border-[var(--accent)] bg-[var(--accent)]/5 shadow-sm' : 'border-[var(--line)] hover:border-[var(--accent)]/40');
 
   useEffect(() => {
-    if (!optionId || !state.sessionId) return;
+    if (!optionId || !sessionId) return;
     // Demo mode hides pricing entirely, so skip the calculation request.
     if (isDemo) {
       setIsCalculating(false);
@@ -189,7 +191,7 @@ export default function DesignPage() {
     singleGates,
     doubleGates,
     hasRemoval,
-    state.sessionId,
+    sessionId,
     hasHierarchy,
     isDemo,
   ]);
@@ -256,9 +258,8 @@ export default function DesignPage() {
       setSelectedFenceStyleId(null);
     }
 
-    if (!state.sessionId) {
-      // Session lost — review's submit would be permanently disabled. Restart at contact.
-      router.push(estimateStepPath(slug, 'contact', null));
+    if (!sessionId) {
+      setError('Your quote session expired. Go back to the start and enter your contact info again.');
       return;
     }
 
@@ -270,7 +271,7 @@ export default function DesignPage() {
           ? { colour_option_id: selectedColourId }
           : { fence_style_id: selectedStyleId as string }
         : { product_option_id: optionId };
-      const res = await fetch(`/api/public/quote-session/${state.sessionId}/design`, {
+      const res = await fetch(`/api/public/quote-session/${sessionId}/design`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -282,7 +283,7 @@ export default function DesignPage() {
         }),
       });
       if (!res.ok) throw new Error(await res.text());
-      router.push(estimateStepPath(slug, 'review', state.sessionId));
+      router.push(estimateStepPath(slug, 'review', sessionId));
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Failed to save design');
     } finally {
@@ -295,7 +296,14 @@ export default function DesignPage() {
         <div className={cardClass}>
           <div className="h-1.5 w-full" style={{ background: 'linear-gradient(90deg, var(--accent), var(--accent-secondary))' }} />
           <div className="p-8">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-800">Choose your fence</h1>
+          <button
+            type="button"
+            onClick={() => router.push(estimateStepPath(slug, 'draw', sessionId))}
+            className="text-sm font-semibold text-slate-500 hover:text-slate-800"
+          >
+            Back to drawing
+          </button>
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-800">Choose your fence</h1>
           <p className="mt-2 text-sm text-slate-500">
             Select height and type, then style{needsColourStep ? ', then colour' : ''}. Based on {totalFeet.toFixed(0)} ft
             {hasRemoval ? ' including removal.' : '.'}
@@ -462,6 +470,16 @@ export default function DesignPage() {
   if (hasHierarchy) return hierarchyContent;
 
   return (
+    <div>
+    <div className="mx-auto max-w-2xl px-4 pt-8">
+      <button
+        type="button"
+        onClick={() => router.push(estimateStepPath(slug, 'draw', sessionId))}
+        className="text-sm font-semibold text-slate-500 hover:text-slate-800"
+      >
+        Back to drawing
+      </button>
+    </div>
     <DesignSimpleOptions
       options={options}
       optionId={optionId}
@@ -475,5 +493,6 @@ export default function DesignPage() {
       selectCard={selectCard}
       btnPrimary={btnPrimary}
     />
+    </div>
   );
 }

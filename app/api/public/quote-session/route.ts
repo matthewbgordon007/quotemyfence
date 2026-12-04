@@ -29,6 +29,41 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Contractor not found' }, { status: 404 });
     }
 
+    const existingId = typeof body.sessionId === 'string' ? body.sessionId : '';
+    if (existingId) {
+      const { data: existing } = await supabase
+        .from('quote_sessions')
+        .select('id, contractor_id, status, current_step')
+        .eq('id', existingId)
+        .maybeSingle();
+      const stillOpen =
+        existing &&
+        existing.contractor_id === contractor.id &&
+        existing.status !== 'submitted' &&
+        existing.current_step !== 'complete';
+      if (stillOpen) {
+        const { error: updateError } = await supabase
+          .from('customers')
+          .update({
+            first_name: contact.firstName,
+            last_name: contact.lastName,
+            email: contact.email,
+            phone: contact.phone || null,
+            lead_source: contact.leadSource || null,
+          })
+          .eq('quote_session_id', existingId);
+        if (updateError) {
+          console.error('customers update error:', updateError);
+          return NextResponse.json({ error: 'Failed to save contact' }, { status: 500 });
+        }
+        await supabase
+          .from('quote_sessions')
+          .update({ last_active_at: new Date().toISOString() })
+          .eq('id', existingId);
+        return NextResponse.json({ sessionId: existingId });
+      }
+    }
+
     const baseSessionRow = {
       contractor_id: contractor.id,
       status: 'contact_saved',

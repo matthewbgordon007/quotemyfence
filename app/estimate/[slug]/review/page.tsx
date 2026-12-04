@@ -1,9 +1,9 @@
 'use client';
 
-import { useRouter, useParams } from 'next/navigation';
+import { useRouter, useParams, useSearchParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { OptimizedProductImage } from '@/components/OptimizedProductImage';
-import { estimateStepPath } from '@/lib/estimate-session-url';
+import { ESTIMATE_SESSION_QUERY, estimateStepPath } from '@/lib/estimate-session-url';
 import { useEstimate, type EstimateConfig } from '../EstimateContext';
 import { readApiError } from '@/lib/utils';
 
@@ -90,8 +90,10 @@ function resolveReviewSelection(
 export default function ReviewPage() {
   const router = useRouter();
   const params = useParams();
+  const searchParams = useSearchParams();
   const slug = params.slug as string;
   const { config, state } = useEstimate();
+  const sessionId = state.sessionId || searchParams.get(ESTIMATE_SESSION_QUERY);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -112,7 +114,7 @@ export default function ReviewPage() {
     setError(null);
     setSubmitting(true);
     try {
-      const res = await fetch(`/api/public/quote-session/${state.sessionId}/submit`, {
+      const res = await fetch(`/api/public/quote-session/${sessionId}/submit`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({}),
@@ -120,7 +122,7 @@ export default function ReviewPage() {
       if (!res.ok) {
         throw new Error(await readApiError(res, 'Could not send your quote. Please try again.'));
       }
-      router.push(estimateStepPath(slug, 'complete', state.sessionId));
+      router.push(estimateStepPath(slug, 'complete', sessionId));
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong');
     } finally {
@@ -133,7 +135,14 @@ export default function ReviewPage() {
       <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-white/90 shadow-xl shadow-slate-200/50 backdrop-blur-sm">
         <div className="h-1.5 w-full" style={{ background: 'linear-gradient(90deg, var(--accent), var(--accent-secondary))' }} />
         <div className="p-8">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-800">Review & submit</h1>
+        <button
+          type="button"
+          onClick={() => router.push(estimateStepPath(slug, 'design', sessionId))}
+          className="text-sm font-semibold text-slate-500 hover:text-slate-800"
+        >
+          Back to fence style
+        </button>
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-800">Review & submit</h1>
         <p className="mt-2 text-sm text-slate-500">
           Confirm your details and send your quote request to {contractor.company_name}.
         </p>
@@ -255,10 +264,16 @@ export default function ReviewPage() {
           <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
         )}
 
+        {!sessionId && (
+          <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            We lost this quote session. Start again from your contact info and your drawing will need to be saved once more.
+          </p>
+        )}
+
         <button
           type="button"
           onClick={handleSubmit}
-          disabled={submitting || !state.sessionId}
+          disabled={submitting || !sessionId}
           className="mt-6 w-full rounded-xl px-4 py-3.5 font-bold text-white shadow-lg shadow-[var(--accent)]/25 transition hover:-translate-y-0.5 hover:shadow-xl disabled:translate-y-0 disabled:opacity-50"
           style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent-secondary))' }}
         >
