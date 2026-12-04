@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { installLeafletZoomGuard, safeRemoveLeafletMap } from '@/lib/leaflet-zoom-guard';
 
 const SATELLITE_TILES = 'https://mt{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}';
 
@@ -18,16 +19,6 @@ interface FenceDrawingMapProps {
   className?: string;
 }
 
-function safeRemoveMap(map: import('leaflet').Map | null) {
-  if (!map) return;
-  try {
-    map.off();
-    map.remove();
-  } catch {
-    // Ignore _leaflet_pos / DOM errors when unmounting
-  }
-}
-
 export function FenceDrawingMap({ segments, gates = [], center, className = '' }: FenceDrawingMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<import('leaflet').Map | null>(null);
@@ -37,6 +28,16 @@ export function FenceDrawingMap({ segments, gates = [], center, className = '' }
     setMounted(true);
   }, []);
 
+  const geometryKey = useMemo(
+    () =>
+      JSON.stringify({
+        segments: segments.map((seg) => [seg.start_lat, seg.start_lng, seg.end_lat, seg.end_lng]),
+        gates: gates.map((gate) => [gate.gate_type, gate.quantity, gate.lat ?? null, gate.lng ?? null]),
+        center: center ?? null,
+      }),
+    [segments, gates, center]
+  );
+
   useEffect(() => {
     if (!mounted || typeof window === 'undefined' || !containerRef.current || segments.length === 0)
       return;
@@ -44,7 +45,8 @@ export function FenceDrawingMap({ segments, gates = [], center, className = '' }
     let cancelled = false;
     import('leaflet').then((L) => {
       if (cancelled || !containerRef.current) return;
-      safeRemoveMap(mapRef.current);
+      installLeafletZoomGuard(L.default);
+      safeRemoveLeafletMap(mapRef.current);
       mapRef.current = null;
 
       const map = L.default.map(containerRef.current!, { attributionControl: false }).setView(
@@ -100,7 +102,7 @@ export function FenceDrawingMap({ segments, gates = [], center, className = '' }
             })
             .addTo(map);
         });
-        map.fitBounds(latlngs, { padding: [20, 20] });
+        map.fitBounds(latlngs, { padding: [20, 20], animate: false });
       }
 
       gates.forEach((g) => {
@@ -130,9 +132,11 @@ export function FenceDrawingMap({ segments, gates = [], center, className = '' }
       cancelled = true;
       const map = mapRef.current;
       mapRef.current = null;
-      safeRemoveMap(map);
+      safeRemoveLeafletMap(map);
     };
-  }, [mounted, segments, gates, center]);
+    // geometryKey is the stable picture of segments, gates, and center.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mounted, geometryKey]);
 
   if (segments.length === 0) {
     return (

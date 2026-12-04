@@ -1,6 +1,7 @@
 'use client';
 
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState, useCallback } from 'react';
+import { installLeafletZoomGuard, safeRemoveLeafletMap } from '@/lib/leaflet-zoom-guard';
 
 function distanceMeters(
   lat1: number,
@@ -258,9 +259,10 @@ export const DrawFenceMap = forwardRef<DrawFenceMapRef, DrawFenceMapProps>(funct
     import('leaflet').then((L) => {
       if (cancelled || !containerRef.current) return;
       leafletLibRef.current = L;
+      installLeafletZoomGuard(L);
       // Avoid "Map container is already initialized" (e.g. React Strict Mode or re-mount)
       if (mapRef.current) {
-        mapRef.current.remove();
+        safeRemoveLeafletMap(mapRef.current);
         mapRef.current = null;
       }
       const map = L.map(containerRef.current!, {
@@ -343,7 +345,7 @@ export const DrawFenceMap = forwardRef<DrawFenceMapRef, DrawFenceMapProps>(funct
       layersRef.current = [];
       previewLayersRef.current.forEach((l) => l.remove());
       previewLayersRef.current = [];
-      mapRef.current?.remove();
+      safeRemoveLeafletMap(mapRef.current);
       mapRef.current = null;
     };
   }, [tileVariant]);
