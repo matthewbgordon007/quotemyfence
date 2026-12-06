@@ -28,7 +28,7 @@ const HOME_SECTION_KEYWORDS = [
 export const metadata: Metadata = {
   title: 'Fence Estimate Software for Contractors | QuoteMyFence',
   description:
-    'Turn website visitors into qualified fence leads with instant estimates, satellite drawing, and branded quote flow.',
+    'Fence estimate software for contractors in Canada. Homeowners draw the fence on a satellite map and see your price. You get the name, phone, footage, and layout. Try the demo.',
   keywords: [...SEO_DEFAULTS.keywords, ...HOME_SECTION_KEYWORDS],
   openGraph: {
     ...SEO_DEFAULTS.openGraph,
@@ -36,7 +36,12 @@ export const metadata: Metadata = {
     title: 'QuoteMyFence | Fence Estimate Software for Contractors',
     description: SEO_DEFAULTS.description,
   },
-  twitter: SEO_DEFAULTS.twitter,
+  twitter: {
+    ...SEO_DEFAULTS.twitter,
+    title: 'Fence Estimate Software for Contractors | QuoteMyFence',
+    description:
+      'Homeowners draw the fence on a satellite map and see your price. You get the lead with footage and a layout.',
+  },
   alternates: { canonical: canonical('/') },
 };
 
@@ -83,7 +88,27 @@ const faqs = [
   {
     question: 'Is setup difficult?',
     answer:
-      'No. Most contractors can publish their first quote page quickly, and onboarding help is available if needed.',
+      'Most contractors publish a branded quote page the same day. Add your styles, heights, and prices, then put the link on your website, Google profile, truck, and ads.',
+  },
+  {
+    question: 'What does a contractor receive from each lead?',
+    answer:
+      'Name, phone, email, property address, fence footage, gate count, the style they picked, the price range they saw, and the drawing from the satellite map.',
+  },
+  {
+    question: 'Does QuoteMyFence work with Canadian addresses?',
+    answer:
+      'Yes. Homeowners search a Canadian address, land on a satellite view of the lot, and draw the fence in feet. Pricing is in CAD.',
+  },
+  {
+    question: 'How is this different from a contact form?',
+    answer:
+      'A contact form collects a name. QuoteMyFence collects a measured job. The homeowner has already seen a price from your catalog before anyone calls them back.',
+  },
+  {
+    question: 'Can a fence supplier use QuoteMyFence?',
+    answer:
+      'Yes. Suppliers give contractors a link. The contractor sends the product, the footage, the gates, and a phone number. The supplier prices materials on their own sheet.',
   },
 ];
 
@@ -96,6 +121,23 @@ const organizationJsonLd = {
   logo: SEO_DEFAULTS.organization.logo,
   description: SEO_DEFAULTS.organization.description,
   email: SEO_DEFAULTS.organization.email,
+};
+
+const softwareJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'QuoteMyFence',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  url: SITE_URL,
+  description: SEO_DEFAULTS.description,
+  offers: {
+    '@type': 'Offer',
+    price: '199.99',
+    priceCurrency: 'CAD',
+    url: canonical('/signup'),
+  },
+  provider: { '@id': `${SITE_URL}/#organization` },
 };
 
 const websiteJsonLd = {
@@ -138,6 +180,7 @@ export default function HomePage() {
       <JsonLd data={organizationJsonLd} />
       <JsonLd data={websiteJsonLd} />
       <JsonLd data={faqJsonLd} />
+      <JsonLd data={softwareJsonLd} />
       <SiteNav />
 
       <main id="main-content" className="relative z-10 w-full pb-24 pt-28 sm:pt-32">
@@ -430,9 +473,18 @@ export default function HomePage() {
       <footer className="relative z-10 py-8 text-sm text-slate-500">
         <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>© <span suppressHydrationWarning>{new Date().getFullYear()}</span> QuoteMyFence</p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link href="/blog" className="transition hover:text-slate-900">
               Blog
+            </Link>
+            <Link href="/blog/fence-cost-guide-canada-2025" className="transition hover:text-slate-900">
+              Fence cost guide
+            </Link>
+            <Link href="/blog/how-to-follow-up-fence-leads" className="transition hover:text-slate-900">
+              Follow up a fence lead
+            </Link>
+            <Link href="/supplier" className="transition hover:text-slate-900">
+              Suppliers
             </Link>
             <Link href="/partners" className="transition hover:text-slate-900">
               Partners

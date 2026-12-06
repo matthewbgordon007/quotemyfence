@@ -1,0 +1,20 @@
+# QuoteMyFence
+
+QuoteMyFence is fence estimate software for contractors in Canada. A homeowner opens the contractor's link, finds the property on a satellite map, draws the fence, picks a style and height from that contractor's catalog, and sees a price range. The contractor receives the name, phone, email, address, footage, gates, style, and drawing.
+
+The public site is https://www.quotemyfence.ca
+
+## Pages
+
+- https://www.quotemyfence.ca/ — product overview for fence contractors
+- https://www.quotemyfence.ca/signup — start a contractor account, $199.99 CAD per month
+- https://www.quotemyfence.ca/supplier — supplier link that collects product, footage, gates, and a phone number
+- https://www.quotemyfence.ca/blog — guides for fence contractors
+- https://www.quotemyfence.ca/blog/fence-cost-guide-canada-2025 — fence cost ranges in Canada by material
+- https://www.quotemyfence.ca/blog/how-to-follow-up-fence-leads — same-day follow-up for a measured fence lead
+- https://www.quotemyfence.ca/blog/put-a-fence-quote-on-your-website — where to place a branded quote link
+- https://www.quotemyfence.ca/estimate/gordonlandscaping/contact?demo=1 — live demo of the homeowner quote
+
+## What it is not
+
+QuoteMyFence does not publish a public material takeoff. Suppliers price materials on their own sheet. Private dashboards, customer quote tokens, and login pages are not for indexing.

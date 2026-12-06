@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { lineHighlightModesFromDrawing, parseSavedLayoutDrawing } from '@/lib/layout-drawing-view';
 import { SupplierProductPicker, type SupplierProductValue } from '@/components/SupplierProductPicker';
+import { leadFollowUpMessage, smsHref } from '@/lib/lead-follow-up';
 
 const FenceDrawingMap = dynamic(
   () => import('@/components/FenceDrawingMap').then((m) => ({ default: m.FenceDrawingMap })),
@@ -91,6 +92,7 @@ export default function CustomerDetailPage() {
     { id: string; homeowner: string; address: string; grand_total: number; quote_session_id: string }[]
   >([]);
   const [copyingQuoteId, setCopyingQuoteId] = useState<string | null>(null);
+  const [followUpCopied, setFollowUpCopied] = useState(false);
   const [editForm, setEditForm] = useState({
     first_name: '',
     last_name: '',
@@ -526,6 +528,26 @@ export default function CustomerDetailPage() {
           </button>
         </div>
       </div>
+
+      {customer && (
+        <FollowUpCard
+          message={leadFollowUpMessage({
+            firstName: customer.first_name,
+            address: property?.formatted_address,
+            lengthFt: fence?.total_length_ft,
+            totalLow: quoteTotals?.total_low ?? fence?.subtotal_low,
+            totalHigh: quoteTotals?.total_high ?? fence?.subtotal_high,
+            style: designSummary,
+          })}
+          phone={customer.phone}
+          copied={followUpCopied}
+          onCopy={async (message) => {
+            await navigator.clipboard.writeText(message);
+            setFollowUpCopied(true);
+            window.setTimeout(() => setFollowUpCopied(false), 2000);
+          }}
+        />
+      )}
 
       <div className="mt-6 flex flex-wrap gap-2">
         <button
@@ -1125,5 +1147,52 @@ export default function CustomerDetailPage() {
         ) : null}
       </div>
     </div>
+  );
+}
+
+function FollowUpCard({
+  message,
+  phone,
+  copied,
+  onCopy,
+}: {
+  message: string;
+  phone: string | null;
+  copied: boolean;
+  onCopy: (message: string) => void;
+}) {
+  return (
+    <section className="mt-6 rounded-2xl border border-[var(--line)] bg-white p-6 shadow-sm">
+      <h2 className="text-lg font-semibold">Follow up</h2>
+      <p className="mt-1 text-sm text-[var(--muted)]">
+        Written from this lead. Send it as-is, or copy and tweak it.
+      </p>
+      <p className="mt-4 rounded-xl bg-[var(--bg2)] p-4 text-sm leading-relaxed text-[var(--text)]">{message}</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => onCopy(message)}
+          className="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white"
+        >
+          {copied ? 'Copied' : 'Copy text'}
+        </button>
+        {phone ? (
+          <a
+            href={smsHref(phone, message)}
+            className="rounded-xl border border-[var(--line)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--text)]"
+          >
+            Text {phone}
+          </a>
+        ) : null}
+        {phone ? (
+          <a
+            href={`tel:${phone}`}
+            className="rounded-xl border border-[var(--line)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--text)]"
+          >
+            Call
+          </a>
+        ) : null}
+      </div>
+    </section>
   );
 }

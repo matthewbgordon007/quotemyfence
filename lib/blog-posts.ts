@@ -291,4 +291,62 @@ Launch with your core products, keep pricing simple, and iterate weekly. Consist
 Try the experience: https://www.quotemyfence.ca/estimate/gordonlandscaping/contact?demo=1
     `.trim(),
   },
+  {
+    slug: 'how-to-follow-up-fence-leads',
+    title: 'How to Follow Up a Fence Lead the Same Day',
+    excerpt:
+      'A fence lead goes cold overnight. Here is the follow-up that uses the address, the footage, and the price the homeowner already saw.',
+    date: '2026-12-05',
+    author: 'QuoteMyFence Team',
+    content: `
+A homeowner who priced a fence at 9 p.m. is comparing you with two other companies by morning. The contractor who replies with their address and their footage gets the site visit. The contractor who says "thanks for your inquiry" does not.
+
+**Reply with the job, not a greeting**
+The first text should prove you looked at their yard. Use their name, the street, the footage they drew, and the range they already saw. Then ask for a day to confirm the property line.
+
+A useful text looks like this: "Hi Sam, thanks for pricing the fence at 14 Maple. You mapped about 160 ft. The range on the quote was $6,400 to $7,800. I can come by to confirm the line and lock the number. What day works this week?"
+
+**Call the leads that drew a full fence**
+Someone who entered an address and left is curious. Someone who drew the line, picked a style, and left a phone number is ready to talk. Call those first. Text the rest with the message above so the office is not starting from a blank screen.
+
+**Lock a day before you lock a final price**
+The online range is a starting point. Slope, tear-out, and the property line change it. The follow-up is there to book the visit, not to renegotiate by text. Say you will confirm the line on site and then lock the number.
+
+**Do it the same day**
+Peak season, a lead that sits until Monday belongs to whoever answered Saturday. Put the quote link on your website and your Google profile, and check new leads before the crew leaves in the morning.
+
+Try the homeowner side: https://www.quotemyfence.ca/estimate/gordonlandscaping/contact?demo=1
+Start a contractor account: https://www.quotemyfence.ca/signup
+    `.trim(),
+  },
+  {
+    slug: 'put-a-fence-quote-on-your-website',
+    title: 'Put a Fence Quote on Your Website, Google Profile, and Truck',
+    excerpt:
+      'One branded link lets a homeowner draw the fence and see your price. Here is where to put it so the lead shows up with footage attached.',
+    date: '2026-12-05',
+    author: 'QuoteMyFence Team',
+    content: `
+Most fence websites end with a form that asks for a name and a "tell us about your project" box. The homeowner does not know the footage. You do not know if the job is 40 feet or 400. Both of you wait.
+
+**What the link should do**
+The homeowner searches their address, lands on a satellite photo of the lot, draws the fence, picks a height and a style from your catalog, and sees a range from your prices. You receive the name, the phone, the drawing, and the footage.
+
+**Where to put the same link**
+- The homepage button, above the photo gallery. "Get a fence price" beats "Contact us."
+- The Google Business Profile website button, and the first line of the description.
+- The email signature of everyone who answers the phone.
+- A short link on the truck and the yard sign. People photograph the fence you just built and look you up that night.
+- Ads. Send the click to the quote, not to a page that asks them to call.
+
+**What to load before you publish it**
+Your real styles, your real heights, and prices you can stand behind as a range. A perfect catalog can wait. A wrong price cannot. Start with the three fences you sell most, then add gates and colours.
+
+**What you should see the next morning**
+Leads that include an address and a length. If a lead is only a name, they never finished the drawing. Call the ones with footage first.
+
+Demo: https://www.quotemyfence.ca/estimate/gordonlandscaping/contact?demo=1
+Create your link: https://www.quotemyfence.ca/signup
+    `.trim(),
+  },
 ];

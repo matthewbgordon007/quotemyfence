@@ -1,7 +1,29 @@
+import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { SiteNav } from '@/components/SiteNav';
 import { FenceBackdrop } from '@/components/FenceBackdrop';
+import { canonical, SEO_DEFAULTS } from '@/lib/seo';
+
+export const metadata: Metadata = {
+  title: 'Fence Supplier Lead Link | QuoteMyFence',
+  description:
+    'Give every fence contractor a link that sends you the job: product, footage, gates, and a phone number. Price materials on your own sheet.',
+  keywords: [
+    'fence supplier software',
+    'fence material leads',
+    'contractor to supplier fence orders',
+    ...SEO_DEFAULTS.keywords.slice(0, 4),
+  ],
+  openGraph: {
+    ...SEO_DEFAULTS.openGraph,
+    url: canonical('/supplier'),
+    title: 'Fence Supplier Lead Link | QuoteMyFence',
+    description:
+      'Contractors send you the product, the footage, the gates, and a phone number. You price the materials.',
+  },
+  alternates: { canonical: canonical('/supplier') },
+};
 
 function FeatureCard({
   title,

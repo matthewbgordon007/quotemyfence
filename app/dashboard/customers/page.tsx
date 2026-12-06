@@ -7,6 +7,7 @@ import { NewLeadModal } from '@/components/dashboard/NewLeadModal';
 import { NewProjectModal } from '@/components/dashboard/NewProjectModal';
 import { LeadSearchModal } from '@/components/dashboard/LeadSearchModal';
 import { ContractorPathTip } from '@/components/dashboard/ContractorPathTip';
+import { leadFollowUpMessage, smsHref } from '@/lib/lead-follow-up';
 
 interface LayoutListRow {
   id: string;
@@ -827,6 +828,39 @@ export default function CustomersPage() {
                 </div>
 
                 <div className="flex shrink-0 flex-row items-center justify-between gap-4 border-t border-slate-100 pt-3 sm:border-t-0 sm:pt-0">
+                  {c.phone ? (
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          window.location.href = `tel:${c.phone}`;
+                        }}
+                        className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+                      >
+                        Call
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          const body = leadFollowUpMessage({
+                            firstName: c.first_name,
+                            address: c.address,
+                            lengthFt: c.total_length_ft,
+                            totalLow: c.total_low ?? c.subtotal_low,
+                            totalHigh: c.total_high ?? c.subtotal_high,
+                          });
+                          window.location.href = smsHref(c.phone!, body);
+                        }}
+                        className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+                      >
+                        Text
+                      </button>
+                    </div>
+                  ) : null}
                   <div className="text-left sm:text-right">
                     <p className="text-sm font-semibold text-slate-900">{stepLabel(c.current_step ?? '', c.status)}</p>
                     <p className="mt-0.5 text-xs text-slate-500">
