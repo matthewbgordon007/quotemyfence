@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: 'Post not found' };
   const url = canonical(`/blog/${slug}`);
   return {
-    title: `${post.title} | QuoteMyFence Blog`,
+    title: post.title,
     description: post.excerpt,
     keywords: [
       'fence contractor tips',

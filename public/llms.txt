@@ -9,7 +9,22 @@ The public site is https://www.quotemyfence.ca
 - https://www.quotemyfence.ca/ — product overview for fence contractors
 - https://www.quotemyfence.ca/signup — start a contractor account, $199.99 CAD per month
 - https://www.quotemyfence.ca/supplier — supplier link that collects product, footage, gates, and a phone number
-- https://www.quotemyfence.ca/blog — guides for fence contractors
+- https://www.quotemyfence.ca/guides — contractor guides: estimating software, how to quote, sales tax, and city pages
+- https://www.quotemyfence.ca/guides/fence-estimating-software — what the product does and does not do
+- https://www.quotemyfence.ca/guides/how-to-quote-a-fence-job — measure, style, gates, tax, then lock the price on site
+- https://www.quotemyfence.ca/guides/sales-tax-on-fence-quotes — GST, HST, PST, and QST on a fence quote
+- https://www.quotemyfence.ca/guides/fence-cost-ontario — Ontario ranges and 13% HST
+- https://www.quotemyfence.ca/guides/fence-cost-alberta — Alberta ranges and 5% GST
+- https://www.quotemyfence.ca/guides/fence-cost-british-columbia — BC ranges, GST and PST
+- https://www.quotemyfence.ca/guides/fence-cost-quebec — Quebec ranges, GST and QST
+- https://www.quotemyfence.ca/guides/fence-estimating-software-toronto
+- https://www.quotemyfence.ca/guides/fence-estimating-software-ottawa
+- https://www.quotemyfence.ca/guides/fence-estimating-software-calgary
+- https://www.quotemyfence.ca/guides/fence-estimating-software-edmonton
+- https://www.quotemyfence.ca/guides/fence-estimating-software-vancouver
+- https://www.quotemyfence.ca/guides/fence-estimating-software-montreal
+- https://www.quotemyfence.ca/rss.xml — feed of guides and blog posts
+- https://www.quotemyfence.ca/blog — notes for fence contractors
 - https://www.quotemyfence.ca/blog/fence-cost-guide-canada-2025 — fence cost ranges in Canada by material
 - https://www.quotemyfence.ca/blog/how-to-follow-up-fence-leads — same-day follow-up for a measured fence lead
 - https://www.quotemyfence.ca/blog/put-a-fence-quote-on-your-website — where to place a branded quote link

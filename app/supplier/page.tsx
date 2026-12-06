@@ -6,7 +6,7 @@ import { FenceBackdrop } from '@/components/FenceBackdrop';
 import { canonical, SEO_DEFAULTS } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Fence Supplier Lead Link | QuoteMyFence',
+  title: 'Fence Supplier Lead Link',
   description:
     'Give every fence contractor a link that sends you the job: product, footage, gates, and a phone number. Price materials on your own sheet.',
   keywords: [

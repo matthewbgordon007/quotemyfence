@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import Link from 'next/link';
@@ -5,6 +6,11 @@ import { isBillingActive } from '@/lib/billing';
 import { DashboardNav } from './DashboardNav';
 import { FreeContractorOnboarding } from '@/components/dashboard/FreeContractorOnboarding';
 import { HelpAssistant } from '@/components/dashboard/HelpAssistant';
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+  title: 'Dashboard',
+};
 
 function hexToRgb(hex: string | null | undefined): string {
   const raw = String(hex || '').trim().replace('#', '');

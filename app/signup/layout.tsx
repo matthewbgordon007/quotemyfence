@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { canonical, SEO_DEFAULTS } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Start Free Trial | Fence Estimate Software for Contractors | QuoteMyFence',
+  title: 'Create your fence quote link',
   description:
-    'Create your QuoteMyFence contractor account. Set your products, pricing, and branded quote link. Capture fence leads 24/7. Try free—no credit card required.',
+    'Create your QuoteMyFence contractor account and publish a branded fence quote link. Supplier material lists are free. A trial unlocks quotes and leads. $199.99 CAD per month.',
   keywords: ['fence contractor signup', 'fence estimate software trial', ...SEO_DEFAULTS.keywords.slice(0, 4)],
   openGraph: {
     ...SEO_DEFAULTS.openGraph,

@@ -10,7 +10,7 @@ import { publicDemoEstimateContactUrl } from '@/lib/public-demo';
 const DEMO_URL = publicDemoEstimateContactUrl();
 
 export const metadata: Metadata = {
-  title: 'Blog | Fence Contractor Tips, Guides & Lead Generation | QuoteMyFence',
+  title: 'Fence contractor guides and blog',
   description:
     'Tips, guides, and insights for fence contractors. Learn how to quote faster, win more leads, and grow your fence business. Instant quotes, satellite mapping, and lead capture.',
   keywords: [
@@ -110,7 +110,11 @@ export default function BlogPage() {
             The <span className="bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-600 bg-clip-text text-transparent">QuoteMyFence</span> blog
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-lg text-slate-600">
-            Tips, guides, and insights for fence contractors. Quote faster. Win more leads. Scale smarter.
+            Tips for fence contractors. The longer estimating, tax, and city guides live on the{' '}
+            <Link href="/guides" className="font-semibold text-slate-900 underline-offset-4 hover:underline">
+              guides page
+            </Link>
+            .
           </p>
         </header>
 

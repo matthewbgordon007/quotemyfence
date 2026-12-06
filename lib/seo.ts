@@ -6,9 +6,9 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.quotemy
 
 export const SEO_DEFAULTS = {
   siteName: 'QuoteMyFence',
-  title: 'QuoteMyFence | #1 Fence Estimate Software for Contractors | Instant Quotes & Lead Capture',
+  title: 'Fence Estimate Software for Contractors | QuoteMyFence',
   description:
-    'The #1 fence estimate software. Turn tire-kickers into ready-to-buy leads. Instant quotes, satellite mapping, 24/7 lead capture. Trusted by fence contractors across Canada. Try free.',
+    'Fence estimate software for contractors in Canada. Homeowners draw the fence on a satellite map and see your price. You get the name, phone, footage, and layout.',
   keywords: [
     'fence estimate software',
     'fence quote software',
@@ -56,7 +56,8 @@ export const SEO_DEFAULTS = {
     name: 'QuoteMyFence',
     url: SITE_URL,
     logo: `${SITE_URL}/quotemyfence-logo.png`,
-    description: 'The #1 fence estimate software for contractors. Instant quotes, satellite mapping, 24/7 lead capture.',
+    description:
+      'Fence estimate software for contractors in Canada. Homeowners draw the fence and see your price. You get the footage and the lead.',
     email: 'info@quotemyfence.ca',
     foundingDate: '2024',
     sameAs: [] as string[],

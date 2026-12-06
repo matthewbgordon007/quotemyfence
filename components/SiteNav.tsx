@@ -25,6 +25,7 @@ function sectionHref(pathname: string | null, id: string) {
 }
 
 const navLinks = [
+  { href: '/guides', label: 'Guides' },
   { href: '/blog', label: 'Blog' },
   { href: '/press', label: 'Press' },
   { href: '/partners', label: 'Partners' },

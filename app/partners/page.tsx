@@ -5,7 +5,7 @@ import { SITE_URL, canonical, SEO_DEFAULTS } from '@/lib/seo';
 const SCHEDULE_CALL_URL = 'https://calendar.app.google/vuWD6xi7CfNptAon9';
 
 export const metadata: Metadata = {
-  title: 'Partners & Link to Us | QuoteMyFence',
+  title: 'Partners',
   description:
     'Add a QuoteMyFence badge or link to your site. Free HTML snippets for fence contractors, suppliers, and industry partners. Grow backlinks and help your audience find fence estimate software.',
   keywords: [

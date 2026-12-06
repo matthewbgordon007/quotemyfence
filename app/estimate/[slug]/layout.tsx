@@ -1,6 +1,8 @@
 import { Suspense } from 'react';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getContractorPublicConfig } from '@/lib/contractor';
+import { canonical } from '@/lib/seo';
 import { EstimateProvider } from './EstimateContext';
 import { EstimateSessionHydration } from './EstimateSessionHydration';
 import { EstimateStepIndicator } from './EstimateStepIndicator';
@@ -9,6 +11,27 @@ import {
   EstimatePublicDemoTracker,
 } from '@/components/estimate/EstimatePublicDemoChrome';
 import { EstimateHelpButton } from '@/components/estimate/EstimateHelpButton';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const config = await getContractorPublicConfig(slug);
+  if (!config) return { title: 'Fence quote', robots: { index: false, follow: false } };
+  const company = config.contractor.company_name || 'your contractor';
+  const url = canonical(`/estimate/${slug}/contact`);
+  const title = `Get a fence quote from ${company}`;
+  const description = `Draw the fence on a satellite map and see a price range from ${company}. They receive your address, footage, style, and phone number.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, type: 'website' },
+    robots: { index: true, follow: true },
+  };
+}
 
 export default async function EstimateLayout({
   children,

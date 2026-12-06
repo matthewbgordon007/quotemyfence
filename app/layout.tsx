@@ -28,20 +28,20 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.quotemyfence.ca
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'QuoteMyFence | #1 Fence Estimate Software for Contractors | Instant Quotes & Lead Capture',
+    default: 'Fence Estimate Software for Contractors | QuoteMyFence',
     template: '%s | QuoteMyFence',
   },
   description:
-    'The #1 fence estimate software for contractors. Turn tire-kickers into ready-to-buy leads. Instant quotes, satellite mapping, 24/7 lead capture. Trusted across Canada. Try free.',
+    'Fence estimate software for contractors in Canada. Homeowners draw the fence on a satellite map and see your price. You get the name, phone, footage, and layout.',
   keywords: SEO_DEFAULTS.keywords,
   openGraph: {
     type: 'website',
     locale: 'en_CA',
     url: siteUrl,
     siteName: 'QuoteMyFence',
-    title: 'QuoteMyFence | #1 Fence Estimate Software for Contractors | Instant Quotes & Lead Capture',
+    title: 'Fence Estimate Software for Contractors | QuoteMyFence',
     description:
-      'The #1 fence estimate software. Turn tire-kickers into ready-to-buy leads. Instant quotes, satellite mapping, 24/7 lead capture. Trusted by fence contractors across Canada.',
+      'Homeowners draw the fence on a satellite map and see your price. You get the name, phone, footage, and layout.',
     images: [
       {
         url: '/QuoteMyFence.png',
@@ -54,13 +54,15 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     site: '@quotemyfence',
-    title: 'QuoteMyFence | #1 Fence Estimate Software for Contractors',
+    title: 'Fence Estimate Software for Contractors | QuoteMyFence',
     description:
-      'Instant quotes, satellite mapping, 24/7 lead capture. Trusted by fence contractors across Canada. Try free.',
+      'Homeowners draw the fence on a satellite map and see your price. You get the lead with footage and a layout.',
     images: ['/QuoteMyFence.png'],
   },
   alternates: {
-    canonical: '/',
+    types: {
+      'application/rss+xml': `${siteUrl.replace(/\/$/, '')}/rss.xml`,
+    },
   },
   authors: [{ name: 'QuoteMyFence Team', url: siteUrl }],
   creator: 'QuoteMyFence',

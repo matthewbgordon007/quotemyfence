@@ -12,6 +12,7 @@ import { DesktopCTARail } from '@/components/DesktopCTARail';
 import { StickyMobileCTA } from '@/components/StickyMobileCTA';
 import { FenceBackdrop } from '@/components/FenceBackdrop';
 import { SITE_URL, canonical, SEO_DEFAULTS } from '@/lib/seo';
+import { getSeoGuide } from '@/lib/seo-guides';
 import { publicDemoEstimateContactUrl } from '@/lib/public-demo';
 
 const SCHEDULE_CALL_URL = 'https://calendar.app.google/vuWD6xi7CfNptAon9';
@@ -26,7 +27,7 @@ const HOME_SECTION_KEYWORDS = [
 ];
 
 export const metadata: Metadata = {
-  title: 'Fence Estimate Software for Contractors | QuoteMyFence',
+  title: { absolute: 'Fence Estimate Software for Contractors | QuoteMyFence' },
   description:
     'Fence estimate software for contractors in Canada. Homeowners draw the fence on a satellite map and see your price. You get the name, phone, footage, and layout. Try the demo.',
   keywords: [...SEO_DEFAULTS.keywords, ...HOME_SECTION_KEYWORDS],
@@ -121,6 +122,7 @@ const organizationJsonLd = {
   logo: SEO_DEFAULTS.organization.logo,
   description: SEO_DEFAULTS.organization.description,
   email: SEO_DEFAULTS.organization.email,
+  areaServed: { '@type': 'Country', name: 'Canada' },
 };
 
 const softwareJsonLd = {
@@ -138,6 +140,11 @@ const softwareJsonLd = {
     url: canonical('/signup'),
   },
   provider: { '@id': `${SITE_URL}/#organization` },
+  review: testimonials.map((item) => ({
+    '@type': 'Review',
+    author: { '@type': 'Organization', name: item.name },
+    reviewBody: item.quote,
+  })),
 };
 
 const websiteJsonLd = {
@@ -442,6 +449,45 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section id="guides" className="scroll-mt-28">
+          <div className="mx-auto w-full max-w-[1600px] px-4 py-16 sm:px-6 lg:px-8">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] lg:text-sm text-slate-500">Guides</p>
+            <h2 className="mt-3 max-w-3xl font-serif font-extrabold tracking-[-0.045em] text-4xl text-slate-950 sm:text-5xl lg:text-6xl">
+              The searches contractors and homeowners actually type.
+            </h2>
+            <p className="mt-4 max-w-2xl text-lg text-slate-600">
+              How to quote a fence, what tax sits on the number, and what changes the job in the cities you drive to.
+            </p>
+            <ul className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {[
+                'fence-estimating-software',
+                'how-to-quote-a-fence-job',
+                'sales-tax-on-fence-quotes',
+                'fence-cost-ontario',
+                'fence-cost-alberta',
+                'fence-estimating-software-toronto',
+                'fence-estimating-software-calgary',
+                'fence-estimating-software-vancouver',
+                'fence-estimating-software-montreal',
+              ].map((slug) => {
+                const guide = getSeoGuide(slug);
+                if (!guide) return null;
+                return (
+                  <li key={slug}>
+                    <Link href={`/guides/${slug}`} className="block h-full rounded-2xl bg-white/75 p-5 transition hover:bg-white">
+                      <span className="font-semibold text-slate-950">{guide.title}</span>
+                      <span className="mt-2 block text-sm leading-relaxed text-slate-600">{guide.description}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <Link href="/guides" className="mt-6 inline-flex font-semibold text-slate-800 underline-offset-4 hover:underline">
+              All guides
+            </Link>
+          </div>
+        </section>
+
         <section id="faq" className="scroll-mt-28">
           <div className="mx-auto w-full max-w-[1600px] px-4 py-16 sm:px-6 lg:px-8">
             <p className="text-xs font-medium uppercase tracking-[0.18em] lg:text-sm text-slate-500">FAQ</p>
@@ -474,6 +520,12 @@ export default function HomePage() {
         <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>© <span suppressHydrationWarning>{new Date().getFullYear()}</span> QuoteMyFence</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href="/guides" className="transition hover:text-slate-900">
+              Guides
+            </Link>
+            <Link href="/guides/fence-estimating-software" className="transition hover:text-slate-900">
+              Fence estimating software
+            </Link>
             <Link href="/blog" className="transition hover:text-slate-900">
               Blog
             </Link>

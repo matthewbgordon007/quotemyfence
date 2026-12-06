@@ -6,7 +6,7 @@ const SCHEDULE_CALL_URL = 'https://calendar.app.google/vuWD6xi7CfNptAon9';
 const CONTACT_EMAIL = 'info@quotemyfence.ca';
 
 export const metadata: Metadata = {
-  title: 'Press & Media | QuoteMyFence',
+  title: 'Press and media',
   description:
     'QuoteMyFence in the press. Media kit, logos, and facts for fence industry and tech journalists. Contact us for interviews, quotes, or partnership opportunities.',
   keywords: [

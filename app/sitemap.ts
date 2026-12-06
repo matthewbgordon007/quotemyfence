@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { createClient } from '@supabase/supabase-js';
 import { blogPosts } from '@/lib/blog-posts';
+import { seoGuides } from '@/lib/seo-guides';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.quotemyfence.ca';
 const base = siteUrl.replace(/\/$/, '');
@@ -9,40 +10,52 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: base,
-      lastModified: new Date(),
+      lastModified: new Date('2026-12-05'),
       changeFrequency: 'weekly',
       priority: 1,
     },
     {
+      url: `${base}/guides`,
+      lastModified: new Date('2026-12-05'),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
       url: `${base}/supplier`,
-      lastModified: new Date(),
+      lastModified: new Date('2026-12-05'),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${base}/signup`,
-      lastModified: new Date(),
+      lastModified: new Date('2026-12-05'),
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${base}/blog`,
-      lastModified: new Date(),
+      lastModified: new Date('2026-12-05'),
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${base}/press`,
-      lastModified: new Date(),
+      lastModified: new Date('2026-12-05'),
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${base}/partners`,
-      lastModified: new Date(),
+      lastModified: new Date('2026-12-05'),
       changeFrequency: 'monthly',
       priority: 0.6,
     },
+    ...seoGuides.map((guide) => ({
+      url: `${base}/guides/${guide.slug}`,
+      lastModified: new Date(guide.date),
+      changeFrequency: 'monthly' as const,
+      priority: guide.group === 'software' ? 0.9 : 0.8,
+    })),
     ...blogPosts.map((post) => ({
       url: `${base}/blog/${post.slug}`,
       lastModified: new Date(post.date),

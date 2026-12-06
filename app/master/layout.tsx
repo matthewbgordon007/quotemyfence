@@ -1,6 +1,12 @@
+import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { getSessionMasterAdmin } from '@/lib/master-auth';
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+  title: 'Master',
+};
 
 export default async function MasterLayout({ children }: { children: React.ReactNode }) {
   const session = await getSessionMasterAdmin();
