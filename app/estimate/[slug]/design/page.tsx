@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter, useParams, useSearchParams } from 'next/navigation';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { ESTIMATE_SESSION_QUERY, estimateStepPath } from '@/lib/estimate-session-url';
 import { useEstimate } from '../EstimateContext';
 import { DesignSimpleOptions } from '../DesignSimpleOptions';
@@ -34,6 +34,12 @@ export default function DesignPage() {
   const [selectedColourId, setSelectedColourId] = useState<string | null>(state.selectedColourOptionId ?? state.selectedProductOptionId);
   const [loading, setLoading] = useState(false);
   const [isCalculating, setIsCalculating] = useState(false);
+  const latestQuote = useRef<{
+    subtotal_low: number;
+    subtotal_high: number;
+    total_low: number;
+    total_high: number;
+  } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [range, setRange] = useState<{
     low: number;
@@ -165,13 +171,15 @@ export default function DesignPage() {
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data) {
-          setRange({ low: data.total_low, high: data.total_high, breakdown: data.breakdown });
-          setTotals({
-            subtotal_low: data.subtotal_low,
-            subtotal_high: data.subtotal_high,
-            total_low: data.total_low,
-            total_high: data.total_high,
-          });
+          const quote = {
+            subtotal_low: Number(data.subtotal_low) || 0,
+            subtotal_high: Number(data.subtotal_high) || 0,
+            total_low: Number(data.total_low) || 0,
+            total_high: Number(data.total_high) || 0,
+          };
+          latestQuote.current = quote;
+          setRange({ low: quote.total_low, high: quote.total_high, breakdown: data.breakdown });
+          setTotals(quote);
         }
       })
       .catch(() => {})
@@ -269,10 +277,10 @@ export default function DesignPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...payload,
-          subtotal_low: state.totals?.subtotal_low ?? range?.low ?? 0,
-          subtotal_high: state.totals?.subtotal_high ?? range?.high ?? 0,
-          total_low: state.totals?.total_low ?? range?.low ?? 0,
-          total_high: state.totals?.total_high ?? range?.high ?? 0,
+          subtotal_low: latestQuote.current?.subtotal_low ?? state.totals?.subtotal_low ?? 0,
+          subtotal_high: latestQuote.current?.subtotal_high ?? state.totals?.subtotal_high ?? 0,
+          total_low: latestQuote.current?.total_low ?? state.totals?.total_low ?? 0,
+          total_high: latestQuote.current?.total_high ?? state.totals?.total_high ?? 0,
         }),
       });
       if (!res.ok) throw new Error(await res.text());

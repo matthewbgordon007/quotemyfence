@@ -98,7 +98,7 @@ export default function LayoutPage() {
   const [homeowners, setHomeowners] = useState<LayoutHomeowner[]>([]);
   const [segmentAssignments, setSegmentAssignments] = useState<string[][]>([]);
   const [linkHomeownerId, setLinkHomeownerId] = useState<string | null>(null);
-  const [billingActive, setBillingActive] = useState(true);
+  const [billingActive, setBillingActive] = useState(false);
 
   useEffect(() => {
     fetch('/api/contractor/me', { credentials: 'include', cache: 'no-store' })

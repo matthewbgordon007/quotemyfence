@@ -172,8 +172,17 @@ export default async function SupplierDashboardHomePage() {
           <div className="mt-4 space-y-3">
             {supplyLeads.length === 0 ? (
               <div className="rounded-3xl border border-dashed border-slate-300 px-6 py-14 text-center">
-                <p className="text-lg font-semibold text-slate-900">No one has sent a job yet.</p>
-                <p className="mx-auto mt-2 max-w-sm text-sm text-slate-500">Copy the link above and send it to one contractor. The first job shows up here.</p>
+                {recentLayouts.length > 0 ? (
+                  <>
+                    <p className="text-lg font-semibold text-slate-900">No short-form jobs yet.</p>
+                    <p className="mx-auto mt-2 max-w-sm text-sm text-slate-500">Drawings from linked contractors are under Layouts. This list is only the jobs sent from your supply link.</p>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-lg font-semibold text-slate-900">No one has sent a job yet.</p>
+                    <p className="mx-auto mt-2 max-w-sm text-sm text-slate-500">Copy the link above and send it to one contractor. The first job shows up here.</p>
+                  </>
+                )}
               </div>
             ) : (
               supplyLeads.map((lead) => (

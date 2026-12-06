@@ -1,6 +1,19 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { canonical } from '@/lib/seo';
 import { loadSupplyCompany, loadSupplyProducts } from '@/lib/supply-catalog';
 import { SupplyQuoteForm } from './SupplyQuoteForm';
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const company = await loadSupplyCompany(slug);
+  if (!company) return { title: 'Supplier' };
+  return {
+    title: `Send a material job to ${company.companyName}`,
+    description: `Pick a ${company.companyName} fence product, enter the footage and gates, and send the job for material pricing.`,
+    alternates: { canonical: canonical(`/supply/${slug}`) },
+  };
+}
 
 export default async function SupplyQuotePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

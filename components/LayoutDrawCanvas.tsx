@@ -1843,7 +1843,7 @@ export const LayoutDrawCanvas = forwardRef<LayoutDrawCanvasRef, LayoutDrawCanvas
         </>
         )}
         {readOnly && segments.length > 0 && (
-          <div className="mt-2 text-sm font-medium text-[var(--muted)]">Total: {totalFeet.toFixed(1)} ft</div>
+          <div className="mt-2 text-sm font-medium text-[var(--muted)]">Drawn lines: {totalFeet.toFixed(1)} ft</div>
         )}
       </div>
     );

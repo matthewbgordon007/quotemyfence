@@ -83,18 +83,23 @@ function Skeleton({ className }: { className?: string }) {
   return <div className={`animate-pulse rounded-xl bg-slate-200/70 ${className ?? ''}`} />;
 }
 
+function asMoney(n: number | null): number | null {
+  if (n == null) return null;
+  const v = Number(n);
+  return Number.isFinite(v) ? v : null;
+}
+
+function pricedRange(lo: number | null, hi: number | null): string | null {
+  if (lo == null || hi == null) return null;
+  if (lo <= 0 && hi <= 0) return null;
+  return `$${lo.toLocaleString('en-CA', { maximumFractionDigits: 0 })}–$${hi.toLocaleString('en-CA', { maximumFractionDigits: 0 })}`;
+}
+
 function estimateLabel(c: CustomerRow): string | null {
-  if (c.total_low != null && c.total_high != null) {
-    const lo = c.total_low.toLocaleString('en-CA', { maximumFractionDigits: 0 });
-    const hi = c.total_high.toLocaleString('en-CA', { maximumFractionDigits: 0 });
-    return `$${lo}–$${hi}`;
-  }
-  if (c.subtotal_low != null && c.subtotal_high != null) {
-    const lo = c.subtotal_low.toLocaleString('en-CA', { maximumFractionDigits: 0 });
-    const hi = c.subtotal_high.toLocaleString('en-CA', { maximumFractionDigits: 0 });
-    return `$${lo}–$${hi}`;
-  }
-  return null;
+  return (
+    pricedRange(asMoney(c.total_low), asMoney(c.total_high)) ??
+    pricedRange(asMoney(c.subtotal_low), asMoney(c.subtotal_high))
+  );
 }
 
 const STATUS_TABS = [
@@ -130,10 +135,14 @@ function submittedAtMs(c: CustomerRow): number {
 
 /** Midpoint of total range, else subtotal; null if no estimate */
 function quoteValueMid(c: CustomerRow): number | null {
-  if (c.total_low != null && c.total_high != null) return (c.total_low + c.total_high) / 2;
-  if (c.total_low != null) return c.total_low;
-  if (c.subtotal_low != null && c.subtotal_high != null) return (c.subtotal_low + c.subtotal_high) / 2;
-  if (c.subtotal_low != null) return c.subtotal_low;
+  const pairs: Array<[number | null, number | null]> = [
+    [asMoney(c.total_low), asMoney(c.total_high)],
+    [asMoney(c.subtotal_low), asMoney(c.subtotal_high)],
+  ];
+  for (const [lo, hi] of pairs) {
+    if (lo == null || hi == null || !pricedRange(lo, hi)) continue;
+    return (lo + hi) / 2;
+  }
   return null;
 }
 

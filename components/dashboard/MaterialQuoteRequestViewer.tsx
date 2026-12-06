@@ -96,7 +96,8 @@ export function MaterialQuoteRequestViewer({ request: selectedRequest, compact }
         <div className="mt-3 flex flex-wrap gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-slate-800">
           {displayTotalFt > 0 && (
             <span>
-              <strong>Total:</strong> {displayTotalFt.toFixed(1)} ft
+              <strong>Fence length:</strong> {displayTotalFt.toFixed(1)} ft
+              {displayGates.length > 0 ? ' (gate openings not included)' : ''}
             </span>
           )}
           {selectedRequest.project?.has_removal && <span className="text-slate-600">Removal included</span>}

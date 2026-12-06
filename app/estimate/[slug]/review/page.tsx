@@ -254,14 +254,19 @@ export default function ReviewPage() {
             )}
           </div>
 
-          {totals && (
+          {(() => {
+            const low = Number(totals?.total_low);
+            const high = Number(totals?.total_high);
+            if (!Number.isFinite(low) || !Number.isFinite(high) || (low <= 0 && high <= 0)) return null;
+            return (
             <div className="rounded-xl border-2 border-[var(--accent)]/40 bg-gradient-to-br from-[var(--accent)]/10 to-[var(--accent-secondary)]/10 p-5">
               <div className="text-xs font-semibold uppercase tracking-wider text-slate-600">Your quote (incl. estimated tax)</div>
               <div className="mt-1 text-xl font-bold">
-                ${totals.total_low.toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} – ${totals.total_high.toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} CAD
+                ${low.toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} – ${high.toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} CAD
               </div>
             </div>
-          )}
+            );
+          })()}
         </div>
 
         {error && (
