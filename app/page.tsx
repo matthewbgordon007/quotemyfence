@@ -29,7 +29,7 @@ const HOME_SECTION_KEYWORDS = [
 export const metadata: Metadata = {
   title: { absolute: 'Fence Estimate Software for Contractors | QuoteMyFence' },
   description:
-    'Fence estimate software for contractors in Canada. Homeowners draw the fence on a satellite map and see your price. You get the name, phone, footage, and layout. Try the demo.',
+    'Fence estimate software for contractors in Canada. Homeowners draw the fence on a satellite map and see your price. You get the name, phone, footage, and drawing, then send the quote from the same account.',
   keywords: [...SEO_DEFAULTS.keywords, ...HOME_SECTION_KEYWORDS],
   openGraph: {
     ...SEO_DEFAULTS.openGraph,
@@ -194,14 +194,13 @@ export default function HomePage() {
         <section id="hero" className="scroll-mt-28">
           <div className="mx-auto grid w-full max-w-[1600px] items-end gap-14 px-4 pb-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:pb-24">
             <div>
-              <p className="inline-flex rounded-full bg-white/80 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] lg:text-sm text-slate-500 shadow-sm backdrop-blur">Fence quote software</p>
+              <p className="inline-flex rounded-full bg-white/80 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] lg:text-sm text-slate-500 shadow-sm backdrop-blur">For fence contractors in Canada</p>
               <h1 className="mt-5 font-serif font-extrabold tracking-[-0.045em] text-5xl leading-[0.95] text-slate-950 sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
-                Instant estimates.
-                <span className="block text-[#2c3e56]">Leads that already want the job.</span>
+                Fence estimate software.
+                <span className="block text-[#2c3e56]">The lead shows up with the fence already drawn.</span>
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600 lg:text-xl">
-                Homeowners draw the fence on a satellite map, pick styles and heights, and see a real price from your
-                catalog. You get the name, the phone, and the footage.
+                A homeowner finds the lot, traces the fence, and sees a range from your prices. You get the name, the phone, the footage, and the drawing. The office still sends the real quote from the same account.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href={DEMO_URL} className={lightBtn}>
@@ -216,7 +215,7 @@ export default function HomePage() {
             <div className="relative">
               <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-[#8fa0b8]/50 blur-2xl" aria-hidden />
               <div className="overflow-hidden rounded-[2rem] bg-white/85 p-3 shadow-[0_30px_70px_-36px_rgba(20,22,28,0.35)] backdrop-blur">
-                <img src="/images/screenshots/app-10.png" alt="Quote review in QuoteMyFence" className="block w-full rounded-[1.4rem]" />
+                <img src="/images/screenshots/app-02.png" alt="A lead with the address, the footage, and the price range" className="block w-full rounded-[1.4rem]" />
               </div>
             </div>
           </div>
@@ -374,18 +373,24 @@ export default function HomePage() {
 
         <section id="features" className="scroll-mt-28">
           <div className="mx-auto w-full max-w-[1600px] px-4 py-12 sm:px-6 lg:px-8">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] lg:text-sm text-slate-500">Why fence companies use it</p>
-            <h2 className="mt-3 max-w-3xl font-serif font-extrabold tracking-[-0.045em] text-4xl text-slate-950 sm:text-5xl lg:text-6xl">Built for fence sales.</h2>
-            <div className="mt-10 grid gap-4 md:grid-cols-3">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] lg:text-sm text-slate-500">The software</p>
+            <h2 className="mt-3 max-w-4xl font-serif font-extrabold tracking-[-0.045em] text-4xl text-slate-950 sm:text-5xl lg:text-6xl">Simple for the homeowner. The whole job for the office.</h2>
+            <p className="mt-4 max-w-2xl text-lg text-slate-600">
+              The public page is a short path: name, address, drawing, price. The dashboard keeps the catalog, the letter, the leads, and the follow-up.
+            </p>
+            <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {[
-                ['Satellite drawing', 'They draw on the map. You get real footage and a layout.'],
-                ['Your brand, your prices', 'Logo, colors, and catalog. Customers see your company.'],
-                ['Hotter leads', 'Name, phone, email, and the drawing, so the follow-up is short.'],
-              ].map(([title, body]) => (
-                <div key={title} className="rounded-[1.8rem] bg-white/85 p-8 shadow-[0_18px_40px_-28px_rgba(20,22,28,0.2)] lg:p-10">
+                ['They draw it', 'A satellite photo of their lot. They trace the run and the gates. You get the feet.', '/guides/measure-a-fence-on-a-satellite-map'],
+                ['They see your price', 'Styles, heights, and the range you entered. Not a national price book.', '/guides/instant-fence-quote'],
+                ['You get a real lead', 'Name, phone, email, address, footage, and the drawing, in one place.', '/guides/fence-lead-follow-up'],
+                ['You send your letter', 'The quote you already use, with this job’s name and price filled in.', '/guides/how-to-quote-a-fence-job'],
+                ['You text them the same day', 'The follow-up already knows the street and the length.', '/blog/how-to-follow-up-fence-leads'],
+                ['A supplier can price it', 'Contractors send the product, the footage, and a phone number. Materials stay on the supplier’s sheet.', '/supplier'],
+              ].map(([title, body, href]) => (
+                <Link key={title} href={href} className="rounded-[1.8rem] bg-white/85 p-8 shadow-[0_18px_40px_-28px_rgba(20,22,28,0.2)] transition hover:bg-white lg:p-10">
                   <h3 className="text-xl font-semibold text-slate-950 lg:text-2xl">{title}</h3>
                   <p className="mt-3 text-base leading-relaxed text-slate-600 lg:text-lg">{body}</p>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
@@ -461,6 +466,9 @@ export default function HomePage() {
             <ul className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {[
                 'fence-estimating-software',
+                'measure-a-fence-on-a-satellite-map',
+                'instant-fence-quote',
+                'fence-lead-follow-up',
                 'how-to-quote-a-fence-job',
                 'sales-tax-on-fence-quotes',
                 'fence-cost-ontario',

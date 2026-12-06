@@ -190,9 +190,9 @@ export default function ContactPage() {
           style={{ background: `linear-gradient(90deg, var(--accent), var(--accent-secondary))` }}
         />
         <div className="p-8">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-800">Contact information</h1>
-          <p className="mt-2 text-sm text-slate-500">
-            We&apos;ll use this to send your estimate and follow up.
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Your name and phone</h1>
+          <p className="mt-2 text-base leading-relaxed text-slate-600">
+            Then the address, the fence on the map, and a price range. The contractor uses this to call you back.
           </p>
 
         <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5">
@@ -203,12 +203,15 @@ export default function ContactPage() {
               </label>
               <input
                 id="firstName"
+                autoComplete="given-name"
+                aria-invalid={errors.firstName ? true : undefined}
+                aria-describedby={errors.firstName ? 'firstName-error' : undefined}
                 {...register('firstName')}
                 className={inputClass}
                 placeholder="Jane"
               />
               {errors.firstName && (
-                <p className="mt-1 text-sm text-red-600">{errors.firstName.message}</p>
+                <p id="firstName-error" role="alert" className="mt-1 text-sm text-red-700">{errors.firstName.message}</p>
               )}
             </div>
             <div>
@@ -217,12 +220,15 @@ export default function ContactPage() {
               </label>
               <input
                 id="lastName"
+                autoComplete="family-name"
+                aria-invalid={errors.lastName ? true : undefined}
+                aria-describedby={errors.lastName ? 'lastName-error' : undefined}
                 {...register('lastName')}
                 className={inputClass}
                 placeholder="Smith"
               />
               {errors.lastName && (
-                <p className="mt-1 text-sm text-red-600">{errors.lastName.message}</p>
+                <p id="lastName-error" role="alert" className="mt-1 text-sm text-red-700">{errors.lastName.message}</p>
               )}
             </div>
           </div>
@@ -234,12 +240,15 @@ export default function ContactPage() {
             <input
               id="email"
               type="email"
+              autoComplete="email"
+              aria-invalid={errors.email ? true : undefined}
+              aria-describedby={errors.email ? 'email-error' : undefined}
               {...register('email')}
               className={inputClass}
               placeholder="jane@example.com"
             />
             {errors.email && (
-              <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
+              <p id="email-error" role="alert" className="mt-1 text-sm text-red-700">{errors.email.message}</p>
             )}
           </div>
 
@@ -250,12 +259,16 @@ export default function ContactPage() {
             <input
               id="phone"
               type="tel"
+              autoComplete="tel"
+              inputMode="tel"
+              aria-invalid={errors.phone ? true : undefined}
+              aria-describedby={errors.phone ? 'phone-error' : undefined}
               {...register('phone')}
               className={inputClass}
               placeholder="(613) 555-5555"
             />
             {errors.phone && (
-              <p className="mt-1 text-sm text-red-600">{errors.phone.message}</p>
+              <p id="phone-error" role="alert" className="mt-1 text-sm text-red-700">{errors.phone.message}</p>
             )}
           </div>
 
@@ -294,7 +307,7 @@ export default function ContactPage() {
           <button
             type="submit"
             disabled={loading}
-            className="mt-2 w-full rounded-xl px-4 py-3.5 font-bold text-white shadow-lg shadow-[var(--accent)]/25 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[var(--accent)]/30 disabled:translate-y-0 disabled:opacity-70"
+            className="mt-2 min-h-12 w-full rounded-xl px-4 py-3.5 text-base font-bold text-white shadow-lg shadow-[var(--accent)]/25 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[var(--accent)]/30 disabled:translate-y-0 disabled:opacity-70"
             style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent-secondary))' }}
           >
             {loading ? 'Saving…' : 'Continue to address'}

@@ -142,9 +142,9 @@ export default function ReviewPage() {
         >
           Back to fence style
         </button>
-        <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-800">Review & submit</h1>
-        <p className="mt-2 text-sm text-slate-500">
-          Confirm your details and send your quote request to {contractor.company_name}.
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Check it, then send</h1>
+        <p className="mt-2 text-base leading-relaxed text-slate-600">
+          Look at the length and the price range. Sending this gives {contractor.company_name} your phone number and the drawing.
         </p>
 
         <div className="mt-8 space-y-4">

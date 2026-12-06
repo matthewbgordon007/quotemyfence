@@ -19,6 +19,140 @@ const DEMO = 'https://www.quotemyfence.ca/estimate/gordonlandscaping/contact?dem
 
 export const seoGuides: SeoGuide[] = [
   {
+    slug: 'measure-a-fence-on-a-satellite-map',
+    title: 'Measure a fence on a satellite map',
+    description:
+      'How a homeowner traces a fence on a satellite photo, what the footage is good for, and what still has to be checked on the property.',
+    date: '2026-12-05',
+    group: 'software',
+    related: ['instant-fence-quote', 'fence-estimating-software', 'how-to-quote-a-fence-job'],
+    faqs: [
+      {
+        question: 'Can you measure a fence from a satellite photo?',
+        answer:
+          'You can get a working length. The homeowner traces the run on a photo of their lot and the software reports the feet. Slope, the true property line, and anything hidden by trees still need a look on site before the price is locked.',
+      },
+      {
+        question: 'Is a satellite measurement the final quote?',
+        answer:
+          'No. It is the length the price range is based on. The contractor confirms the line, the gates, and tear-out, then sends one number.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'The photo is already of their yard',
+        paragraphs: [
+          'A homeowner who calls and says “about a hundred feet” is guessing. The same person, looking at a satellite photo of their own lot, can trace the back line, the side yard, and the gate. That trace is a measurement you can price.',
+          'QuoteMyFence puts that photo in the quote link. They draw. You receive the feet and the shape. You do not redraw it from a phone description.',
+        ],
+      },
+      {
+        heading: 'What the drawing is allowed to decide',
+        paragraphs: [
+          'It decides whether the job is worth a visit, and it gives the range its length. A 60-foot side yard and a 220-foot perimeter should not get the same afternoon.',
+        ],
+        bullets: [
+          'Use it for the length and the number of turns you can see from above.',
+          'Use it to see where the gates sit.',
+          'Do not use it as the property survey.',
+          'Do not use it to skip the slope. A photo from above flattens hills.',
+        ],
+      },
+      {
+        heading: 'Say that out loud in the follow-up',
+        paragraphs: [
+          'The text that gets the visit is specific. “You drew about 140 feet at 14 Maple. The range was the one on the screen. I need to confirm the line and then lock the number.” They already did the hard part. You are booking the check, not starting over.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'instant-fence-quote',
+    title: 'Instant fence quote',
+    description:
+      'What an instant fence quote should show a homeowner, and what the contractor still does after the range is on the screen.',
+    date: '2026-12-05',
+    group: 'software',
+    related: ['measure-a-fence-on-a-satellite-map', 'how-to-quote-a-fence-job', 'fence-estimating-software'],
+    faqs: [
+      {
+        question: 'What is an instant fence quote?',
+        answer:
+          'The homeowner enters an address, draws the fence, picks a style, and sees a price range from that contractor’s prices before anyone calls them. It is a range, not a locked contract.',
+      },
+      {
+        question: 'Why is it a range?',
+        answer:
+          'The map does not know the property line, the slope, or whether the old fence comes out. The range tells them if the job is in the budget. The visit turns it into one number.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'A range they can see tonight',
+        paragraphs: [
+          'Most fence quotes start with a form and a wait. An instant quote starts with the yard. The homeowner does the drawing on their phone after dinner. The range uses the contractor’s price per foot, the height they picked, and the gates they added.',
+          'They are not buying the fence on that screen. They are deciding whether to book this company. That is the point of showing the number before the callback.',
+        ],
+      },
+      {
+        heading: 'What the contractor still does',
+        paragraphs: [
+          'The office opens a lead that already has a name, a phone, a street, a length, and a style. The quote letter they already send is filled with that job. They call, walk the line, and replace the range with a price they will stand behind.',
+          'QuoteMyFence is $199.99 CAD per month for that link and the dashboard. It does not build a material takeoff. Suppliers price materials on their own sheet.',
+        ],
+      },
+      {
+        heading: 'What a homeowner should expect',
+        paragraphs: [
+          'You will be asked for a phone number because a person is going to call. You will see your own prices only if you are on that company’s link, not a national average. If the range is far from what you hoped, that is useful too. It saves both of you a visit.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'fence-lead-follow-up',
+    title: 'Fence lead follow-up software',
+    description:
+      'A fence lead is worth more when the follow-up already has the address, the footage, and the range the homeowner saw.',
+    date: '2026-12-05',
+    group: 'software',
+    related: ['instant-fence-quote', 'how-to-quote-a-fence-job', 'fence-estimating-software-toronto'],
+    faqs: [
+      {
+        question: 'What should fence lead software store?',
+        answer:
+          'The name, phone, email, address, fence length, gates, style, the price range they saw, and the drawing. A name alone is a contact form, not a lead.',
+      },
+      {
+        question: 'How fast should you follow up?',
+        answer:
+          'The same day. A homeowner who priced a fence at night is comparing companies in the morning. The first reply should mention their street and their footage.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'The lead is the job, not the inbox',
+        paragraphs: [
+          'Fence companies do not need another place to store names. They need the measurement attached to the name, so the person who calls is not asking “how big is the yard?” again.',
+          'QuoteMyFence keeps that on the lead: who they are, where the fence is, how long they drew it, what they picked, and the range on the screen. New leads are marked until someone opens them.',
+        ],
+      },
+      {
+        heading: 'The follow-up writes itself from those fields',
+        paragraphs: [
+          'A useful text is short. Their name, the street, the feet, the range, and a question about which day you can confirm the line. The dashboard can copy that or open it in the phone’s messages. Call the people who finished the drawing first. Text the rest so Monday is not a blank list.',
+          'Quoted leads that go quiet for a few days stay on the overview under a call list. The software does not nag them for you. It stops you forgetting the ones who already saw a price.',
+        ],
+      },
+      {
+        heading: 'Keep the powerful parts off the first screen',
+        paragraphs: [
+          'The homeowner never sees the quote letter, the catalog editor, or the supplier request. They see four things: name, address, drawing, price. The office uses the rest when the lead is real. That is how the product stays simple for the person pricing a fence and complete for the person selling one.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'fence-estimating-software',
     title: 'Fence estimating software for Canadian contractors',
     description:

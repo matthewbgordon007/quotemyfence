@@ -304,10 +304,10 @@ export default function DesignPage() {
           >
             Back to drawing
           </button>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-800">Choose your fence</h1>
-          <p className="mt-2 text-sm text-slate-500">
-            Select height and type, then style{needsColourStep ? ', then colour' : ''}. Based on {totalFeet.toFixed(0)} ft
-            {hasRemoval ? ' including removal.' : '.'}
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Choose the fence</h1>
+          <p className="mt-2 text-base leading-relaxed text-slate-600">
+            Pick the height, then the style{needsColourStep ? ', then the colour' : ''}. The range uses the {totalFeet.toFixed(0)} ft you drew
+            {hasRemoval ? ', and it includes taking the old fence out' : ''}.
           </p>
 
           <div className="mt-8 space-y-8">

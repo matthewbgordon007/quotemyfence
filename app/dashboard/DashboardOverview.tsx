@@ -278,13 +278,13 @@ export function DashboardOverview() {
                 : 'Open leads — no unviewed quotes'
           }
         >
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Needs attention</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">New leads</p>
           {loading ? (
             <Skeleton className="mt-3 h-9 w-16" />
           ) : (
             <p className="mt-2 text-3xl font-bold tabular-nums text-slate-900">{unviewedCount}</p>
           )}
-          <p className="mt-1 text-sm text-slate-600">New or unviewed leads</p>
+          <p className="mt-1 text-sm text-slate-600">Not opened yet</p>
         </Link>
         <div
           className="rounded-2xl border bg-white p-5 shadow-sm"
@@ -299,7 +299,7 @@ export function DashboardOverview() {
           ) : (
             <p className="mt-2 text-3xl font-bold tabular-nums text-slate-900">{analytics?.lead_count ?? '—'}</p>
           )}
-          <p className="mt-1 text-sm text-slate-600">In selected period</p>
+          <p className="mt-1 text-sm text-slate-600">Quotes started in this period</p>
         </div>
         <div
           className="rounded-2xl border bg-white p-5 shadow-sm"
@@ -308,7 +308,7 @@ export function DashboardOverview() {
             background: 'linear-gradient(180deg, rgb(var(--dashboard-brand-rgb) / 0.05), rgb(255 255 255 / 0.98) 42%)',
           }}
         >
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Pipeline (est.)</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Quote totals</p>
           {analyticsLoading ? (
             <Skeleton className="mt-3 h-9 w-32" />
           ) : (
@@ -327,7 +327,11 @@ export function DashboardOverview() {
               <li key={row.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
                 <span className="font-medium text-slate-900">
                   {row.first_name} {row.last_name}
-                  {row.phone ? <span className="ml-2 font-normal text-slate-600">{row.phone}</span> : null}
+                  {row.phone ? (
+                    <a href={`tel:${row.phone}`} className="ml-2 font-semibold text-slate-800 underline-offset-2 hover:underline">
+                      {row.phone}
+                    </a>
+                  ) : null}
                 </span>
                 <Link href={`/dashboard/customers/${row.id}`} className="font-semibold text-amber-900 underline">
                   Open lead

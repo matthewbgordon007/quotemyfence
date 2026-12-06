@@ -170,9 +170,9 @@ export default function LocationPage() {
           >
             Back to contact
           </Link>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-800">Find your property</h1>
-          <p className="mt-2 text-sm text-slate-500">
-            Enter your address so we can center the map for drawing your fence.
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Find the property</h1>
+          <p className="mt-2 text-base leading-relaxed text-slate-600">
+            Type the address and pick it from the list. Next you draw the fence on a photo of the lot.
           </p>
 
           <div className="mt-8 space-y-5">

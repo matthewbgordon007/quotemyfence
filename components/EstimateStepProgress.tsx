@@ -18,10 +18,10 @@ export function EstimateStepProgress({ currentStep }: { currentStep: string }) {
 
   return (
     <div className="flex flex-col items-end gap-1">
-    <p className="text-[11px] font-semibold text-slate-500">
-      Step {current.num} of {STEPS.length} · {current.label}
+    <p className="text-sm font-semibold text-slate-700">
+      Step {current.num} of {STEPS.length}. {current.label}
     </p>
-    <div className="flex items-center justify-center gap-1 sm:gap-2">
+    <div className="flex items-center justify-center gap-1 sm:gap-2" aria-hidden>
       {STEPS.map((step, i) => {
         const isActive = step.id === stepForUi;
         const isPast = currentIdx > i || isComplete;

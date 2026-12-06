@@ -160,7 +160,7 @@ function NavRows({
                 </svg>
               </span>
               <span
-                className={`text-[9px] sm:text-[10px] tracking-tight ${disabled ? 'line-through' : ''} ${isActive ? 'font-semibold' : 'font-medium'}`}
+                className={`text-xs leading-tight tracking-tight ${disabled ? 'line-through' : ''} ${isActive ? 'font-semibold' : 'font-medium'}`}
               >
                 {link.label}
               </span>
@@ -171,7 +171,7 @@ function NavRows({
               {content}
             </span>
           ) : (
-            <Link key={link.href} href={link.href} className={baseClass}>
+            <Link key={link.href} href={link.href} className={baseClass} aria-current={isActive ? 'page' : undefined}>
               {content}
             </Link>
           );
@@ -204,6 +204,7 @@ function NavRows({
           <Link
             key={link.href}
             href={link.href}
+            aria-current={isActive ? 'page' : undefined}
             className={baseClass}
             style={
               isActive

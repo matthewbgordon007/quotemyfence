@@ -197,7 +197,7 @@ export default function DrawPage() {
           >
             Back to address
           </button>
-          <h1 className="text-lg font-bold text-slate-800">Draw your fence</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Draw the fence</h1>
         </div>
         <div className="flex items-center gap-3">
           {draftSaved && (
