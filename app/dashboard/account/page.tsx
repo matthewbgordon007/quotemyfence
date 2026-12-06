@@ -120,8 +120,9 @@ export default function AccountPage() {
             <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{error}</p>
           )}
           <div>
-            <label className="block text-sm font-medium text-slate-700">Current password</label>
+            <label htmlFor="current-password" className="block text-sm font-medium text-slate-700">Current password</label>
             <input
+              id="current-password"
               type="password"
               autoComplete="current-password"
               value={currentPassword}
@@ -131,8 +132,9 @@ export default function AccountPage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700">New password</label>
+            <label htmlFor="new-password" className="block text-sm font-medium text-slate-700">New password</label>
             <input
+              id="new-password"
               type="password"
               autoComplete="new-password"
               value={newPassword}
@@ -144,8 +146,9 @@ export default function AccountPage() {
             <p className="mt-1 text-xs text-slate-500">At least 8 characters.</p>
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700">Confirm new password</label>
+            <label htmlFor="confirm-password" className="block text-sm font-medium text-slate-700">Confirm new password</label>
             <input
+              id="confirm-password"
               type="password"
               autoComplete="new-password"
               value={confirmPassword}

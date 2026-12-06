@@ -70,12 +70,18 @@ export async function POST(
       }
     }
 
-    const { data: fence } = await supabase
+    const { data: fence, error: fenceLookupError } = await supabase
       .from('fences')
       .select('id')
       .eq('quote_session_id', sessionId)
       .limit(1)
-      .single();
+      .maybeSingle();
+    if (fenceLookupError) {
+      return NextResponse.json({ error: 'Could not load the drawing for this quote' }, { status: 500 });
+    }
+    if (!fence) {
+      return NextResponse.json({ error: 'Draw the fence before choosing a style' }, { status: 400 });
+    }
 
     const fenceUpdate: Record<string, unknown> = {
       subtotal_low: Number(subtotal_low) || 0,
@@ -95,8 +101,9 @@ export async function POST(
       fenceUpdate.selected_fence_style_id = null;
     }
 
-    if (fence) {
-      await supabase.from('fences').update(fenceUpdate).eq('id', fence.id);
+    const { error: fenceUpdateError } = await supabase.from('fences').update(fenceUpdate).eq('id', fence.id);
+    if (fenceUpdateError) {
+      return NextResponse.json({ error: 'Could not save the fence you picked' }, { status: 500 });
     }
 
     await supabase.from('quote_totals').upsert(

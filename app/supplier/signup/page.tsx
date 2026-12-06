@@ -5,6 +5,9 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import { withAuthEmailAlreadyExistsHint } from '@/lib/auth-signup-errors';
+import { SITE_URL } from '@/lib/seo';
+
+const supplyPrefix = `${SITE_URL.replace(/^https?:\/\//, '').replace(/\/$/, '')}/supply/`;
 
 export default function SupplierSignupPage() {
   const router = useRouter();
@@ -108,12 +111,12 @@ export default function SupplierSignupPage() {
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-5">
             <div>
-              <label className="block text-sm font-medium text-[var(--text)]">Email</label>
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
+              <label htmlFor="supplier-email" className="block text-sm font-medium text-[var(--text)]">Email</label>
+              <input id="supplier-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[var(--text)]">Password</label>
-              <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
+              <label htmlFor="supplier-password" className="block text-sm font-medium text-[var(--text)]">Password</label>
+              <input id="supplier-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
@@ -126,13 +129,13 @@ export default function SupplierSignupPage() {
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium text-[var(--text)]">Company name</label>
-              <input type="text" value={companyName} onChange={(e) => handleCompanyChange(e.target.value)} required className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
+              <label htmlFor="supplier-company" className="block text-sm font-medium text-[var(--text)]">Company name</label>
+              <input id="supplier-company" type="text" value={companyName} onChange={(e) => handleCompanyChange(e.target.value)} required className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
             </div>
             <div>
               <label className="block text-sm font-medium text-[var(--text)]">Workspace URL slug</label>
               <div className="mt-1 flex items-center rounded-xl border border-[var(--line)] bg-[var(--bg2)]">
-                <span className="pl-4 text-sm text-[var(--muted)]">quotemyfence.com/estimate/</span>
+                <span className="pl-4 text-sm text-[var(--muted)]">{supplyPrefix}</span>
                 <input type="text" value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="your-company" className="flex-1 border-0 bg-transparent px-2 py-2.5 outline-none focus:ring-0" />
               </div>
             </div>

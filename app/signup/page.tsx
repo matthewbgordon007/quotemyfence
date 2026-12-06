@@ -6,6 +6,9 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import { withAuthEmailAlreadyExistsHint } from '@/lib/auth-signup-errors';
 import { ContractorQuoteLinkShare } from '@/components/ContractorQuoteLinkShare';
+import { SITE_URL } from '@/lib/seo';
+
+const quotePrefix = `${SITE_URL.replace(/^https?:\/\//, '').replace(/\/$/, '')}/estimate/`;
 
 export default function SignupPage() {
   const router = useRouter();
@@ -111,10 +114,11 @@ export default function SignupPage() {
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-5">
             <div>
-              <label className="block text-sm font-medium text-[var(--text)]">
+              <label htmlFor="signup-email" className="block text-sm font-medium text-[var(--text)]">
                 Email
               </label>
               <input
+                id="signup-email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -123,10 +127,11 @@ export default function SignupPage() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[var(--text)]">
+              <label htmlFor="signup-password" className="block text-sm font-medium text-[var(--text)]">
                 Password
               </label>
               <input
+                id="signup-password"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -138,10 +143,11 @@ export default function SignupPage() {
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-[var(--text)]">
+                <label htmlFor="signup-first-name" className="block text-sm font-medium text-[var(--text)]">
                   First name
                 </label>
                 <input
+                  id="signup-first-name"
                   type="text"
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
@@ -149,10 +155,11 @@ export default function SignupPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[var(--text)]">
+                <label htmlFor="signup-last-name" className="block text-sm font-medium text-[var(--text)]">
                   Last name
                 </label>
                 <input
+                  id="signup-last-name"
                   type="text"
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
@@ -162,10 +169,11 @@ export default function SignupPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[var(--text)]">
+              <label htmlFor="signup-company" className="block text-sm font-medium text-[var(--text)]">
                 Company name
               </label>
               <input
+                id="signup-company"
                 type="text"
                 value={companyName}
                 onChange={(e) => handleCompanyChange(e.target.value)}
@@ -179,7 +187,7 @@ export default function SignupPage() {
               </label>
               <div className="mt-1 flex items-center rounded-xl border border-[var(--line)] bg-[var(--bg2)]">
                 <span className="pl-4 text-sm text-[var(--muted)]">
-                  quotemyfence.com/estimate/
+                  {quotePrefix}
                 </span>
                 <input
                   type="text"
