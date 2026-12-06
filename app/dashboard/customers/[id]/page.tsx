@@ -85,6 +85,7 @@ export default function CustomerDetailPage() {
   const [customerNotes, setCustomerNotes] = useState('');
   const [notesStatus, setNotesStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
   const notesDebounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const viewedForLead = useRef<string | null>(null);
   const [projectsList, setProjectsList] = useState<{ id: string; name: string }[]>([]);
   const [projectSaving, setProjectSaving] = useState(false);
   const [showPastQuotes, setShowPastQuotes] = useState(false);
@@ -287,26 +288,36 @@ export default function CustomerDetailPage() {
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    setData(null);
     fetch(`/api/contractor/customers/${id}`)
       .then((r) => {
         if (!r.ok) throw new Error('Not found');
         return r.json();
       })
-      .then(setData)
-      .catch(() => setData(null))
-      .finally(() => setLoading(false));
+      .then((payload: ClientDetail) => {
+        if (cancelled) return;
+        setData(payload);
+        setCustomerNotes(payload?.customer?.notes ?? '');
+      })
+      .catch(() => {
+        if (!cancelled) setData(null);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [id]);
 
   useEffect(() => {
     if (!id || !data) return;
+    if (viewedForLead.current === id) return;
+    viewedForLead.current = id;
     fetch(`/api/contractor/customers/${id}/viewed`, { method: 'POST' }).catch(() => {});
   }, [id, data]);
-
-  useEffect(() => {
-    if (data?.customer) {
-      setCustomerNotes(data.customer.notes ?? '');
-    }
-  }, [data?.customer?.notes, id]);
 
   useEffect(() => {
     if (data?.customer || data?.property) {
@@ -542,9 +553,13 @@ export default function CustomerDetailPage() {
           phone={customer.phone}
           copied={followUpCopied}
           onCopy={async (message) => {
-            await navigator.clipboard.writeText(message);
-            setFollowUpCopied(true);
-            window.setTimeout(() => setFollowUpCopied(false), 2000);
+            try {
+              await navigator.clipboard.writeText(message);
+              setFollowUpCopied(true);
+              window.setTimeout(() => setFollowUpCopied(false), 2000);
+            } catch {
+              setFollowUpCopied(false);
+            }
           }}
         />
       )}
@@ -909,7 +924,7 @@ export default function CustomerDetailPage() {
               )}
               {fence && (
                 <div className="flex flex-wrap gap-4 text-sm">
-                  <span><strong>Total length:</strong> {fence.total_length_ft.toFixed(1)} ft</span>
+                  <span><strong>Total length:</strong> {Number(fence.total_length_ft).toFixed(1)} ft</span>
                   {fence.has_removal && <span className="text-[var(--muted)]">Removal included</span>}
                   {gates.length > 0 && (
                     <span>

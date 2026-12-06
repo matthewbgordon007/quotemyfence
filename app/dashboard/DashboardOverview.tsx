@@ -534,7 +534,9 @@ export function DashboardOverview() {
                             )}
                           </div>
                           <p className="mt-0.5 truncate text-sm text-slate-600">
-                            {c.total_length_ft != null ? `${c.total_length_ft.toFixed(0)} ft` : 'No length yet'}
+                            {c.total_length_ft != null && Number.isFinite(Number(c.total_length_ft))
+                              ? `${Number(c.total_length_ft).toFixed(0)} ft`
+                              : 'No length yet'}
                             {estimate && ` · ${estimate}`}
                           </p>
                         </div>

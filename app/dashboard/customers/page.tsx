@@ -787,15 +787,20 @@ export default function CustomersPage() {
             const initial = `${c.first_name?.[0] ?? ''}${c.last_name?.[0] ?? ''}`.trim() || '?';
             const est = estimateLabel(c);
             const lengthPart =
-              c.total_length_ft != null ? `${c.total_length_ft.toFixed(0)} ft` : null;
+              c.total_length_ft != null && Number.isFinite(Number(c.total_length_ft))
+                ? `${Number(c.total_length_ft).toFixed(0)} ft`
+                : null;
             const metaParts = [lengthPart, c.has_removal ? 'Removal' : null, est].filter(Boolean);
 
             return (
-              <Link
+              <div
                 key={c.id}
-                href={`/dashboard/customers/${c.id}`}
                 className="group flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:border-blue-200/80 hover:shadow-md sm:flex-row sm:items-center sm:gap-4 sm:p-5"
               >
+                <Link
+                  href={`/dashboard/customers/${c.id}`}
+                  className="flex min-w-0 flex-1 items-start gap-3"
+                >
                 <div className="flex min-w-0 flex-1 items-start gap-3">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-600 transition group-hover:bg-blue-50 group-hover:text-blue-700">
                     {initial}
@@ -826,6 +831,7 @@ export default function CustomersPage() {
                     )}
                   </div>
                 </div>
+                </Link>
 
                 <div className="flex shrink-0 flex-row items-center justify-between gap-4 border-t border-slate-100 pt-3 sm:border-t-0 sm:pt-0">
                   {c.phone ? (
@@ -861,7 +867,7 @@ export default function CustomersPage() {
                       </button>
                     </div>
                   ) : null}
-                  <div className="text-left sm:text-right">
+                  <Link href={`/dashboard/customers/${c.id}`} className="text-left sm:text-right">
                     <p className="text-sm font-semibold text-slate-900">{stepLabel(c.current_step ?? '', c.status)}</p>
                     <p className="mt-0.5 text-xs text-slate-500">
                       {metaParts.length > 0 ? metaParts.join(' · ') : '—'}
@@ -869,14 +875,18 @@ export default function CustomersPage() {
                     <p className="mt-1 hidden text-xs text-slate-400 sm:block" title={formatDateFull(c.last_active_at)}>
                       {formatDateShort(c.last_active_at)}
                     </p>
-                  </div>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-300 transition group-hover:bg-slate-50 group-hover:text-blue-600">
+                  </Link>
+                  <Link
+                    href={`/dashboard/customers/${c.id}`}
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-300 transition hover:bg-slate-50 hover:text-blue-600"
+                    aria-label={`Open ${c.first_name} ${c.last_name}`}
+                  >
                     <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                     </svg>
-                  </span>
+                  </Link>
                 </div>
-              </Link>
+              </div>
             );
           })
         )}
