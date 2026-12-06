@@ -85,7 +85,10 @@ export default function CustomerDetailPage() {
   const [customerNotes, setCustomerNotes] = useState('');
   const [notesStatus, setNotesStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
   const notesDebounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const leadIdRef = useRef(id);
+  leadIdRef.current = id;
   const viewedForLead = useRef<string | null>(null);
+  const editFormLead = useRef<string | null>(null);
   const [projectsList, setProjectsList] = useState<{ id: string; name: string }[]>([]);
   const [projectSaving, setProjectSaving] = useState(false);
   const [showPastQuotes, setShowPastQuotes] = useState(false);
@@ -320,22 +323,23 @@ export default function CustomerDetailPage() {
   }, [id, data]);
 
   useEffect(() => {
-    if (data?.customer || data?.property) {
-      setEditForm({
-        first_name: data.customer?.first_name ?? '',
-        last_name: data.customer?.last_name ?? '',
-        email: data.customer?.email ?? '',
-        phone: data.customer?.phone ?? '',
-        lead_source: data.customer?.lead_source ?? '',
-        formatted_address: data.property?.formatted_address ?? '',
-        street_address: data.property?.street_address ?? '',
-        city: data.property?.city ?? '',
-        province_state: data.property?.province_state ?? '',
-        postal_zip: data.property?.postal_zip ?? '',
-        country: data.property?.country ?? '',
-      });
-    }
-  }, [data]);
+    if (!data || editFormLead.current === id) return;
+    if (!data.customer && !data.property) return;
+    editFormLead.current = id;
+    setEditForm({
+      first_name: data.customer?.first_name ?? '',
+      last_name: data.customer?.last_name ?? '',
+      email: data.customer?.email ?? '',
+      phone: data.customer?.phone ?? '',
+      lead_source: data.customer?.lead_source ?? '',
+      formatted_address: data.property?.formatted_address ?? '',
+      street_address: data.property?.street_address ?? '',
+      city: data.property?.city ?? '',
+      province_state: data.property?.province_state ?? '',
+      postal_zip: data.property?.postal_zip ?? '',
+      country: data.property?.country ?? '',
+    });
+  }, [data, id]);
 
   const handleSaveInfo = async () => {
     setSavingInfo(true);
@@ -414,15 +418,18 @@ export default function CustomerDetailPage() {
   const hasLayoutPlanView = !!savedLayoutSketch;
 
   function queueNotesSave(text: string) {
+    const saveLeadId = id;
     clearTimeout(notesDebounceRef.current);
     setNotesStatus('saving');
     notesDebounceRef.current = setTimeout(async () => {
+      const stillHere = () => leadIdRef.current === saveLeadId;
       try {
-        const res = await fetch(`/api/contractor/customers/${id}`, {
+        const res = await fetch(`/api/contractor/customers/${saveLeadId}`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ notes: text.trim() ? text : null }),
         });
+        if (!stillHere()) return;
         if (res.ok) {
           setData((prev) =>
             prev?.customer
@@ -430,12 +437,14 @@ export default function CustomerDetailPage() {
               : prev
           );
           setNotesStatus('saved');
-          setTimeout(() => setNotesStatus('idle'), 1500);
+          setTimeout(() => {
+            if (stillHere()) setNotesStatus('idle');
+          }, 1500);
         } else {
           setNotesStatus('idle');
         }
       } catch {
-        setNotesStatus('idle');
+        if (stillHere()) setNotesStatus('idle');
       }
     }, 650);
   }
@@ -917,14 +926,22 @@ export default function CustomerDetailPage() {
                   <span className="font-medium">Segment lengths:</span>
                   {segments.map((seg, i) => (
                     <span key={i} className="text-[var(--muted)]">
-                      Line {i + 1}: {seg.length_ft != null ? `${Number(seg.length_ft).toFixed(1)} ft` : '—'}
+                      Line {i + 1}:{' '}
+                      {seg.length_ft != null && Number.isFinite(Number(seg.length_ft))
+                        ? `${Number(seg.length_ft).toFixed(1)} ft`
+                        : '—'}
                     </span>
                   ))}
                 </div>
               )}
               {fence && (
                 <div className="flex flex-wrap gap-4 text-sm">
-                  <span><strong>Total length:</strong> {Number(fence.total_length_ft).toFixed(1)} ft</span>
+                  <span>
+                    <strong>Total length:</strong>{' '}
+                    {Number.isFinite(Number(fence.total_length_ft))
+                      ? `${Number(fence.total_length_ft).toFixed(1)} ft`
+                      : '—'}
+                  </span>
                   {fence.has_removal && <span className="text-[var(--muted)]">Removal included</span>}
                   {gates.length > 0 && (
                     <span>

@@ -538,7 +538,9 @@ export default function CustomersPage() {
                   <Link href={`/dashboard/layout?layout=${row.id}`} className="min-w-0 flex-1">
                     <p className="font-semibold text-slate-900">{row.title}</p>
                     <p className="text-xs text-slate-500">
-                      {row.total_length_ft != null ? `${Number(row.total_length_ft).toFixed(1)} ft total` : '—'}
+                      {row.total_length_ft != null && Number.isFinite(Number(row.total_length_ft))
+                        ? `${Number(row.total_length_ft).toFixed(1)} ft total`
+                        : '—'}
                       {row.linked_lead_name ? ` · Linked: ${row.linked_lead_name}` : ' · Not linked to a lead'}
                     </p>
                   </Link>

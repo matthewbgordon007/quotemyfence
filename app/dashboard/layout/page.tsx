@@ -1002,7 +1002,7 @@ export default function LayoutPage() {
                       <tr key={lineIdx} className="border-t border-slate-100">
                         <td className="px-2 py-1.5 font-medium text-slate-800">{lineIdx + 1}</td>
                         <td className="px-2 py-1.5 text-slate-600">
-                          {Number(seg.length_ft).toFixed(1)}
+                          {Number.isFinite(Number(seg.length_ft)) ? Number(seg.length_ft).toFixed(1) : '—'}
                         </td>
                         {homeowners.map((h) => (
                           <td key={h.id} className="px-1 py-1.5 text-center">

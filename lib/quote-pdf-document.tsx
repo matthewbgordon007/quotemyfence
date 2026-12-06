@@ -284,14 +284,20 @@ export function QuotePdfDocument({ data }: { data: QuotePdfData }) {
                 <View key={i} style={styles.segmentChip}>
                   <Text style={styles.segmentLabel}>Line {i + 1}</Text>
                   <Text style={styles.segmentValue}>
-                    {seg.length_ft != null ? `${Number(seg.length_ft).toFixed(1)} ft` : '—'}
+                    {seg.length_ft != null && Number.isFinite(Number(seg.length_ft))
+                      ? `${Number(seg.length_ft).toFixed(1)} ft`
+                      : '—'}
                   </Text>
                 </View>
               ))}
               {fence && (
                 <View style={styles.totalChip}>
                   <Text style={styles.totalLabel}>Total</Text>
-                  <Text style={styles.totalValue}>{fence.total_length_ft.toFixed(1)} ft</Text>
+                  <Text style={styles.totalValue}>
+                    {Number.isFinite(Number(fence.total_length_ft))
+                      ? `${Number(fence.total_length_ft).toFixed(1)} ft`
+                      : '—'}
+                  </Text>
                 </View>
               )}
             </View>

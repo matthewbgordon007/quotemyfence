@@ -51,7 +51,8 @@ export default function DesignPage() {
   } | null>(null);
 
   const { products, pricingRules } = config;
-  const totalFeet = state.drawing?.total_length_ft ?? 0;
+  const totalFeetRaw = Number(state.drawing?.total_length_ft);
+  const totalFeet = Number.isFinite(totalFeetRaw) ? totalFeetRaw : 0;
   const singleGates = state.drawing?.gates?.find((g) => g.type === 'single')?.quantity ?? 0;
   const doubleGates = state.drawing?.gates?.find((g) => g.type === 'double')?.quantity ?? 0;
   const hasRemoval = state.hasRemoval;
