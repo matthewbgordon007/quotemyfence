@@ -193,7 +193,7 @@ export default function ReviewPage() {
                       {selection.stylePhotoUrl ? (
                         <OptimizedProductImage
                           src={selection.stylePhotoUrl}
-                          alt={selection.styleName}
+                          alt=""
                           fill
                           sizes="(max-width: 640px) 100vw, 50vw"
                           className="object-contain object-top"
@@ -201,8 +201,8 @@ export default function ReviewPage() {
                           preferredQuality={72}
                         />
                       ) : (
-                        <div className="flex h-full min-h-[120px] items-center justify-center px-3 text-center text-sm text-slate-500">
-                          {selection.styleName}
+                        <div className="flex h-full min-h-[120px] items-center justify-center px-3 text-center text-sm text-slate-500" aria-hidden>
+                          No photo
                         </div>
                       )}
                     </div>
@@ -214,7 +214,7 @@ export default function ReviewPage() {
                       {selection.colourPhotoUrl ? (
                         <OptimizedProductImage
                           src={selection.colourPhotoUrl}
-                          alt={selection.colourName}
+                          alt=""
                           fill
                           sizes="(max-width: 640px) 100vw, 50vw"
                           className="object-contain object-center"
@@ -222,8 +222,8 @@ export default function ReviewPage() {
                           preferredQuality={72}
                         />
                       ) : (
-                        <div className="flex h-full min-h-[120px] items-center justify-center px-3 text-center text-sm text-slate-500">
-                          {selection.colourName}
+                        <div className="flex h-full min-h-[120px] items-center justify-center px-3 text-center text-sm text-slate-500" aria-hidden>
+                          No photo
                         </div>
                       )}
                     </div>

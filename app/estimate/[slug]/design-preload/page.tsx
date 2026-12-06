@@ -9,9 +9,6 @@ import {
 } from '@/lib/estimate-design-image-preload';
 import { useEstimate } from '../EstimateContext';
 
-/** Minimum time on this screen so the message feels intentional (ms). */
-const MIN_MS_WITH_IMAGES = 2600;
-const MIN_MS_NO_IMAGES = 1400;
 /** If the session is still hydrating, don’t send the user back to draw too soon. */
 const HYDRATE_DRAW_BAIL_MS = 10000;
 
@@ -23,7 +20,7 @@ export default function DesignPreloadPage() {
   const { config, state } = useEstimate();
   const hierarchy = config.productHierarchy;
   const hasHierarchy = hierarchy && hierarchy.fenceTypes?.length > 0;
-  const [hint, setHint] = useState('Please wait while we load fence options…');
+  const [hint] = useState('Please wait while we load fence options…');
 
   useEffect(() => {
     let cancelled = false;
@@ -49,18 +46,8 @@ export default function DesignPreloadPage() {
     }
 
     const urls = hasHierarchy ? collectDesignImageUrlsFromHierarchy(hierarchy) : [];
-    const minMs = urls.length > 0 ? MIN_MS_WITH_IMAGES : MIN_MS_NO_IMAGES;
-    if (urls.length > 0) {
-      setHint('Please wait while product photos load…');
-    }
-
-    const minDelay = new Promise<void>((resolve) => setTimeout(resolve, minMs));
-    const preload = preloadDesignProductImages(urls);
-
-    Promise.all([minDelay, preload]).then(() => {
-      if (cancelled) return;
-      router.replace(estimateStepPath(slug, 'design', state.sessionId || sessionFromUrl));
-    });
+    void preloadDesignProductImages(urls);
+    router.replace(estimateStepPath(slug, 'design', state.sessionId || sessionFromUrl));
 
     return () => {
       cancelled = true;

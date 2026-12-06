@@ -27,6 +27,10 @@ const LINE_COLOR = '#FFD700'; // yellow
 /** Max gap between two clicks to count as "double-click" and end the current line (ms) */
 const DOUBLE_CLICK_MS = 650;
 
+function markerName(name: string) {
+  return `<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">${name}</span>`;
+}
+
 const SATELLITE_TILES = 'https://mt{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}';
 const LIGHT_TILES = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
 
@@ -220,6 +224,7 @@ export const DrawFenceMap = forwardRef<DrawFenceMapRef, DrawFenceMapProps>(funct
       const title = (propertyLabel || 'Your address').trim() || 'Your address';
       const html = `<div style="display:flex;flex-direction:column;align-items:center;pointer-events:none;">
         <div style="width:26px;height:26px;border-radius:50%;background:#b91c1c;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1;">🏠</div>
+        ${markerName(title)}
         <div style="width:0;height:0;margin-top:-3px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #b91c1c;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3));"></div>
       </div>`;
       const m = L.marker([propertyPin.lat, propertyPin.lng], {
@@ -429,7 +434,7 @@ export const DrawFenceMap = forwardRef<DrawFenceMapRef, DrawFenceMapProps>(funct
           const m = L.marker([p.lat, p.lng], {
             icon: L.divIcon({
               className: 'fence-point-marker',
-              html: '<div style="width:12px;height:12px;border-radius:50%;background:#FFD700;border:2px solid white;box-shadow:0 1px 3px rgba(0,0,0,.3);"></div>',
+              html: `<div style="width:12px;height:12px;border-radius:50%;background:#FFD700;border:2px solid white;box-shadow:0 1px 3px rgba(0,0,0,.3);"></div>${markerName('Fence corner')}`,
               iconSize: [12, 12],
               iconAnchor: [6, 6],
             }),
@@ -442,7 +447,7 @@ export const DrawFenceMap = forwardRef<DrawFenceMapRef, DrawFenceMapProps>(funct
         const m = L.marker([g.lat, g.lng], {
           icon: L.divIcon({
             className: 'gate-marker',
-            html: `<div style="width:20px;height:20px;border-radius:50%;background:${g.type === 'single' ? '#22c55e' : '#3b82f6'};border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;color:white;font-size:10px;font-weight:bold;">${g.type === 'single' ? 'S' : 'D'}</div>`,
+            html: `<div style="width:20px;height:20px;border-radius:50%;background:${g.type === 'single' ? '#22c55e' : '#3b82f6'};border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;color:white;font-size:10px;font-weight:bold;">${g.type === 'single' ? 'S' : 'D'}</div>${markerName(g.type === 'single' ? 'Single gate' : 'Double gate')}`,
             iconSize: [20, 20],
             iconAnchor: [10, 10],
           }),

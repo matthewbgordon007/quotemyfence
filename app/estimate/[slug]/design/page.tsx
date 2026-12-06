@@ -6,7 +6,6 @@ import { ESTIMATE_SESSION_QUERY, estimateStepPath } from '@/lib/estimate-session
 import { useEstimate } from '../EstimateContext';
 import { DesignSimpleOptions } from '../DesignSimpleOptions';
 import { OptimizedProductImage } from '@/components/OptimizedProductImage';
-import { useIsPublicDemo } from '@/components/estimate/EstimatePublicDemoChrome';
 
 type ProductOption = {
   id: string;
@@ -26,7 +25,6 @@ export default function DesignPage() {
     useEstimate();
   const sessionId = state.sessionId || searchParams.get(ESTIMATE_SESSION_QUERY);
 
-  const isDemo = useIsPublicDemo();
   const hierarchy = config.productHierarchy;
   const hasHierarchy = hierarchy && hierarchy.fenceTypes?.length > 0;
 
@@ -141,11 +139,6 @@ export default function DesignPage() {
 
   useEffect(() => {
     if (!optionId || !sessionId) return;
-    // Demo mode hides pricing entirely, so skip the calculation request.
-    if (isDemo) {
-      setIsCalculating(false);
-      return;
-    }
     setIsCalculating(true);
     const payload = hasHierarchy
       ? selectedColourId
@@ -194,7 +187,6 @@ export default function DesignPage() {
     hasRemoval,
     sessionId,
     hasHierarchy,
-    isDemo,
   ]);
 
   useEffect(() => {
@@ -324,6 +316,7 @@ export default function DesignPage() {
                       setSelectedStyleId(null);
                       setSelectedColourId(null);
                     }}
+                    aria-pressed={selectedHeightFt === heightFt}
                     className={selectedHeightFt === heightFt ? 'rounded-xl px-4 py-2.5 font-medium bg-[var(--accent)] text-white shadow-md' : 'rounded-xl px-4 py-2.5 font-medium border border-[var(--line)] hover:border-[var(--accent)]/50'}
                   >
                     {heightFt} ft
@@ -350,6 +343,7 @@ export default function DesignPage() {
                         setSelectedStyleId(null);
                       }
                     }}
+                      aria-pressed={selectedTypeId === t.id}
                       className={selectedTypeId === t.id ? 'rounded-xl px-4 py-2.5 font-medium bg-[var(--accent)] text-white shadow-md' : 'rounded-xl px-4 py-2.5 font-medium border border-[var(--line)] hover:border-[var(--accent)]/50'}
                     >
                       {t.name}
@@ -371,13 +365,14 @@ export default function DesignPage() {
                         setSelectedStyleId(s.id);
                         setSelectedColourId(null);
                       }}
+                      aria-pressed={selectedStyleId === s.id}
                       className={selectCard(selectedStyleId === s.id)}
                     >
                       <div className="relative h-[200px] w-full overflow-hidden rounded-lg bg-[var(--bg2)]">
                         {s.photo_url ? (
                           <OptimizedProductImage
                             src={s.photo_url}
-                            alt={s.style_name}
+                            alt=""
                             fill
                             sizes="(max-width: 768px) 50vw, 220px"
                             className="object-contain object-top"
@@ -387,7 +382,7 @@ export default function DesignPage() {
                             preferredQuality={70}
                           />
                         ) : (
-                          <div className="flex h-full w-full items-center justify-center text-sm text-[var(--muted)]">{s.style_name}</div>
+                          <div className="flex h-full w-full items-center justify-center text-sm text-[var(--muted)]" aria-hidden>No photo</div>
                         )}
                       </div>
                       <div className="mt-2 font-medium">{s.style_name}</div>
@@ -406,13 +401,14 @@ export default function DesignPage() {
                       key={c.id}
                       type="button"
                       onClick={() => setSelectedColourId(c.id)}
+                      aria-pressed={selectedColourId === c.id}
                       className={selectCard(selectedColourId === c.id)}
                     >
                       <div className="relative h-[200px] w-full overflow-hidden rounded-lg bg-[var(--bg2)]">
                         {c.photo_url ? (
                           <OptimizedProductImage
                             src={c.photo_url}
-                            alt={c.color_name}
+                            alt=""
                             fill
                             sizes="(max-width: 768px) 95vw, 420px"
                             className="object-contain object-center"
@@ -422,7 +418,7 @@ export default function DesignPage() {
                             preferredQuality={72}
                           />
                         ) : (
-                          <div className="flex h-full items-center justify-center text-sm text-[var(--muted)]">{c.color_name}</div>
+                          <div className="flex h-full items-center justify-center text-sm text-[var(--muted)]" aria-hidden>No photo</div>
                         )}
                       </div>
                       <div className="mt-2 font-medium">{c.color_name}</div>
@@ -437,8 +433,7 @@ export default function DesignPage() {
             <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
           )}
 
-          {!isDemo && (
-            <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Estimated price</p>
               {displayTotals ? (
                 <p className="mt-1 text-lg font-semibold text-slate-900">
@@ -452,7 +447,6 @@ export default function DesignPage() {
                 <p className="mt-1 text-xs text-slate-500">Updating price...</p>
               )}
             </div>
-          )}
 
           <button
             type="button"

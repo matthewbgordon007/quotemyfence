@@ -50,6 +50,10 @@ export default function DrawPage() {
   const [removalModal, setRemovalModal] = useState(false);
   const [drawHint, setDrawHint] = useState<string | null>(null);
 
+  useEffect(() => {
+    if ((drawingData?.points.length ?? 0) >= 2) setDrawHint(null);
+  }, [drawingData]);
+
   const restoredRef = useRef(false);
   const userEditedRef = useRef(false);
   useEffect(() => {
@@ -176,7 +180,7 @@ export default function DrawPage() {
       if (!res.ok) throw new Error(await res.text());
       lastSavedRef.current = JSON.stringify({ ...payload, draft: true });
       setDrawing(drawingData);
-      router.push(estimateStepPath(slug, 'design-preload', sessionId));
+      router.push(estimateStepPath(slug, 'design', sessionId));
     } catch (e) {
       console.error(e);
       setRemovalModal(true);
