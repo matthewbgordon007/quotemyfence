@@ -182,7 +182,7 @@ export default function SignupPage() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[var(--text)]">
+              <label htmlFor="signup-slug" className="block text-sm font-medium text-[var(--text)]">
                 Your quote page URL
               </label>
               <div className="mt-1 flex items-center rounded-xl border border-[var(--line)] bg-[var(--bg2)]">
@@ -190,6 +190,7 @@ export default function SignupPage() {
                   {quotePrefix}
                 </span>
                 <input
+                  id="signup-slug"
                   type="text"
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
@@ -201,11 +202,12 @@ export default function SignupPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[var(--text)]">
+              <label htmlFor="signup-accent" className="block text-sm font-medium text-[var(--text)]">
                 Page accent color
               </label>
               <div className="mt-2 flex items-center gap-4">
                 <input
+                  id="signup-accent"
                   type="color"
                   value={accentColor}
                   onChange={(e) => setAccentColor(e.target.value)}
@@ -216,10 +218,11 @@ export default function SignupPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[var(--text)]">
+              <label htmlFor="signup-phone" className="block text-sm font-medium text-[var(--text)]">
                 Phone
               </label>
               <input
+                id="signup-phone"
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
@@ -227,10 +230,11 @@ export default function SignupPage() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[var(--text)]">
+              <label htmlFor="signup-website" className="block text-sm font-medium text-[var(--text)]">
                 Website
               </label>
               <input
+                id="signup-website"
                 type="text"
                 inputMode="url"
                 autoComplete="url"
@@ -241,10 +245,11 @@ export default function SignupPage() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[var(--text)]">
+              <label htmlFor="signup-address" className="block text-sm font-medium text-[var(--text)]">
                 Address
               </label>
               <input
+                id="signup-address"
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
@@ -253,10 +258,11 @@ export default function SignupPage() {
             </div>
             <div className="grid grid-cols-3 gap-4">
               <div className="col-span-2">
-                <label className="block text-sm font-medium text-[var(--text)]">
+                <label htmlFor="signup-city" className="block text-sm font-medium text-[var(--text)]">
                   City
                 </label>
                 <input
+                  id="signup-city"
                   type="text"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
@@ -264,10 +270,11 @@ export default function SignupPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[var(--text)]">
+                <label htmlFor="signup-postal" className="block text-sm font-medium text-[var(--text)]">
                   Postal
                 </label>
                 <input
+                  id="signup-postal"
                   type="text"
                   value={postal}
                   onChange={(e) => setPostal(e.target.value)}

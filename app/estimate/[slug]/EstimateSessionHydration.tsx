@@ -17,7 +17,7 @@ export function EstimateSessionHydration({ slug }: { slug: string }) {
   const { hydrateFromServer } = useEstimate();
   const hydratedSidRef = useRef<string | null>(null);
   const failedSidRef = useRef<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(() => Boolean(searchParams.get(ESTIMATE_SESSION_QUERY)));
 
   useEffect(() => {
     const sid = searchParams.get(ESTIMATE_SESSION_QUERY);

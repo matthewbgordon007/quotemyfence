@@ -568,7 +568,8 @@ export const DrawFenceMap = forwardRef<DrawFenceMapRef, DrawFenceMapProps>(funct
   }
 
   function startPlaceGate(type: 'single' | 'double') {
-    setMode(type === 'single' ? 'place_single_gate' : 'place_double_gate');
+    const next = type === 'single' ? 'place_single_gate' : 'place_double_gate';
+    setMode((current) => (current === next ? 'draw' : next));
   }
 
   const lastSeg = segments.length > 0 ? segments[segments.length - 1] : null;
@@ -580,6 +581,10 @@ export const DrawFenceMap = forwardRef<DrawFenceMapRef, DrawFenceMapProps>(funct
       const el = e.target as HTMLElement;
       if (el.closest('input') || el.closest('textarea') || el.closest('select')) return;
       e.preventDefault();
+      if (modeRef.current === 'place_single_gate' || modeRef.current === 'place_double_gate') {
+        setMode('draw');
+        return;
+      }
       endLineRef.current();
     };
     window.addEventListener('keydown', onKey, true);
@@ -629,6 +634,7 @@ export const DrawFenceMap = forwardRef<DrawFenceMapRef, DrawFenceMapProps>(funct
         <button
           type="button"
           onClick={() => startPlaceGate('single')}
+          aria-pressed={mode === 'place_single_gate'}
           className={`rounded-xl border px-4 py-2 text-sm font-bold shadow ${mode === 'place_single_gate' ? 'border-green-500 bg-green-100' : 'border-[var(--line)] bg-white hover:bg-slate-50'}`}
         >
           + Single gate
@@ -636,6 +642,7 @@ export const DrawFenceMap = forwardRef<DrawFenceMapRef, DrawFenceMapProps>(funct
         <button
           type="button"
           onClick={() => startPlaceGate('double')}
+          aria-pressed={mode === 'place_double_gate'}
           className={`rounded-xl border px-4 py-2 text-sm font-bold shadow ${mode === 'place_double_gate' ? 'border-blue-500 bg-blue-100' : 'border-[var(--line)] bg-white hover:bg-slate-50'}`}
         >
           + Double gate

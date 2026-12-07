@@ -120,12 +120,12 @@ export default function SupplierSignupPage() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-[var(--text)]">First name</label>
-                <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
+                <label htmlFor="supplier-first-name" className="block text-sm font-medium text-[var(--text)]">First name</label>
+                <input id="supplier-first-name" type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[var(--text)]">Last name</label>
-                <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
+                <label htmlFor="supplier-last-name" className="block text-sm font-medium text-[var(--text)]">Last name</label>
+                <input id="supplier-last-name" type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
               </div>
             </div>
             <div>
@@ -133,39 +133,39 @@ export default function SupplierSignupPage() {
               <input id="supplier-company" type="text" value={companyName} onChange={(e) => handleCompanyChange(e.target.value)} required className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[var(--text)]">Workspace URL slug</label>
+              <label htmlFor="supplier-slug" className="block text-sm font-medium text-[var(--text)]">Workspace URL slug</label>
               <div className="mt-1 flex items-center rounded-xl border border-[var(--line)] bg-[var(--bg2)]">
                 <span className="pl-4 text-sm text-[var(--muted)]">{supplyPrefix}</span>
-                <input type="text" value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="your-company" className="flex-1 border-0 bg-transparent px-2 py-2.5 outline-none focus:ring-0" />
+                <input id="supplier-slug" type="text" value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="your-company" className="flex-1 border-0 bg-transparent px-2 py-2.5 outline-none focus:ring-0" />
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium text-[var(--text)]">Page accent color</label>
+              <label htmlFor="supplier-accent" className="block text-sm font-medium text-[var(--text)]">Page accent color</label>
               <div className="mt-2 flex items-center gap-4">
-                <input type="color" value={accentColor} onChange={(e) => setAccentColor(e.target.value)} className="h-12 w-16 cursor-pointer rounded-lg border border-[var(--line)]" />
+                <input id="supplier-accent" type="color" value={accentColor} onChange={(e) => setAccentColor(e.target.value)} className="h-12 w-16 cursor-pointer rounded-lg border border-[var(--line)]" />
                 <span className="text-sm text-[var(--muted)]">{accentColor}</span>
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium text-[var(--text)]">Phone</label>
-              <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
+              <label htmlFor="supplier-phone" className="block text-sm font-medium text-[var(--text)]">Phone</label>
+              <input id="supplier-phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[var(--text)]">Website</label>
-              <input type="text" inputMode="url" autoComplete="url" value={website} onChange={(e) => setWebsite(e.target.value)} placeholder="yoursite.ca or https://yoursite.ca" className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
+              <label htmlFor="supplier-website" className="block text-sm font-medium text-[var(--text)]">Website</label>
+              <input id="supplier-website" type="text" inputMode="url" autoComplete="url" value={website} onChange={(e) => setWebsite(e.target.value)} placeholder="yoursite.ca or https://yoursite.ca" className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[var(--text)]">Address</label>
-              <input type="text" value={address} onChange={(e) => setAddress(e.target.value)} className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
+              <label htmlFor="supplier-address" className="block text-sm font-medium text-[var(--text)]">Address</label>
+              <input id="supplier-address" type="text" value={address} onChange={(e) => setAddress(e.target.value)} className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
             </div>
             <div className="grid grid-cols-3 gap-4">
               <div className="col-span-2">
-                <label className="block text-sm font-medium text-[var(--text)]">City</label>
-                <input type="text" value={city} onChange={(e) => setCity(e.target.value)} className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
+                <label htmlFor="supplier-city" className="block text-sm font-medium text-[var(--text)]">City</label>
+                <input id="supplier-city" type="text" value={city} onChange={(e) => setCity(e.target.value)} className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[var(--text)]">Postal</label>
-                <input type="text" value={postal} onChange={(e) => setPostal(e.target.value)} className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
+                <label htmlFor="supplier-postal" className="block text-sm font-medium text-[var(--text)]">Postal</label>
+                <input id="supplier-postal" type="text" value={postal} onChange={(e) => setPostal(e.target.value)} className="mt-1 w-full rounded-xl border border-[var(--line)] px-4 py-2.5 outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20" />
               </div>
             </div>
             {error && <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}

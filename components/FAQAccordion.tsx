@@ -20,6 +20,7 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
         <div key={i} className="overflow-hidden rounded-[1.4rem] bg-white/85 shadow-[0_14px_36px_-24px_rgba(20,22,28,0.25)]">
           <button
             type="button"
+            aria-expanded={openIndex === i}
             onClick={() => setOpenIndex(openIndex === i ? null : i)}
             className="flex w-full items-center justify-between px-7 py-6 text-left text-xl font-medium text-slate-950 lg:px-8 lg:py-7 lg:text-2xl"
           >

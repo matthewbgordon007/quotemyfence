@@ -68,6 +68,21 @@ export async function POST(
 
     // Re-draws replace the previous drawing — delete prior fences for this session
     // (segments + gates cascade) so retries don't accumulate duplicate fences.
+    // Copy the style and price onto the new row. Opening the map autosaves the
+    // same line, and that save must not wipe the colour the homeowner already picked.
+    const { data: previous, error: previousError } = await supabase
+      .from('fences')
+      .select(
+        'total_length_ft, has_removal, selected_colour_option_id, selected_fence_style_id, selected_product_option_id, subtotal_low, subtotal_high'
+      )
+      .eq('quote_session_id', sessionId)
+      .limit(1)
+      .maybeSingle();
+    if (previousError) {
+      console.error('fences lookup before replace:', previousError);
+      return NextResponse.json({ error: 'Could not load the current drawing' }, { status: 500 });
+    }
+
     await supabase.from('fences').delete().eq('quote_session_id', sessionId);
 
     if (isReset) {
@@ -83,13 +98,22 @@ export async function POST(
       return NextResponse.json({ ok: true, reset: true });
     }
 
+    const previousLength = Number(previous?.total_length_ft);
+    const lengthChanged =
+      !!previous && Number.isFinite(previousLength) && previousLength !== fenceTotalLength;
+
     const { data: fence, error: fenceError } = await supabase
       .from('fences')
       .insert({
         quote_session_id: sessionId,
         label: 'Main',
         total_length_ft: fenceTotalLength,
-        has_removal: !!has_removal,
+        has_removal: has_removal == null ? !!previous?.has_removal : !!has_removal,
+        selected_colour_option_id: previous?.selected_colour_option_id ?? null,
+        selected_fence_style_id: previous?.selected_fence_style_id ?? null,
+        selected_product_option_id: previous?.selected_product_option_id ?? null,
+        subtotal_low: lengthChanged ? 0 : Number(previous?.subtotal_low) || 0,
+        subtotal_high: lengthChanged ? 0 : Number(previous?.subtotal_high) || 0,
       })
       .select('id')
       .single();
@@ -139,6 +163,20 @@ export async function POST(
         last_active_at: new Date().toISOString(),
       })
       .eq('id', sessionId);
+
+    if (lengthChanged) {
+      await supabase
+        .from('quote_totals')
+        .update({
+          subtotal_low: 0,
+          subtotal_high: 0,
+          tax_low: 0,
+          tax_high: 0,
+          total_low: 0,
+          total_high: 0,
+        })
+        .eq('quote_session_id', sessionId);
+    }
 
     return NextResponse.json({ ok: true, fenceId: fence.id, draft: isDraft });
   } catch (e) {
